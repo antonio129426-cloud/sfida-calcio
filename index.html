@@ -594,7 +594,10 @@ function sync(){
   render();
 }
 function randCode(){ const ch = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; let s=''; for (let i=0;i<5;i++) s += ch[Math.random()*ch.length|0]; return s; }
-function inviteLink(){ return location.origin + location.pathname + '?stanza=' + roomCode; }
+/* Indirizzo del gioco pubblicato: se la stanza nasce da questo PC, gli amici entrano da qui */
+const SITO_PUBBLICO = 'https://antonio129426-cloud.github.io/sfida-calcio/';
+const isLocalPage = () => /^(localhost|127\.|192\.168\.|10\.)/.test(location.hostname) || location.protocol === 'file:';
+function inviteLink(){ return (isLocalPage() && SITO_PUBBLICO ? SITO_PUBBLICO : location.origin + location.pathname) + '?stanza=' + roomCode; }
 
 function startHost(){
   if (!window.Peer) { alert('Non riesco a caricare il modulo online (PeerJS). Controlla la connessione a Internet.'); return; }
@@ -945,13 +948,13 @@ function vLobby(){
       ${vTeams()}<div class="row"><button class="btn" onclick="joinAs(joinInfo.name, ${1-ME.side})">Passa a ${esc(sideName(1-ME.side))}</button></div>
       <p class="mut">Aspetta che il conduttore dia il fischio d'inizio.</p></div></div>`;
   }
-  const local = /^(localhost|127\.|192\.168\.|10\.)/.test(location.hostname) || location.protocol === 'file:';
+  const local = isLocalPage() && !SITO_PUBBLICO;
   const ready = S.sides.every(s => s.players.length > 0);
   return `<div class="wrap"><h1 class="logo" style="font-size:44px">Stanza <span>${esc(roomCode)}</span></h1>
    <div class="card col"><b>Link di invito</b><div class="link" id="lnk">${esc(inviteLink())}</div>
     <div class="row"><button class="btn y" onclick="navigator.clipboard.writeText(inviteLink()).then(()=>{S.msg={id:++msgSeq,text:'Link copiato!',kind:'ok'};render()})">Copia link</button>
     ${navigator.share ? `<button class="btn" onclick="navigator.share({title:'Sfida calcio',text:'Ti sfido a Sfida calcio! Entra qui:',url:inviteLink()})">Condividi…</button>` : ''}
-    <a class="btn" target="_blank" href="https://wa.me/?text=${encodeURIComponent('Ti sfido a Sfida calcio ⚽ Entra qui: ' + inviteLink())}" style="text-decoration:none">WhatsApp</a></div>
+    <a class="btn" target="_blank" href="https://wa.me/?text=${encodeURIComponent('Ti sfido a Sfida calcio! Entra qui: ' + inviteLink())}" style="text-decoration:none">WhatsApp</a></div>
     ${local ? `<div class="warn">Il gioco è aperto da questo PC (${esc(location.host || 'file')}): il link funziona solo qui. Per invitare amici da casa loro apri il gioco dal sito pubblicato (vedi «COME PUBBLICARE.txt»).</div>` : ''}
     <p class="mut small" style="margin:0">Codice stanza: <b>${esc(roomCode)}</b> · Tieni aperta questa pagina: sei il conduttore.</p></div>
    <div class="grid2">${[0,1].map(i => `<div class="card" style="border-color:${i?'var(--b)':'var(--a)'}"><label>Nome squadra</label><input type="text" id="tn${i}" data-key="tn${i}" value="${esc(S.sides[i].name)}" onchange="S.sides[${i}].name=this.value.trim()||S.sides[${i}].name;sync()">

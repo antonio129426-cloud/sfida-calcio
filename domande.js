@@ -1,6 +1,9 @@
 /* Sfida calcio — archivio domande.
    Puoi aggiungere o modificare domande qui: rispetta lo stesso formato.
+   Guida completa con un esempio per ogni manche: «COME MODIFICARE LE DOMANDE.txt».
    a = risposta, alt = altre risposte accettate, n = nota mostrata dopo la risposta.
+   dif:1 = domanda difficile (nelle impostazioni si sceglie Difficili / Miste / Facili).
+   pastore:1 = domanda presa da una Sfida Pastore o da una live di Giuseppe Pastore (livello «Di Pastore»).
    Il cognome di una persona viene accettato in automatico. */
 window.DOMANDE = {
 
@@ -47,7 +50,82 @@ secche: [
  {q:"Quale nazionale ha vinto Euro 2024?", a:"Spagna"},
  {q:"Chi allenava il Napoli dello scudetto 2022-23?", a:"Luciano Spalletti"},
  {q:"Quale squadra ha vinto la Champions League 2025?", a:"Paris Saint-Germain", alt:["psg","paris saint germain","paris sg"]},
- {q:"Chi segnò il gol dell'Italia nella finale di Euro 2021 a Wembley?", a:"Leonardo Bonucci"}
+ {q:"Chi segnò il gol dell'Italia nella finale di Euro 2021 a Wembley?", a:"Leonardo Bonucci"},
+ /* --- difficili --- */
+ {q:"Chi era il portiere della Sampdoria campione d'Italia nel 1991?", a:"Gianluca Pagliuca", dif:1},
+ {q:"Chi fu il capocannoniere della Serie A 1990-91, l'anno dello scudetto della Sampdoria?", a:"Gianluca Vialli", n:"19 gol.", dif:1},
+ {q:"Finale di Champions 1997: chi segnò per il Dortmund con un pallonetto pochi secondi dopo essere entrato?", a:"Lars Ricken", dif:1},
+ {q:"Chi allenava il Parma che vinse la Coppa UEFA 1999?", a:"Alberto Malesani", dif:1},
+ {q:"Chi allenava la Grecia campione d'Europa nel 2004?", a:"Otto Rehhagel", dif:1},
+ {q:"Chi segnò 5 gol in una sola partita a USA '94, record dei Mondiali?", a:"Oleg Salenko", n:"Russia-Camerun 6-1.", dif:1},
+ {q:"Chi segnò il 2-0 della Danimarca nella finale di Euro '92?", a:"Kim Vilfort", dif:1},
+ {q:"In quale città si giocò la finale di Euro '92 Danimarca-Germania?", a:"Göteborg", alt:["goteborg","gothenburg","goeteborg"], dif:1},
+ {q:"Chi segnò il gol del Milan nella finale di Coppa dei Campioni 1990 contro il Benfica?", a:"Frank Rijkaard", dif:1},
+ {q:"Contro quale squadra il Milan vinse 4-0 la finale di Coppa dei Campioni 1989?", a:"Steaua Bucarest", alt:["steaua","steaua bucuresti"], dif:1},
+ {q:"Chi vinse il Pallone d'Oro 1961 giocando nella Juventus?", a:"Omar Sívori", alt:["sivori"], dif:1},
+ {q:"Chi segnò il gol del 4-3 in Italia-Germania Ovest, semifinale del Mondiale 1970?", a:"Gianni Rivera", dif:1},
+ {q:"Chi era il commissario tecnico dell'Italia a Messico '70?", a:"Ferruccio Valcareggi", dif:1},
+ {q:"Chi fu il capocannoniere della Serie A 1998-99, con la maglia dell'Udinese?", a:"Márcio Amoroso", alt:["amoroso"], n:"22 gol.", dif:1},
+ {q:"Nel 2001-02 Trezeguet fu capocannoniere della Serie A a pari merito con un giocatore del Piacenza: chi?", a:"Dario Hübner", alt:["hubner","tatanka"], n:"24 gol a testa.", dif:1},
+ {q:"Con quale squadra Filippo Inzaghi fu capocannoniere della Serie A 1996-97?", a:"Atalanta", dif:1},
+ {q:"Chi fu il capocannoniere della Serie A 2004-05, con la maglia del Livorno?", a:"Cristiano Lucarelli", n:"24 gol.", dif:1},
+ {q:"Chi era il portiere della Lazio campione d'Italia nel 2000?", a:"Luca Marchegiani", dif:1},
+ {q:"Chi era il portiere del Napoli del primo scudetto, nel 1987?", a:"Claudio Garella", dif:1},
+ {q:"Chi allenava il Napoli del primo scudetto, nel 1987?", a:"Ottavio Bianchi", dif:1},
+ {q:"Chi allenava il Napoli del secondo scudetto, nel 1990?", a:"Alberto Bigon", dif:1},
+ {q:"Con quale squadra Paolo Rossi fu capocannoniere della Serie A 1977-78?", a:"Vicenza", alt:["lanerossi vicenza","lr vicenza"], n:"24 gol con il Lanerossi Vicenza.", dif:1},
+ {q:"Chi è il miglior marcatore della storia della Nazionale italiana?", a:"Luigi Riva", alt:["gigi riva","rombo di tuono"], n:"35 gol.", dif:1},
+ {q:"Chi fu il capocannoniere del Mondiale 1978?", a:"Mario Kempes", dif:1},
+ {q:"Chi fu il capocannoniere di Messico '86?", a:"Gary Lineker", dif:1},
+ {q:"Chi fu il capocannoniere di Francia '98?", a:"Davor Šuker", alt:["suker"], dif:1},
+ {q:"Chi vinse il Pallone d'Oro 1996?", a:"Matthias Sammer", dif:1},
+ {q:"Chi vinse il Pallone d'Oro 2001?", a:"Michael Owen", dif:1},
+ {q:"Con quale squadra Jean-Pierre Papin vinse il Pallone d'Oro 1991?", a:"Olympique Marsiglia", alt:["marsiglia","marseille","om"], dif:1},
+ {q:"Chi segnò il gol della Lazio nella Supercoppa europea 1999 vinta 1-0 contro il Manchester United?", a:"Marcelo Salas", alt:["matador"], dif:1},
+ {q:"Chi segnò il primo gol del Parma nella finale di Coppa UEFA 1999 contro il Marsiglia?", a:"Hernán Crespo", alt:["crespo"], dif:1},
+ {q:"Chi fu il primo capocannoniere della Serie A a girone unico, nel 1929-30?", a:"Giuseppe Meazza", alt:["peppino meazza"], n:"31 gol con l'Ambrosiana-Inter.", dif:1},
+ {q:"Contro quale squadra la Juventus vinse la Coppa UEFA 1993?", a:"Borussia Dortmund", alt:["dortmund","bvb"], dif:1},
+ {q:"Quale squadra batté l'Inter ai rigori nella finale di Coppa UEFA 1997?", a:"Schalke 04", alt:["schalke"], dif:1},
+ /* --- dalle Sfide Pastore e dalle live di Giuseppe Pastore (pastore:1) --- */
+ {q:"Gasperini e quale allenatore portoghese sono nati entrambi il 26 gennaio, a cinque anni di distanza?", a:"José Mourinho", alt:["mourinho"], n:"Dalla Sfida Pastore Marinozzi vs Siani.", dif:1, pastore:1},
+ {q:"Udinese-Empoli del maggio 2024: chi segnò su rigore, oltre il 103', il gol più tardivo della storia della Serie A?", a:"Lazar Samardžić", alt:["samardzic"], n:"Dalla Sfida Pastore Marinozzi vs Siani.", dif:1, pastore:1},
+ {q:"Udinese vince 2-1 a Napoli nell'aprile 2011: oltre a Inler, quale ex attaccante del Napoli segnò?", a:"Germán Denis", alt:["denis","el tanque"], n:"Inler non esultò: stava per passare al Napoli. Dalla Sfida Pastore Marinozzi vs Siani.", dif:1, pastore:1},
+ {q:"Nel 2021 quale interista fu il primo in Serie A a segnare rigori sia di destro sia di sinistro?", a:"Ivan Perišić", alt:["perisic"], n:"Dalla Sfida Pastore Barsotti vs Ragusa.", dif:1, pastore:1},
+ {q:"Pescara-Palermo 2-0 del maggio 2017, ultima vittoria del Pescara in Serie A: Murić e quale rumeno segnarono?", a:"Alexandru Mitriță", alt:["mitrita"], n:"Dalla Sfida Pastore Trevisani vs Cattaneo.", dif:1, pastore:1},
+ {q:"Quale arbitro diresse sia Italia-Inghilterra sia la finale Italia-Spagna di Euro 2012?", a:"Pedro Proença", alt:["proenca"], n:"Dalla Sfida Pastore Trevisani vs Cattaneo.", dif:1, pastore:1},
+ {q:"Pescara-Milan 4-5 del settembre 1992: qual era il risultato dopo un quarto d'ora?", a:"3-2", alt:["3 a 2","3-2 pescara","3 2"], n:"3-2 per il Pescara, poi la rimonta del Milan con la tripletta di Van Basten. Dalla Sfida Pastore Trevisani vs Cattaneo.", dif:1, pastore:1},
+ {q:"Inter-Parma di Coppa Italia del febbraio 1999: quale arbitro espulse in un colpo solo Bergomi, Colonnese e Zanetti?", a:"Stefano Braschi", n:"Dalla Sfida Pastore Trevisani vs Cattaneo.", dif:1, pastore:1},
+ {q:"Nel monologo «Credo…» del film Radiofreccia, Accorsi cita le rovesciate di quale attaccante dell'Inter?", a:"Roberto Boninsegna", alt:["bonimba"], n:"Dalla Sfida Pastore Trevisani vs Ragusa.", dif:1, pastore:1},
+ {q:"Pierluigi Collina arbitrava per la sezione di Viareggio: in quale città è nato?", a:"Bologna", n:"Dalla Sfida Pastore Trevisani vs Ragusa.", dif:1, pastore:1},
+ {q:"Graziano Cesari arbitrava per la sezione di Genova: in quale città è nato?", a:"Parma", n:"Dalla Sfida Pastore Trevisani vs Ragusa.", dif:1, pastore:1},
+ {q:"Euro 96: come si chiama lo stadio di Leeds che ospitò partite del torneo?", a:"Elland Road", n:"Dalla Sfida Pastore Ambrosini vs Ferrè.", dif:1, pastore:1},
+ {q:"Coppa UEFA 2000-01: la Fiorentina fu eliminata al primo turno dal Tirol. Di quale città era?", a:"Innsbruck", n:"Dalla Sfida Pastore Ambrosini vs Ferrè.", dif:1, pastore:1},
+ {q:"Coppa UEFA 2000-01: al primo turno l'Inter affrontò il Ruch. Di quale città polacca?", a:"Chorzów", alt:["chorzow"], n:"L'Inter passò 7-1 tra andata e ritorno. Dalla Sfida Pastore Ambrosini vs Ferrè.", dif:1, pastore:1},
+ {q:"Il derby delle Asturie si gioca tra il Real Oviedo e quale squadra?", a:"Sporting Gijón", alt:["sporting","gijon","sporting de gijon"], n:"Dalla Sfida Pastore Ambrosini vs Ferrè.", dif:1, pastore:1},
+ {q:"Prima del St Mary's, in quale stadio giocava il Southampton di Matthew Le Tissier?", a:"The Dell", alt:["dell"], n:"Dalla Sfida Pastore Ambrosini vs Ferrè.", dif:1, pastore:1},
+ {q:"Bodø è la città più a nord ad aver ospitato una partita di Champions dalla fase a gironi in poi. Qual è la più a sud?", a:"Tel Aviv", n:"Dalla Sfida Pastore Ambrosini vs Ferrè.", dif:1, pastore:1},
+ {q:"Quale club giocò la sua unica stagione in Premier League nel 1997-98 e gioca tuttora all'Oakwell?", a:"Barnsley", n:"Dalla Sfida Pastore Ambrosini vs Ferrè.", dif:1, pastore:1},
+ {q:"Coppa UEFA 1993-94: l'Inter vinse 1-0 a Carrow Road, gol di Bergkamp su rigore. Contro chi?", a:"Norwich City", alt:["norwich"], n:"Domanda preparata per la Sfida Pastore Ambrosini vs Ferrè.", dif:1, pastore:1},
+ {q:"Tra le 11 città italiane oggi più popolose, una sola non ospitò partite di Italia 90. Quale?", a:"Catania", n:"Domanda preparata per la Sfida Pastore Ambrosini vs Ferrè.", dif:1, pastore:1},
+ {q:"Mondiali 2002: chi segnò il primo gol del Brasile nel torneo, contro la Turchia?", a:"Ronaldo", alt:["ronaldo nazario","il fenomeno"], n:"Brasile-Turchia 2-1, poi il rigore di Rivaldo. Dalla live di Pastore sui Mondiali 2002.", dif:1, pastore:1},
+ {q:"Ai Mondiali 2002 c'erano due CT italiani: Trapattoni con l'Italia e chi con il Paraguay?", a:"Cesare Maldini", n:"Dalla live di Pastore sui Mondiali 2002.", dif:1, pastore:1},
+ {q:"Mondiali 2002: quale nazionale fu eliminata ai rigori dalla Corea del Sud nei quarti, tra furiose polemiche sull'arbitraggio?", a:"Spagna", n:"I giornali spagnoli scrissero che l'Italia li aveva avvertiti. Dalla live di Pastore sui Mondiali 2002.", dif:1, pastore:1},
+ {q:"Come si chiamava il pallone ufficiale dei Mondiali 2002?", a:"Fevernova", n:"Dalla live di Pastore sui Mondiali 2002.", dif:1, pastore:1},
+ {q:"Che numero di maglia aveva Ibrahimović con la Svezia ai Mondiali 2002?", a:"21", alt:["ventuno"], n:"Allora giocava nell'Ajax. Dalla live di Pastore sui Mondiali 2002.", dif:1, pastore:1},
+ {q:"Chi segnò dopo 11 secondi il gol più veloce della storia dei Mondiali, nella finale per il terzo posto del 2002?", a:"Hakan Şükür", alt:["hakan sukur","sukur"], n:"Corea del Sud-Turchia 2-3. Dalla live di Pastore sui Mondiali 2002.", dif:1, pastore:1},
+ {q:"Chi segnò il primo gol in casa dell'Inter di Mancini, dopo un minuto di Inter-Basilea dell'agosto 2004?", a:"Adriano", n:"Dalla live di Pastore sull'Inter di Mancini.", dif:1, pastore:1},
+ {q:"Marzo 2008: dopo l'eliminazione in Champions contro quale squadra Mancini annunciò che avrebbe lasciato l'Inter?", a:"Liverpool", n:"Poi ci ripensò, ma a fine stagione arrivò Mourinho. Dalla live di Pastore sull'Inter di Mancini.", dif:1, pastore:1},
+ {q:"Da quale club l'Inter prese Maicon nell'estate 2006?", a:"Monaco", alt:["as monaco"], n:"Dalla live di Pastore sull'Inter di Mancini.", dif:1, pastore:1},
+ {q:"Chi segnò il gol più veloce di Francia '98, dopo circa un minuto di Nigeria-Paraguay?", a:"Celso Ayala", n:"Dalla live di Pastore su Francia '98.", dif:1, pastore:1},
+ {q:"Olanda-Croazia 1-2, finale per il terzo posto di Francia '98: chi segnò il gol olandese?", a:"Boudewijn Zenden", alt:["zenden","bolo zenden"], n:"Per la Croazia Prosinečki e Šuker. Dalla live di Pastore su Francia '98.", dif:1, pastore:1},
+ {q:"Quale nazionale subì più gol a Francia '98?", a:"Brasile", n:"10 gol in 7 partite. Dalla live di Pastore su Francia '98.", dif:1, pastore:1},
+ {q:"Chi segnò il primo golden goal della storia dei Mondiali, a Francia '98?", a:"Laurent Blanc", n:"Francia-Paraguay 1-0 negli ottavi, a Lens. Dalla live di Pastore su Francia '98.", dif:1, pastore:1},
+ {q:"Aprile 2012: Pirlo sbagliò due rigori in tre giorni. Il primo contro la Roma, il secondo contro quale squadra?", a:"Cesena", n:"Dalla Sfida Pastore Giorgino vs Bartoloni.", dif:1, pastore:1},
+ {q:"Manchester United-Fiorentina 3-1, Champions del marzo 2000: per quanti minuti la Fiorentina restò in vantaggio a Old Trafford?", a:"4", alt:["4 minuti","quattro","quattro minuti"], n:"Batistuta al 16', pareggio di Cole al 20'. Dalla Sfida Pastore Giorgino vs Bartoloni.", dif:1, pastore:1},
+ {q:"Chi segnò l'ultimo gol in campionato della Juventus 2011-12, su rigore all'ultima giornata?", a:"Andrea Barzagli", n:"Juventus-Atalanta 3-1. Dalla live di Pastore sulla Juventus 2011-12.", dif:1, pastore:1},
+ {q:"Cesena-Juventus dell'aprile 2012 fu rinviata di dieci giorni: il calcio si fermò per la morte in campo di quale giocatore del Livorno?", a:"Piermario Morosini", n:"Dalla live di Pastore sulla Juventus 2011-12.", dif:1, pastore:1},
+ {q:"Ottobre 2011: chi annunciò all'assemblea degli azionisti che quella sarebbe stata l'ultima stagione di Del Piero alla Juve?", a:"Andrea Agnelli", n:"Dalla live di Pastore sulla Juventus 2011-12.", dif:1, pastore:1},
+ {q:"Contro quale squadra si giocò la prima partita della storia dello Juventus Stadium?", a:"Notts County", n:"Amichevole dell'8 settembre 2011: dal Notts County la Juve aveva preso i colori bianconeri. Dalla live di Pastore sulla Juventus 2011-12.", dif:1, pastore:1}
 ],
 
 /* ---------- INDOVINA IL DETTAGLIO (scene famose, a prenotazione) ---------- */
@@ -73,7 +151,56 @@ dettaglio: [
  {q:"Chi esultava aprendo le braccia come un aeroplano?", a:"Vincenzo Montella", alt:["aeroplanino"]},
  {q:"Finale di Champions 2007 ad Atene: chi mostrò la maglietta «I belong to Jesus»?", a:"Kaká", alt:["kaka","ricardo kaka"]},
  {q:"Semifinale 2006 a Dortmund: chi corse urlando e scuotendo la testa dopo l'1-0 alla Germania?", a:"Fabio Grosso"},
- {q:"Corea-Italia 2002: quale italiano fu espulso per una presunta simulazione?", a:"Francesco Totti"}
+ {q:"Corea-Italia 2002: quale italiano fu espulso per una presunta simulazione?", a:"Francesco Totti"},
+ /* --- difficili --- */
+ {q:"Mondiale 1966: quale nordcoreano segnò il gol che eliminò l'Italia?", a:"Pak Doo-ik", alt:["pak doo ik","pak"], dif:1},
+ {q:"Finale di Champions 1994 ad Atene: chi segnò il 3-0 al Barcellona con un pallonetto da lontanissimo?", a:"Dejan Savićević", alt:["savicevic","genio"], dif:1},
+ {q:"Italia-Brasile 3-2 del 1982: chi bloccò sulla linea, all'ultimo minuto, il colpo di testa di Oscar?", a:"Dino Zoff", dif:1},
+ {q:"Semifinale di Italia '90 a Napoli: quale argentino pareggiò di testa, anticipando Zenga in uscita?", a:"Claudio Caniggia", dif:1},
+ {q:"Semifinale di Italia '90: quale portiere argentino parò i rigori di Donadoni e Serena?", a:"Sergio Goycochea", dif:1},
+ {q:"Francia '98, Italia-Francia ai rigori: chi colpì la traversa con l'ultimo rigore azzurro?", a:"Luigi Di Biagio", alt:["di biagio"], dif:1},
+ {q:"Euro 2004, il «biscotto» Svezia-Danimarca 2-2: chi segnò il pareggio svedese all'89'?", a:"Mattias Jonson", dif:1},
+ {q:"Euro 2004, Italia-Svezia 1-1: chi pareggiò per la Svezia con un colpo di tacco al volo?", a:"Zlatan Ibrahimović", alt:["ibrahimovic","ibra"], dif:1},
+ {q:"Mondiale 2006, Italia-Australia: quale difensore australiano scivolò su Grosso causando il rigore al 95'?", a:"Lucas Neill", dif:1},
+ {q:"Mondiale 2006, ottavi contro l'Australia: quale italiano fu espulso a inizio secondo tempo?", a:"Marco Materazzi", dif:1},
+ {q:"Mondiale 2006, quarti Italia-Ucraina: chi segnò l'1-0 dopo pochi minuti?", a:"Gianluca Zambrotta", dif:1},
+ {q:"Semifinale di Champions 2003, derby di ritorno: chi segnò il pareggio dell'Inter che non bastò?", a:"Obafemi Martins", alt:["oba oba"], dif:1},
+ {q:"14 maggio 2000, Perugia-Juventus sotto il diluvio: chi segnò il gol che costò lo scudetto ai bianconeri?", a:"Alessandro Calori", dif:1},
+ {q:"5 maggio 2002, Lazio-Inter 4-2: quale ceco segnò una doppietta per la Lazio?", a:"Karel Poborský", alt:["poborsky"], dif:1},
+ {q:"USA '94, Italia-Norvegia: quale portiere azzurro fu espulso, costringendo Sacchi a togliere Baggio?", a:"Gianluca Pagliuca", dif:1},
+ {q:"Finale di Champions 1999 Bayern-Manchester United: chi segnò su punizione il gol del Bayern?", a:"Mario Basler", dif:1},
+ {q:"Finale di Istanbul 2005: chi segnò il gol del Milan dopo meno di un minuto?", a:"Paolo Maldini", dif:1},
+ {q:"Finale di Champions 1996 Juventus-Ajax: quale portiere parò due rigori?", a:"Angelo Peruzzi", dif:1},
+ {q:"Finale di Coppa UEFA 1998 a Parigi, Inter-Lazio 3-0: chi segnò il 2-0 con un gran tiro dal limite?", a:"Javier Zanetti", alt:["pupi"], dif:1},
+ {q:"Juventus-Inter del 26 aprile 1998, il contatto Iuliano-Ronaldo: chi era l'arbitro?", a:"Piero Ceccarini", dif:1},
+ {q:"Quarti di Champions 2005, derby Inter-Milan sospeso: quale portiere fu colpito da un fumogeno?", a:"Dida", alt:["nelson dida"], dif:1},
+ {q:"Finale di Champions 1997 Juventus-Dortmund: chi segnò il gol bianconero di tacco?", a:"Alessandro Del Piero", alt:["del piero"], dif:1},
+ {q:"USA '94, ottavi Italia-Nigeria: quale italiano fu espulso poco dopo essere entrato?", a:"Gianfranco Zola", dif:1},
+ /* --- dalle Sfide Pastore e dalle live di Giuseppe Pastore (pastore:1) --- */
+ {q:"Mondiale Under 20 2005, Italia-Canada 4-1: doppietta di Pellè, un gol di De Martino e uno di quale centrocampista?", a:"Daniele Galloppa", n:"Dalla Sfida Pastore Marinozzi vs Siani.", dif:1, pastore:1},
+ {q:"Derby di Genova 1-1 del 2015: con quale suo difensore se la prese duramente Mihajlović, allenatore della Sampdoria?", a:"Vasco Regini", n:"Dalla Sfida Pastore Barsotti vs Ragusa.", dif:1, pastore:1},
+ {q:"Euro 2020, Italia-Svizzera 3-0: quale azzurro segnò una doppietta, un gol di destro e uno di sinistro?", a:"Manuel Locatelli", n:"Dalla Sfida Pastore Barsotti vs Ragusa.", dif:1, pastore:1},
+ {q:"Quale centrocampista danese del Genoa segnò in due derby della Lanterna nel 2020, in campionato e in Coppa Italia?", a:"Lukas Lerager", n:"Dalla Sfida Pastore Barsotti vs Ragusa.", dif:1, pastore:1},
+ {q:"Bologna-Crotone del novembre 2017: chi segnò due punizioni, una di sinistro e una di destro?", a:"Simone Verdi", n:"Dalla Sfida Pastore Barsotti vs Ragusa.", dif:1, pastore:1},
+ {q:"Derby di Genova del 30 aprile 2022: quale sampdoriano toccò di mano, causando il rigore poi parato da Audero a Criscito?", a:"Alex Ferrari", n:"Su colpo di testa di Destro. Dalla Sfida Pastore Barsotti vs Ragusa.", dif:1, pastore:1},
+ {q:"Pescara-Juventus 2-0 del febbraio 1988, con Galeone in panchina: dopo il gol di Júnior, chi segnò il raddoppio?", a:"Rocco Pagano", n:"Dalla Sfida Pastore Trevisani vs Cattaneo.", dif:1, pastore:1},
+ {q:"Milan-Juventus del febbraio 2012, il gol fantasma di Muntari: chi era l'arbitro?", a:"Paolo Tagliavento", n:"Dalla Sfida Pastore Trevisani vs Cattaneo.", dif:1, pastore:1},
+ {q:"Italia-Fær Øer 5-0 del settembre 2010, esordio in Nazionale di Viviano: chi giocò terzino sinistro?", a:"Luca Antonelli", n:"A destra c'era De Silvestri. Dalla Sfida Pastore Viviano vs Biasin.", dif:1, pastore:1},
+ {q:"Juventus-Inter 3-2 del maggio 2021, quella del discusso rigore finale per Cuadrado: chi era l'arbitro?", a:"Gianpaolo Calvarese", n:"Al VAR c'era Irrati. Dalla Sfida Pastore Trevisani vs Ragusa.", dif:1, pastore:1},
+ {q:"Derby di Genova del 14 aprile 2013, finito 1-1: quale difensore della Sampdoria fu espulso?", a:"Andrea Costa", n:"Dalla Sfida Pastore Trevisani vs Ragusa.", dif:1, pastore:1},
+ {q:"Mondiali 2002: contro quale nazionale i tifosi sudcoreani esposero la coreografia «AGAIN 1966»?", a:"Italia", n:"Negli ottavi a Daejeon: nel 1966 la Corea del Nord aveva eliminato l'Italia. Dalla live di Pastore sui Mondiali 2002.", dif:1, pastore:1},
+ {q:"Mondiali 2002, girone della Spagna: come finì Sudafrica-Spagna?", a:"2-3", alt:["2 a 3","3-2","3 a 2"], n:"Doppietta di Raúl e gol di Mendieta. Dalla live di Pastore sui Mondiali 2002.", dif:1, pastore:1},
+ {q:"Derby di Champions dell'aprile 2005, sospeso per i fumogeni (uno colpì Dida): chi aveva segnato per il Milan?", a:"Andriy Shevchenko", alt:["shevchenko","sheva"], n:"Finì 0-3 a tavolino. Dalla live di Pastore sull'Inter di Mancini.", dif:1, pastore:1},
+ {q:"Inter-Sampdoria del gennaio 2005: l'Inter rimontò da 0-2 a 3-2 nel recupero. Chi segnò il gol vittoria?", a:"Álvaro Recoba", alt:["recoba","el chino"], n:"Prima avevano segnato Martins e Vieri. Dalla live di Pastore sull'Inter di Mancini.", dif:1, pastore:1},
+ {q:"Febbraio 2007: chi segnò in rovesciata il gol dell'Udinese nell'1-1 che interruppe le 17 vittorie di fila dell'Inter?", a:"Christian Obodo", alt:["obodo"], n:"Pareggiò Crespo. Dalla live di Pastore sull'Inter di Mancini.", dif:1, pastore:1},
+ {q:"Messina-Inter del novembre 2005: quale difensore del Messina prese il pallone in mano per lasciare il campo, bersagliato da cori razzisti?", a:"Marc Zoro", alt:["zoro"], n:"Lo convinsero a restare Adriano e Martins. Dalla live di Pastore sull'Inter di Mancini.", dif:1, pastore:1},
+ {q:"Inter-Siena 2-2 del maggio 2008: chi sbagliò il rigore che poteva dare subito lo scudetto all'Inter?", a:"Marco Materazzi", n:"Parò Manninger; lo scudetto arrivò la settimana dopo a Parma. Dalla live di Pastore sull'Inter di Mancini.", dif:1, pastore:1},
+ {q:"Coppa Italia 1999, semifinale Fiorentina-Bologna 2-2: chi segnò la doppietta del Bologna?", a:"Jonatan Binotto", alt:["binotto"], n:"Dalla Sfida Pastore Giorgino vs Bartoloni.", dif:1, pastore:1},
+ {q:"Juventus-Palermo 3-0 del novembre 2011: segnarono Pepe, Matri e chi altro?", a:"Claudio Marchisio", n:"Dalla Sfida Pastore Giorgino vs Bartoloni.", dif:1, pastore:1},
+ {q:"Bari-Fiorentina del gennaio 2000: con l'attacco decimato, Trapattoni mise accanto a Enrico Chiesa un greco della Primavera. Chi?", a:"Georgios Vakouftsis", alt:["vakouftsis"], n:"Dalla Sfida Pastore Giorgino vs Bartoloni.", dif:1, pastore:1},
+ {q:"Juventus-Cesena del dicembre 2011: espulso il portiere a cambi finiti, quale difensore andò in porta e subì il rigore di Vidal?", a:"Guillermo Rodríguez", alt:["rodriguez"], n:"Dalla Sfida Pastore Giorgino vs Bartoloni.", dif:1, pastore:1},
+ {q:"Cesena-Juventus 0-1 dell'aprile 2012: chi segnò il gol bianconero?", a:"Marco Borriello", n:"Una delle 8 vittorie di fila della Juve di Conte. Dalla live di Pastore sulla Juventus 2011-12.", dif:1, pastore:1},
+ {q:"Fiorentina-Juventus 0-5 del marzo 2012: segnarono Vučinić, Vidal, Marchisio, Pirlo e quale jolly arrivato a gennaio?", a:"Simone Padoin", n:"Dalla live di Pastore sulla Juventus 2011-12.", dif:1, pastore:1}
 ],
 
 /* ---------- IDENTIKIT (indizi dal più difficile al più facile) ---------- */
@@ -89,7 +216,47 @@ identikit: [
  {a:"Diego Armando Maradona", alt:["maradona","diego maradona"], clues:["Ha giocato in Argentinos Juniors, Boca, Barcellona, Siviglia e Newell's.","Ha vinto due scudetti in Italia.","Campione del mondo nel 1986.","«La mano de Dios».","«El Pibe de Oro»."]},
  {a:"Alessandro Nesta", clues:["Ha chiuso la carriera tra Canada e India.","Si è infortunato durante il Mondiale 2006.","Ha vinto due Champions League con il Milan.","Era il capitano della Lazio dello scudetto 2000.","Difensore centrale romano, elegantissimo."]},
  {a:"Andriy Shevchenko", alt:["sheva","shevchenko"], clues:["È cresciuto nella Dinamo Kiev.","Ha giocato anche nel Chelsea.","Pallone d'Oro 2004.","Segnò il rigore decisivo nella finale di Manchester 2003.","Attaccante ucraino del Milan, «Sheva»."]},
- {a:"Ronaldo", alt:["ronaldo nazario","il fenomeno","ronaldo luis nazario"], clues:["Ha giocato in Cruzeiro, PSV e Corinthians.","Ha vestito le maglie di Inter, Real Madrid e Milan.","Due Palloni d'Oro, 1997 e 2002.","Otto gol nel Mondiale 2002.","«Il Fenomeno»."]}
+ {a:"Ronaldo", alt:["ronaldo nazario","il fenomeno","ronaldo luis nazario"], clues:["Ha giocato in Cruzeiro, PSV e Corinthians.","Ha vestito le maglie di Inter, Real Madrid e Milan.","Due Palloni d'Oro, 1997 e 2002.","Otto gol nel Mondiale 2002.","«Il Fenomeno»."]},
+ /* --- difficili --- */
+ {a:"Dario Hübner", alt:["hubner","tatanka"], dif:1, clues:["Ha esordito in Serie A a 30 anni, con il Brescia.","È stato capocannoniere in Serie C1, in Serie B e in Serie A.","Famoso per la sigaretta nello spogliatoio, anche a fine partita.","Nel 2002 fu capocannoniere della Serie A con il Piacenza.","Lo chiamavano «Tatanka»."]},
+ {a:"Gianfranco Zola", dif:1, clues:["È nato a Oliena, in provincia di Nuoro.","Arrivò al Napoli nel 1989, all'ombra di Maradona.","Dopo il Parma si trasferì in Inghilterra.","Vinse la Coppa delle Coppe 1998 segnando in finale.","«Magic Box», idolo del Chelsea, ha chiuso la carriera nel Cagliari."]},
+ {a:"Siniša Mihajlović", alt:["mihajlovic","sinisa"], dif:1, clues:["Ha vinto la Coppa dei Campioni 1991 con la Stella Rossa.","In Serie A ha giocato con Roma, Sampdoria, Lazio e Inter.","Nel 1998 segnò tre gol su punizione nella stessa partita, contro la Sampdoria.","Da allenatore ha guidato Bologna, Torino, Milan e Sampdoria.","Serbo, sinistro micidiale sui calci piazzati."]},
+ {a:"Dino Baggio", dif:1, clues:["A USA '94 segnò contro la Norvegia (gol vittoria) e contro la Spagna.","Vinse la Coppa UEFA 1995 segnando in entrambe le finali contro la Juventus.","Ha giocato in Torino, Inter, Juventus, Parma e Lazio.","Centrocampista veneto, alto e potente.","Ha lo stesso cognome del Divin Codino, ma non sono parenti."]},
+ {a:"Marcelo Salas", alt:["matador"], dif:1, clues:["Fu idolo dell'Universidad de Chile e del River Plate.","Segnò il gol decisivo in una Supercoppa europea contro il Manchester United.","Giocava nella Lazio dello scudetto 2000.","Dal 2001 al 2003 ha giocato nella Juventus.","Cileno, detto «El Matador»."]},
+ {a:"Oliver Bierhoff", dif:1, clues:["Ha giocato in Austria, nel Salisburgo.","Fu capocannoniere della Serie B con l'Ascoli.","Capocannoniere della Serie A 1997-98 con l'Udinese.","Segnò il primo golden gol della storia in una finale, a Euro '96.","Centravanti tedesco del Milan dello scudetto 1999."]},
+ {a:"Iván Zamorano", alt:["zamorano","bam bam"], dif:1, clues:["Ha giocato in Svizzera, nel San Gallo.","Capocannoniere della Liga 1994-95 con il Real Madrid.","Segnò il primo gol nella finale di Coppa UEFA 1998 a Parigi.","All'Inter indossò il numero «1+8».","Cileno, detto «Bam Bam»."]},
+ {a:"Faustino Asprilla", alt:["tino asprilla","asprilla"], dif:1, clues:["Ha esordito tra i professionisti nel Cúcuta Deportivo.","Nel 1993 interruppe con una punizione la lunga imbattibilità del Milan di Capello.","Ha giocato anche nel Newcastle.","Con il Parma ha vinto Coppa delle Coppe e Coppa UEFA.","Colombiano, esultava con le capriole."]},
+ {a:"Pavel Nedvěd", alt:["nedved","furia ceca"], dif:1, clues:["Ha giocato nel Dukla e nello Sparta Praga.","Segnò il gol decisivo nella finale di Coppa delle Coppe 1999.","Saltò per squalifica la finale di Champions 2003.","Pallone d'Oro 2003.","Biondo e instancabile, la «Furia Ceca»."]},
+ /* --- dalle Sfide Pastore e dalle live di Giuseppe Pastore (pastore:1) --- */
+ {a:"Timothy Weah", alt:["tim weah"], n:"Il gioco dei trasferimenti, dalla Sfida Pastore Marinozzi vs Siani.", dif:1, pastore:1, clues:["Trasferimento da 12,5 milioni.","Mercato estivo 2023.","Esterno di fascia, statunitense.","Arriva dal Lille.","Va alla Juventus."]},
+ {a:"Antonio Rüdiger", alt:["rudiger","ruediger"], n:"Il gioco dei trasferimenti, dalla Sfida Pastore Marinozzi vs Siani.", dif:1, pastore:1, clues:["Trasferimento da 35 milioni.","Estate 2017.","Difensore centrale, tedesco.","Lascia la Roma.","Va al Chelsea."]},
+ {a:"Arthur Cabral", n:"Il gioco dei trasferimenti, dalla Sfida Pastore Marinozzi vs Siani.", dif:1, pastore:1, clues:["Trasferimento da 15,5 milioni.","Mercato di gennaio 2022.","Prima punta, brasiliano.","Arriva dal Basilea.","Va alla Fiorentina per sostituire Vlahović."]},
+ {a:"Medhi Benatia", alt:["mehdi benatia"], n:"Il gioco dei trasferimenti, dalla Sfida Pastore Barsotti vs Ragusa.", dif:1, pastore:1, clues:["Trasferimento da 13,5 milioni.","Estate 2013.","Difensore centrale, marocchino.","Arriva dall'Udinese.","Va alla Roma."]},
+ {a:"Weston McKennie", alt:["mckennie"], n:"Il gioco dei trasferimenti, dalla Sfida Pastore Barsotti vs Ragusa.", dif:1, pastore:1, clues:["Prestito oneroso da 4,5 milioni, poi il riscatto.","Estate 2020.","Centrocampista, statunitense.","Arriva dallo Schalke 04.","Va alla Juventus."]},
+ {a:"Vedat Muriqi", alt:["muriqi"], n:"Il gioco dei trasferimenti, dalla Sfida Pastore Barsotti vs Ragusa.", dif:1, pastore:1, clues:["Trasferimento da circa 20 milioni.","Estate 2020.","Attaccante, kosovaro.","Arriva dal Fenerbahçe.","Va alla Lazio."]},
+ {a:"Roberto Baggio", n:"Il gioco dei trasferimenti, dalla Sfida Pastore Trevisani vs Cattaneo.", dif:1, pastore:1, clues:["Trasferimento da 5,5 miliardi di lire.","Estate 1997.","Attaccante, italiano.","Lascia il Milan.","Va al Bologna."]},
+ {a:"Rodrigo Bentancur", alt:["bentancur"], n:"Il gioco dei trasferimenti, dalla Sfida Pastore Trevisani vs Cattaneo.", dif:1, pastore:1, clues:["Estate 2017.","Centrocampista.","Uruguaiano.","Arriva dal Boca Juniors.","Va alla Juventus."]},
+ {a:"Eljif Elmas", alt:["elmas"], n:"Il gioco dei trasferimenti, dalla Sfida Pastore Trevisani vs Cattaneo.", dif:1, pastore:1, clues:["Trasferimento da circa 25 milioni.","Mercato di gennaio 2024.","Centrocampista, macedone.","Lascia il Napoli.","Va al Lipsia."]},
+ {a:"Angelo Ogbonna", n:"Il gioco dei trasferimenti, dalla Sfida Pastore Viviano vs Biasin.", dif:1, pastore:1, clues:["Trasferimento da 15 milioni.","Estate 2013.","Difensore centrale, italiano.","Lascia il Torino.","Va alla Juventus."]},
+ {a:"Krzysztof Piątek", alt:["piatek"], n:"Il gioco dei trasferimenti, dalla Sfida Pastore Viviano vs Biasin.", dif:1, pastore:1, clues:["Trasferimento da 4,5 milioni.","Estate 2018.","Prima punta, polacco.","Arriva dal Cracovia.","Va al Genoa."]},
+ {a:"Gaizka Mendieta", n:"Il gioco dei trasferimenti, dalla Sfida Pastore Viviano vs Biasin.", dif:1, pastore:1, clues:["Trasferimento da circa 89 miliardi di lire.","Estate 2001.","Centrocampista, spagnolo.","Lascia il Valencia.","Va alla Lazio."]},
+ {a:"Andrea Conti", n:"Il gioco dei trasferimenti, dalla Sfida Pastore Trevisani vs Ragusa.", dif:1, pastore:1, clues:["Trasferimento da 24 milioni.","Estate 2017.","Terzino destro, italiano.","Lascia l'Atalanta.","Va al Milan."]},
+ {a:"Adem Ljajić", alt:["ljajic"], n:"Il gioco dei trasferimenti, dalla Sfida Pastore Trevisani vs Ragusa.", dif:1, pastore:1, clues:["Trasferimento da circa 7 milioni.","Stagione 2009-10.","Trequartista, serbo.","Arriva dal Partizan Belgrado.","Va alla Fiorentina."]},
+ {a:"Mehdi Taremi", alt:["taremi"], n:"Il gioco dei trasferimenti, dalla Sfida Pastore Trevisani vs Ragusa.", dif:1, pastore:1, clues:["Arriva a parametro zero.","Estate 2024.","Attaccante, iraniano.","Lascia il Porto.","Va all'Inter."]},
+ {a:"Milan Škriniar", alt:["skriniar"], n:"Il gioco dei trasferimenti, dalla Sfida Pastore Ambrosini vs Ferrè.", dif:1, pastore:1, clues:["Operazione da circa 34 milioni, contropartita compresa.","Estate 2017.","Difensore centrale, slovacco.","Lascia la Sampdoria.","Va all'Inter."]},
+ {a:"Mario Balotelli", n:"Il gioco dei trasferimenti, dalla Sfida Pastore Ambrosini vs Ferrè.", dif:1, pastore:1, clues:["Trasferimento da 20 milioni.","Estate 2014.","Prima punta, italiano.","Lascia il Milan.","Va al Liverpool."]},
+ {a:"Juan Sebastián Verón", alt:["veron","la brujita"], n:"Il gioco dei trasferimenti, dalla Sfida Pastore Ambrosini vs Ferrè.", dif:1, pastore:1, clues:["Trasferimento pagato in miliardi di lire.","Estate 1998.","Centrocampista centrale, argentino.","Lascia la Sampdoria.","Va al Parma."]},
+ {a:"Timothy Castagne", alt:["castagne"], n:"Il gioco dei trasferimenti, dalla Sfida Pastore Giorgino vs Bartoloni.", dif:1, pastore:1, clues:["Trasferimento da circa 21 milioni.","Estate 2020.","Esterno destro, belga.","Lascia l'Atalanta.","Va al Leicester."]},
+ {a:"Gary Medel", alt:["medel"], n:"Il gioco dei trasferimenti, dalla Sfida Pastore Giorgino vs Bartoloni.", dif:1, pastore:1, clues:["Trasferimento da circa 8 milioni.","Estate 2014.","Centrocampista, cileno.","Arriva dal Cardiff City.","Va all'Inter."]},
+ {a:"Giacomo Raspadori", n:"Il gioco dei trasferimenti, dalla Sfida Pastore Giorgino vs Bartoloni.", dif:1, pastore:1, clues:["Prestito con obbligo di riscatto, 30 milioni in tutto.","Estate 2022.","Attaccante, italiano.","Lascia il Sassuolo.","Va al Napoli."]},
+ {a:"Ma Mingyu", alt:["ma"], n:"Capitano della Cina ai Mondiali 2002. Dalla live di Pastore sui Mondiali 2002.", dif:1, pastore:1, clues:["Nella sua squadra italiana giocò una sola partita, un'amichevole.","Costò un miliardo di lire.","Il suo cognome, in italiano, è una congiunzione.","Fece il primo tiro della storia della sua nazionale ai Mondiali.","Primo giocatore del suo paese arrivato in Serie A, al Perugia."]},
+ {a:"Bora Milutinović", alt:["milutinovic","bora","velibor milutinovic"], n:"Messico 1986, Costa Rica 1990, Stati Uniti 1994, Nigeria 1998, Cina 2002. Dalla live di Pastore sui Mondiali 2002.", dif:1, pastore:1, clues:["Nel 1987 ha allenato per poche settimane l'Udinese.","Suo fratello Miloš ha giocato i Mondiali con la Jugoslavia.","A Italia 90 la sua squadra giocò con maglie bianconere chieste a Boniperti.","Ha allenato cinque nazionali diverse in cinque Mondiali di fila.","Nel 2002 era il CT della Cina."]},
+ {a:"Leonardo Bonucci", n:"Dalla live di Pastore sull'Inter di Mancini.", dif:1, pastore:1, clues:["Esordì in Serie A all'ultima giornata del 2005-06, in Cagliari-Inter 2-2.","Con l'Inter di Mancini giocò solo 4 partite.","È nato a Viterbo.","Ha giocato in Inter, Juventus e Milan.","Campione d'Europa con l'Italia nel 2021."]},
+ {a:"Pelé", alt:["pele","vitor hugo","vitor hugo gomes passos"], n:"Il portoghese Vítor Hugo Gomes Passos, all'Inter nel 2007-08. Dalla live di Pastore sull'Inter di Mancini.", dif:1, pastore:1, clues:["Ha giocato con Diego Costa nel Real Valladolid.","Ha giocato con Rui Patrício nelle nazionali giovanili portoghesi.","Nato nel 1987, centrocampista.","Con l'Inter di Mancini fece 15 presenze in Serie A.","Ha lo stesso soprannome del brasiliano più famoso della storia."]},
+ {a:"Benni McCarthy", alt:["mccarthy"], n:"Dalla live di Pastore su Francia '98.", dif:1, pastore:1, clues:["A Francia '98 segnò contro la Danimarca.","Nato a Città del Capo nel 1977.","Da allenatore: staff del Manchester United, poi CT del Kenya.","Vinse la Champions 2004 con il Porto di Mourinho.","È il miglior marcatore di sempre del Sudafrica."]},
+ {a:"Mario Stanić", alt:["stanic"], n:"Dalla live di Pastore su Francia '98.", dif:1, pastore:1, clues:["Nato a Sarajevo nel 1972.","Ha giocato nel Benfica e nel Club Brugge.","Bronzo con la Croazia a Francia '98.","Dopo l'Italia, quattro stagioni al Chelsea.","Dal 1996 al 2000 al Parma."]},
+ {a:"Simone Padoin", n:"Dalla live di Pastore sulla Juventus 2011-12.", dif:1, pastore:1, clues:["Friulano, classe 1984.","Dopo la Juve ha giocato nel Cagliari.","Dopo il ritiro è entrato nello staff di Allegri alla Juventus.","Arrivò alla Juve nel gennaio 2012 dall'Atalanta.","Jolly e portafortuna: cinque scudetti di fila in bianconero."]},
+ {a:"Michele Pazienza", alt:["pazienza"], n:"Dalla live di Pastore sulla Juventus 2011-12.", dif:1, pastore:1, clues:["Centrocampista pugliese, classe 1982.","Cresciuto nel Foggia, poi Udinese e Fiorentina.","Tre stagioni e mezzo al Napoli.","Arrivò alla Juve a parametro zero nell'estate 2011.","A gennaio 2012, dopo 8 presenze, Conte lo lasciò andare in prestito all'Udinese."]}
 ],
 
 /* ---------- INDOVINALO DALLA CARRIERA (6 squadre consecutive) ---------- */
@@ -108,7 +275,31 @@ carriera: [
  {a:"Ronaldo", alt:["ronaldo nazario","il fenomeno"], clubs:["Cruzeiro","PSV","Barcellona","Inter","Real Madrid","Milan"]},
  {a:"Christian Panucci", clubs:["Milan","Real Madrid","Inter","Chelsea","Monaco","Roma"]},
  {a:"Carlo Ancelotti", n:"Era la carriera da allenatore!", clubs:["Juventus (allenatore)","Milan","Chelsea","Paris Saint-Germain","Real Madrid","Bayern Monaco"]},
- {a:"Edinson Cavani", clubs:["Danubio","Palermo","Napoli","Paris Saint-Germain","Manchester United","Valencia"]}
+ {a:"Edinson Cavani", clubs:["Danubio","Palermo","Napoli","Paris Saint-Germain","Manchester United","Valencia"]},
+ /* --- difficili --- */
+ {a:"Giampaolo Pazzini", alt:["pazzo"], dif:1, clubs:["Atalanta","Fiorentina","Sampdoria","Inter","Milan","Hellas Verona"]},
+ {a:"Alberto Gilardino", alt:["gila"], dif:1, clubs:["Piacenza","Hellas Verona","Parma","Milan","Fiorentina","Genoa"]},
+ {a:"Luca Toni", dif:1, clubs:["Fiorenzuola","Lodigiani","Treviso","Vicenza","Brescia","Palermo"]},
+ {a:"Marco Di Vaio", alt:["di vaio"], dif:1, clubs:["Salernitana","Parma","Juventus","Valencia","Monaco","Genoa"]},
+ {a:"Vincenzo Montella", alt:["aeroplanino"], dif:1, clubs:["Empoli","Genoa","Sampdoria","Roma","Fulham","Sampdoria"]},
+ {a:"Enrico Chiesa", dif:1, clubs:["Cremonese","Sampdoria","Parma","Fiorentina","Lazio","Siena"]},
+ {a:"Fabrizio Ravanelli", alt:["penna bianca"], dif:1, clubs:["Reggiana","Juventus","Middlesbrough","Marsiglia","Lazio","Derby County"]},
+ {a:"Abel Balbo", dif:1, clubs:["River Plate","Udinese","Roma","Parma","Fiorentina","Roma"]},
+ {a:"Gianluca Zambrotta", dif:1, clubs:["Como","Bari","Juventus","Barcellona","Milan","Chiasso"]},
+ {a:"Paulo Sousa", dif:1, clubs:["Benfica","Sporting","Juventus","Borussia Dortmund","Inter","Parma"]},
+ {a:"Robbie Keane", dif:1, clubs:["Wolverhampton","Coventry","Inter","Leeds","Tottenham","Liverpool"]},
+ {a:"Walter Samuel", dif:1, clubs:["Newell's Old Boys","Boca Juniors","Roma","Real Madrid","Inter","Basilea"]},
+ {a:"Goran Pandev", dif:1, clubs:["Spezia","Ancona","Lazio","Inter","Napoli","Galatasaray"]},
+ {a:"Marco Materazzi", alt:["matrix"], dif:1, clubs:["Marsala","Trapani","Perugia","Carpi","Perugia","Everton"]},
+ {a:"Sebastian Giovinco", alt:["formica atomica"], dif:1, clubs:["Empoli","Juventus","Parma","Juventus","Toronto","Al-Hilal"]},
+ {a:"Graziano Pellè", alt:["pelle"], dif:1, clubs:["AZ Alkmaar","Parma","Sampdoria","Feyenoord","Southampton","Shandong Luneng"]},
+ {a:"Simone Zaza", dif:1, clubs:["Ascoli","Sassuolo","Juventus","West Ham","Valencia","Torino"]},
+ {a:"Diego Simeone", alt:["cholo","diego pablo simeone"], dif:1, clubs:["Vélez Sarsfield","Pisa","Siviglia","Atlético Madrid","Inter","Lazio"]},
+ {a:"Juan Sebastián Verón", alt:["veron","brujita"], dif:1, clubs:["Boca Juniors","Sampdoria","Parma","Lazio","Manchester United","Chelsea"]},
+ {a:"Patrick Kluivert", dif:1, clubs:["Ajax","Milan","Barcellona","Newcastle","Valencia","PSV"]},
+ {a:"Gian Piero Gasperini", alt:["gasperini","gasp"], n:"Era la carriera da allenatore!", dif:1, clubs:["Crotone (allenatore)","Genoa","Inter","Palermo","Genoa","Atalanta"]},
+ {a:"Claudio Ranieri", n:"Era la carriera da allenatore!", dif:1, clubs:["Cagliari (allenatore)","Napoli","Fiorentina","Valencia","Atlético Madrid","Chelsea"]},
+ {a:"Marco Borriello", dif:1, clubs:["West Ham","Genoa","Carpi","Atalanta","Cagliari","SPAL"]}
 ],
 
 /* ---------- FORMAZIONE CON I BUCHI (4 giocatori da trovare) ---------- */
@@ -122,7 +313,59 @@ formazioni: [
  {title:"Juventus – finale di Champions 1996 (Roma)", known:["POR Peruzzi","DC Ferrara","DC Vierchowod","CC Conte","CC Deschamps","ATT Vialli","ATT Del Piero"],
   slots:[{label:"Terzino destro",a:"Moreno Torricelli"},{label:"Terzino sinistro",a:"Gianluca Pessotto"},{label:"Regista portoghese",a:"Paulo Sousa"},{label:"Attaccante",a:"Fabrizio Ravanelli",alt:["penna bianca"]}]},
  {title:"Italia – finale di Euro 2021 (Wembley)", known:["POR Donnarumma","DC Bonucci","DC Chiellini","CC Barella","REG Jorginho","AD Chiesa","ATT Immobile"],
-  slots:[{label:"Terzino destro",a:"Giovanni Di Lorenzo",alt:["di lorenzo"]},{label:"Terzino sinistro",a:"Emerson Palmieri",alt:["emerson"]},{label:"Mezzala",a:"Marco Verratti"},{label:"Ala sinistra",a:"Lorenzo Insigne"}]}
+  slots:[{label:"Terzino destro",a:"Giovanni Di Lorenzo",alt:["di lorenzo"]},{label:"Terzino sinistro",a:"Emerson Palmieri",alt:["emerson"]},{label:"Mezzala",a:"Marco Verratti"},{label:"Ala sinistra",a:"Lorenzo Insigne"}]},
+ /* --- difficili --- */
+ {title:"Juventus – finale di Coppa dei Campioni 1985 (Bruxelles)", dif:1, known:["POR Tacconi","TS Cabrini","LIB Scirea","CC Tardelli","TQ Platini","ATT Rossi","ATT Boniek"],
+  slots:[{label:"Terzino destro",a:"Luciano Favero"},{label:"Stopper",a:"Sergio Brio"},{label:"Mediano",a:"Massimo Bonini"},{label:"Attaccante",a:"Massimo Briaschi"}]},
+ {title:"Parma – finale di Coppa UEFA 1999 (Mosca)", dif:1, known:["POR Buffon","DC Cannavaro","DC Sensini","CC Dino Baggio","REG Verón","ATT Crespo","ATT Chiesa"],
+  slots:[{label:"Difensore francese",a:"Lilian Thuram"},{label:"Esterno destro",a:"Diego Fuser"},{label:"Centrocampista francese",a:"Alain Boghossian"},{label:"Esterno sinistro",a:"Paolo Vanoli"}]},
+ {title:"Napoli – la formazione tipo del primo scudetto (1986-87)", dif:1, known:["POR Garella","TD Bruscolotti","TS Ferrara","CC De Napoli","ATT Giordano","TQ Maradona","ATT Carnevale"],
+  slots:[{label:"Stopper",a:"Moreno Ferrario"},{label:"Libero",a:"Alessandro Renica"},{label:"Mediano",a:"Salvatore Bagni"},{label:"Regista",a:"Francesco Romano"}]},
+ {title:"Italia – finale del Mondiale 1994 (Pasadena)", dif:1, known:["POR Pagliuca","LIB Baresi","DC Maldini","CC Albertini","CC Dino Baggio","CC Donadoni","ATT Roberto Baggio"],
+  slots:[{label:"Terzino destro",a:"Roberto Mussi"},{label:"Terzino sinistro",a:"Antonio Benarrivo"},{label:"Mezzala",a:"Nicola Berti"},{label:"Attaccante",a:"Daniele Massaro"}]},
+ /* --- dalle Sfide Pastore e dalle live di Giuseppe Pastore (pastore:1) --- */
+ {title:"Atalanta – Atalanta-Bayern 1-6, Champions 2026", dif:1, pastore:1, known:["POR Carnesecchi","TD Zappacosta","DC Hien","TS Bernasconi","CC Zalewski","CC Pašalić","ATT Scamacca"],
+  slots:[{label:"Difensore centrale",a:"Sead Kolašinac",alt:["kolasinac"]},{label:"Centrocampista",a:"Marten de Roon",alt:["de roon"]},{label:"Esterno",a:"Kamaldeen Sulemana"},{label:"Attaccante",a:"Nikola Krstović",alt:["krstovic"]}]},
+ {title:"Bayern – Atalanta-Bayern 1-6, Champions 2026", dif:1, pastore:1, known:["POR Urbig","TD Stanišić","DC Tah","TS Laimer","CC Kimmich","TQ Gnabry","AS Luis Díaz"],
+  slots:[{label:"Difensore centrale",a:"Dayot Upamecano"},{label:"Mediano",a:"Aleksandar Pavlović",alt:["pavlovic"]},{label:"Ala destra",a:"Michael Olise"},{label:"Centravanti",a:"Nicolas Jackson"}]},
+ {title:"Como – Como-Inter 3-4, Serie A aprile 2026", dif:1, pastore:1, known:["POR Butez","DC Diego Carlos","DC Kempf","TS Valle","CC Sergi Roberto","TQ Nico Paz","ATT Douvikas"],
+  slots:[{label:"Terzino destro",a:"Ignace Van der Brempt",alt:["van der brempt"]},{label:"Mediano",a:"Máximo Perrone",alt:["perrone"]},{label:"Ala destra",a:"Assane Diao"},{label:"Trequartista",a:"Martin Baturina"}]},
+ {title:"Inter – Como-Inter 3-4, Serie A aprile 2026", dif:1, pastore:1, known:["POR Sommer","DC Akanji","DC Acerbi","DC Bastoni","CC Barella","REG Çalhanoğlu","ATT Thuram"],
+  slots:[{label:"Esterno destro",a:"Denzel Dumfries"},{label:"Mezzala",a:"Piotr Zieliński",alt:["zielinski"]},{label:"Esterno sinistro",a:"Federico Dimarco"},{label:"Attaccante",a:"Francesco Pio Esposito",alt:["pio esposito"]}]},
+ {title:"Inter – Milan-Inter 0-2, semifinale di Champions 2023 (andata)", dif:1, pastore:1, known:["POR Onana","DC Acerbi","DC Bastoni","ED Dumfries","CC Barella","ES Dimarco","ATT Lautaro"],
+  slots:[{label:"Difensore",a:"Matteo Darmian"},{label:"Regista",a:"Hakan Çalhanoğlu",alt:["calhanoglu"]},{label:"Mezzala",a:"Henrikh Mkhitaryan",alt:["mkhitaryan"]},{label:"Centravanti",a:"Edin Džeko",alt:["dzeko"]}]},
+ {title:"Milan – Milan-Inter 0-2, semifinale di Champions 2023 (andata)", dif:1, pastore:1, known:["POR Maignan","TD Calabria","DC Tomori","TS Theo Hernández","CC Tonali","AD Saelemaekers","ATT Giroud"],
+  slots:[{label:"Difensore centrale",a:"Simon Kjær",alt:["kjaer"]},{label:"Mediano",a:"Rade Krunić",alt:["krunic"]},{label:"Trequartista",a:"Ismaël Bennacer",alt:["bennacer"]},{label:"Ala",a:"Brahim Díaz",alt:["brahim","brahim diaz"]}]},
+ {title:"Inter – finale di Coppa Italia 2023, Fiorentina-Inter 1-2", dif:1, pastore:1, known:["DC Acerbi","DC Bastoni","ED Dumfries","CC Barella","CC Çalhanoğlu","ES Dimarco","ATT Lautaro"],
+  slots:[{label:"Portiere",a:"Samir Handanović",alt:["handanovic"]},{label:"Difensore",a:"Matteo Darmian"},{label:"Centrocampista",a:"Marcelo Brozović",alt:["brozovic"]},{label:"Attaccante",a:"Edin Džeko",alt:["dzeko"]}]},
+ {title:"Fiorentina – finale di Coppa Italia 2023, Fiorentina-Inter 1-2", dif:1, pastore:1, known:["TD Dodô","DC Martínez Quarta","TS Biraghi","CC Amrabat","CC Castrovilli","AD Ikoné","AS Nico González"],
+  slots:[{label:"Portiere",a:"Pietro Terracciano"},{label:"Difensore centrale",a:"Nikola Milenković",alt:["milenkovic"]},{label:"Trequartista",a:"Giacomo Bonaventura",alt:["jack bonaventura"]},{label:"Centravanti",a:"Arthur Cabral"}]},
+ {title:"Real Madrid – finale di Champions 2016 a Milano, contro l'Atlético", dif:1, pastore:1, known:["TD Carvajal","DC Sergio Ramos","TS Marcelo","MED Casemiro","CC Kroos","CC Modrić","AS Cristiano Ronaldo"],
+  slots:[{label:"Portiere",a:"Keylor Navas",alt:["navas"]},{label:"Difensore centrale",a:"Pepe"},{label:"Ala destra",a:"Gareth Bale"},{label:"Centravanti",a:"Karim Benzema"}]},
+ {title:"Atlético Madrid – finale di Champions 2016 a Milano, contro il Real", dif:1, pastore:1, known:["POR Oblak","TD Juanfran","DC Godín","CC Gabi","CC Augusto Fernández","CC Koke","ATT Griezmann"],
+  slots:[{label:"Difensore centrale",a:"Stefan Savić",alt:["savic"]},{label:"Terzino sinistro",a:"Filipe Luís",alt:["filipe luis"]},{label:"Centrocampista",a:"Saúl Ñíguez",alt:["saul","saul niguez"]},{label:"Attaccante",a:"Fernando Torres"}]},
+ {title:"Spagna – finale di Euro 2024, Spagna-Inghilterra 2-1", dif:1, pastore:1, known:["POR Unai Simón","TD Carvajal","DC Laporte","MED Rodri","CC Fabián Ruiz","AD Lamine Yamal","ATT Morata"],
+  slots:[{label:"Difensore centrale",a:"Robin Le Normand",alt:["le normand"]},{label:"Terzino sinistro",a:"Marc Cucurella",alt:["cucurella"]},{label:"Trequartista",a:"Dani Olmo"},{label:"Ala sinistra",a:"Nico Williams"}]},
+ {title:"Inghilterra – finale di Euro 2024, Spagna-Inghilterra 2-1", dif:1, pastore:1, known:["POR Pickford","TD Walker","DC Guéhi","CC Mainoo","AD Saka","TQ Bellingham","ATT Kane"],
+  slots:[{label:"Difensore centrale",a:"John Stones"},{label:"Terzino sinistro",a:"Luke Shaw"},{label:"Mediano",a:"Declan Rice"},{label:"Ala sinistra",a:"Phil Foden"}]},
+ {title:"Real Madrid – Real-Manchester City 3-0, Champions marzo 2026", dif:1, pastore:1, known:["POR Courtois","DC Rüdiger","DC Huijsen","CC Tchouaméni","CC Valverde","CC Thiago Pitarch","ATT Brahim Díaz"],
+  slots:[{label:"Terzino destro",a:"Trent Alexander-Arnold",alt:["alexander arnold","trent"]},{label:"Terzino sinistro",a:"Ferland Mendy",alt:["mendy"]},{label:"Centrocampista",a:"Arda Güler",alt:["arda guler","guler"]},{label:"Attaccante",a:"Vinícius Júnior",alt:["vinicius","vini"]}]},
+ {title:"Manchester City – Real-Manchester City 3-0, Champions marzo 2026", dif:1, pastore:1, known:["POR Donnarumma","DC Rúben Dias","DC Guéhi","MED Rodri","CC Savinho","CC Bernardo Silva","ATT Haaland"],
+  slots:[{label:"Terzino destro",a:"Abdukodir Khusanov",alt:["khusanov"]},{label:"Terzino sinistro",a:"Nico O'Reilly",alt:["oreilly","o reilly"]},{label:"Ala",a:"Jérémy Doku",alt:["doku"]},{label:"Attaccante",a:"Antoine Semenyo",alt:["semenyo"]}]},
+ {title:"Spagna – Spagna-Nigeria 2-3, Francia '98", dif:1, pastore:1, known:["POR Zubizarreta","TD Ferrer","DC Alkorta","CC Hierro","CC Luis Enrique","ATT Raúl","ATT Alfonso"],
+  slots:[{label:"Difensore centrale",a:"Iván Campo",alt:["ivan campo"]},{label:"Terzino sinistro",a:"Sergi Barjuán",alt:["sergi"]},{label:"Centrocampista",a:"Miguel Ángel Nadal",alt:["nadal"]},{label:"Attaccante",a:"Kiko"}]},
+ {title:"Argentina – Olanda-Argentina 2-1, quarti di Francia '98", dif:1, pastore:1, known:["TD Zanetti","DC Sensini","TS Chamot","CC Almeyda","CC Simeone","CC Verón","ATT Batistuta"],
+  slots:[{label:"Portiere",a:"Carlos Roa",alt:["roa"]},{label:"Difensore centrale",a:"Roberto Ayala",alt:["ayala"]},{label:"Trequartista",a:"Ariel Ortega",alt:["ortega","burrito ortega"]},{label:"Attaccante",a:"Claudio López",alt:["claudio lopez","piojo lopez"]}]},
+ {title:"Juventus – Juventus-Parma 4-1, settembre 2011, prima partita della Juve di Conte", dif:1, pastore:1, known:["POR Buffon","TD Lichtsteiner","DC Barzagli","DC Chiellini","REG Pirlo","CC Marchisio","ATT Matri"],
+  slots:[{label:"Terzino sinistro",a:"Paolo De Ceglie",alt:["de ceglie"]},{label:"Esterno",a:"Simone Pepe"},{label:"Esterno",a:"Emanuele Giaccherini",alt:["giaccherini"]},{label:"Attaccante",a:"Alessandro Del Piero",alt:["del piero","alex"]}]},
+ {title:"Argentina – Svezia-Argentina 1-1, Mondiali 2002", dif:1, pastore:1, known:["POR Cavallero","DC Samuel","DC Chamot","ED Zanetti","ES Sorín","ATT Batistuta","ATT C. López"],
+  slots:[{label:"Difensore",a:"Mauricio Pochettino",alt:["pochettino"]},{label:"Mediano",a:"Matías Almeyda",alt:["almeyda"]},{label:"Trequartista",a:"Pablo Aimar",alt:["aimar"]},{label:"Attaccante",a:"Ariel Ortega",alt:["ortega","burrito ortega"]}]},
+ {title:"Francia – Francia-Senegal 0-1, partita inaugurale dei Mondiali 2002", dif:1, pastore:1, known:["POR Barthez","TD Thuram","DC Desailly","TS Lizarazu","CC Vieira","ATT Henry","ATT Trezeguet"],
+  slots:[{label:"Difensore centrale",a:"Frank Leboeuf",alt:["leboeuf"]},{label:"Centrocampista",a:"Emmanuel Petit",alt:["petit"]},{label:"Ala",a:"Sylvain Wiltord",alt:["wiltord"]},{label:"Trequartista",a:"Youri Djorkaeff",alt:["djorkaeff"]}]},
+ {title:"Inter – Inter-Fiorentina 2-0, aprile 2008", dif:1, pastore:1, known:["POR Júlio César","TD Maicon","DC Materazzi","CC Zanetti","CC Cambiasso","CC Stanković","ATT Balotelli"],
+  slots:[{label:"Difensore centrale",a:"Nicolás Burdisso",alt:["burdisso"]},{label:"Terzino sinistro",a:"Maxwell"},{label:"Centrocampista",a:"Patrick Vieira"},{label:"Attaccante",a:"Julio Cruz",alt:["cruz","el jardinero"]}]},
+ {title:"Inter – derby Inter-Milan 0-1, febbraio 2005", dif:1, pastore:1, known:["POR Toldo","TD J. Zanetti","DC Córdoba","DC Mihajlović","CC Cambiasso","CC Stanković","ATT Vieri"],
+  slots:[{label:"Terzino sinistro",a:"Giuseppe Favalli",alt:["favalli"]},{label:"Centrocampista",a:"Cristiano Zanetti"},{label:"Regista",a:"Juan Sebastián Verón",alt:["veron"]},{label:"Attaccante",a:"Obafemi Martins",alt:["martins"]}]}
 ],
 
 /* ---------- CALCI DI RIGORE (classifica da completare) ---------- */
@@ -140,7 +383,28 @@ rigori: [
   {label:"6° · 2",a:"Franz Beckenbauer"},{label:"6° · 2",a:"Kevin Keegan"},{label:"6° · 2",a:"Karl-Heinz Rummenigge",alt:["rummenigge"]},{label:"6° · 2",a:"Ronaldo",alt:["ronaldo nazario","il fenomeno"]}]},
  {title:"Club con più Coppe dei Campioni/Champions (fino al 2025)", slots:[
   {label:"1° · 15",a:"Real Madrid",alt:["real"]},{label:"2° · 7",a:"Milan"},{label:"3° · 6",a:"Bayern Monaco",alt:["bayern","bayern munchen","bayern monaco di baviera"]},
-  {label:"3° · 6",a:"Liverpool"},{label:"5° · 5",a:"Barcellona",alt:["barcelona","barca"]},{label:"6° · 4",a:"Ajax"},{label:"7° · 3",a:"Inter"},{label:"7° · 3",a:"Manchester United",alt:["man united","united"]}]}
+  {label:"3° · 6",a:"Liverpool"},{label:"5° · 5",a:"Barcellona",alt:["barcelona","barca"]},{label:"6° · 4",a:"Ajax"},{label:"7° · 3",a:"Inter"},{label:"7° · 3",a:"Manchester United",alt:["man united","united"]}]},
+ /* --- difficili --- */
+ {title:"Capocannonieri della Serie A dal 2011-12 al 2024-25 (chi ha vinto più volte conta una volta; nei pari merito basta uno dei due)", dif:1, slots:[
+  {label:"2011-12 · 28",a:"Zlatan Ibrahimović",alt:["ibrahimovic","ibra"]},{label:"2012-13 · 29",a:"Edinson Cavani"},{label:"2013-14 · 22",a:"Ciro Immobile"},{label:"2014-15 · 22 (pari merito)",a:"Mauro Icardi",alt:["luca toni","toni"]},{label:"2015-16 · 36",a:"Gonzalo Higuaín",alt:["higuain","pipita"]},
+  {label:"2016-17 · 29",a:"Edin Džeko",alt:["dzeko"]},{label:"2018-19 · 26",a:"Fabio Quagliarella"},{label:"2020-21 · 29",a:"Cristiano Ronaldo",alt:["cr7"]},{label:"2022-23 · 26",a:"Victor Osimhen"},
+  {label:"2023-24 · 24",a:"Lautaro Martínez",alt:["lautaro"]},{label:"2024-25 · 25",a:"Mateo Retegui"}]},
+ {title:"Squadre con più Coppe Italia (fino al 2025)", dif:1, slots:[
+  {label:"1° · 15",a:"Juventus",alt:["juve"]},{label:"2° · 9",a:"Inter"},{label:"2° · 9",a:"Roma"},{label:"4° · 7",a:"Lazio"},{label:"5° · 6",a:"Napoli"},{label:"5° · 6",a:"Fiorentina"},
+  {label:"7° · 5",a:"Milan"},{label:"7° · 5",a:"Torino",alt:["toro"]},{label:"9° · 4",a:"Sampdoria",alt:["samp"]},{label:"10° · 3",a:"Parma"},{label:"10° · 3",a:"Bologna"}]},
+ {title:"Allenatori con almeno 4 scudetti vinti (fino al 2025, pionieri compresi)", dif:1, slots:[
+  {label:"1° · 7",a:"Giovanni Trapattoni",alt:["trap"]},{label:"2° · 6",a:"Massimiliano Allegri"},{label:"3° · 5",a:"Fabio Capello"},{label:"3° · 5",a:"Marcello Lippi"},{label:"3° · 5",a:"Antonio Conte"},{label:"3° · 5 (Genoa, fine 1800)",a:"James Spensley"},
+  {label:"7° · 4",a:"Carlo Carcano"},{label:"7° · 4 (Bologna)",a:"Hermann Felsner"},{label:"7° · 4 (Pro Vercelli)",a:"Giuseppe Milano"}]},
+ /* --- dalle Sfide Pastore e dalle live di Giuseppe Pastore (pastore:1) --- */
+ {title:"Più presenze in Serie A dalla stagione 2000-01 (all'autunno 2026)", dif:1, pastore:1, slots:[
+  {label:"1° · 566",a:"Samir Handanović",alt:["handanovic"]},{label:"2°",a:"Fabio Quagliarella"},{label:"3° · 523",a:"Gianluigi Buffon"},{label:"4° · 510",a:"Andrea Consigli"},{label:"5° · 502",a:"Antonio Candreva"},
+  {label:"6° · 497",a:"Alberto Gilardino"},{label:"7° · 492",a:"Goran Pandev"},{label:"8° · 463",a:"Lorenzo De Silvestri"},{label:"9° · 459",a:"Daniele De Rossi"},{label:"10° · 455",a:"Sergio Pellissier"}]},
+ {title:"Ranking FIFA del 15 maggio 2002: le 10 qualificate al Mondiale messe peggio (dalla peggiore)", dif:1, pastore:1, slots:[
+  {label:"1° · 50ª",a:"Cina"},{label:"2° · 42ª",a:"Senegal"},{label:"3° · 40ª",a:"Corea del Sud",alt:["corea"]},{label:"4° · 38ª",a:"Polonia"},{label:"5° · 37ª",a:"Sudafrica"},
+  {label:"6° · 36ª",a:"Ecuador"},{label:"7° · 34ª",a:"Arabia Saudita",alt:["arabia"]},{label:"8° · 32ª",a:"Giappone"},{label:"9° · 31ª",a:"Tunisia"},{label:"10° · 29ª",a:"Costa Rica"}]},
+ {title:"I croati con più gol in Serie A (all'autunno 2026)", dif:1, pastore:1, slots:[
+  {label:"1° · 55",a:"Mario Pašalić",alt:["pasalic"]},{label:"2° · 49",a:"Ivan Perišić",alt:["perisic"]},{label:"3° · 44",a:"Nikola Kalinić",alt:["kalinic"]},{label:"3° · 44",a:"Igor Budan"},{label:"5° · 34",a:"Alen Bokšić",alt:["boksic"]},
+  {label:"6° · 31",a:"Mario Mandžukić",alt:["mandzukic"]},{label:"7° · 30",a:"Ante Rebić",alt:["rebic"]},{label:"8° · 25",a:"Marcelo Brozović",alt:["brozovic"]},{label:"9° · 23",a:"Zvonimir Boban"},{label:"10° · 22",a:"Nikola Vlašić",alt:["vlasic"]},{label:"10° · 22",a:"Saša Bjelanović",alt:["bjelanovic"]}]}
 ],
 
 /* ---------- DINNE 20 (elenchi lunghi) ---------- */
@@ -153,7 +417,47 @@ dinne: [
  {title:"Dinne 16: le squadre che hanno vinto almeno uno scudetto", target:16, slots:[
   {a:"Juventus",alt:["juve"]},"Inter","Milan","Genoa","Torino","Pro Vercelli","Bologna","Roma","Napoli","Lazio","Fiorentina","Casale","Novese","Cagliari",{a:"Hellas Verona",alt:["verona"]},"Sampdoria"]},
  {title:"Dinne 15: le nazioni che hanno ospitato un Mondiale (fino al 2026, sono 19)", target:15, slots:[
-  "Uruguay","Italia","Francia","Brasile","Svizzera","Svezia","Cile","Inghilterra","Messico",{a:"Germania",alt:["germania ovest"]},"Argentina","Spagna",{a:"Stati Uniti",alt:["usa","america"]},{a:"Corea del Sud",alt:["corea"]},"Giappone","Sudafrica","Russia","Qatar","Canada"]}
+  "Uruguay","Italia","Francia","Brasile","Svizzera","Svezia","Cile","Inghilterra","Messico",{a:"Germania",alt:["germania ovest"]},"Argentina","Spagna",{a:"Stati Uniti",alt:["usa","america"]},{a:"Corea del Sud",alt:["corea"]},"Giappone","Sudafrica","Russia","Qatar","Canada"]},
+ /* --- difficili --- */
+ {title:"Dinne 15: i capocannonieri della Serie A dal 1999-2000 al 2024-25 (sono 21)", target:15, dif:1, slots:[
+  {a:"Andriy Shevchenko",alt:["sheva","shevchenko"]},"Hernán Crespo","David Trezeguet",{a:"Dario Hübner",alt:["hubner","tatanka"]},{a:"Christian Vieri",alt:["bobo vieri"]},"Cristiano Lucarelli","Luca Toni","Francesco Totti",{a:"Alessandro Del Piero",alt:["del piero"]},
+  {a:"Zlatan Ibrahimović",alt:["ibrahimovic","ibra"]},{a:"Antonio Di Natale",alt:["di natale","toto di natale"]},"Edinson Cavani","Ciro Immobile","Mauro Icardi",{a:"Gonzalo Higuaín",alt:["higuain"]},{a:"Edin Džeko",alt:["dzeko"]},"Fabio Quagliarella",
+  {a:"Cristiano Ronaldo",alt:["cr7"]},"Victor Osimhen",{a:"Lautaro Martínez",alt:["lautaro"]},"Mateo Retegui"]},
+ {title:"Dinne 15: i vincitori del Pallone d'Oro dal 1990 al 2009 (sono 19)", target:15, dif:1, slots:[
+  {a:"Lothar Matthäus",alt:["matthaus","matthaeus"]},"Jean-Pierre Papin",{a:"Marco van Basten",alt:["van basten"]},"Roberto Baggio","Hristo Stoichkov","George Weah","Matthias Sammer",{a:"Ronaldo",alt:["ronaldo nazario","il fenomeno"]},
+  {a:"Zinedine Zidane",alt:["zizou"]},"Rivaldo",{a:"Luís Figo",alt:["figo"]},"Michael Owen",{a:"Pavel Nedvěd",alt:["nedved"]},{a:"Andriy Shevchenko",alt:["sheva","shevchenko"]},"Ronaldinho","Fabio Cannavaro",{a:"Kaká",alt:["kaka"]},{a:"Cristiano Ronaldo",alt:["cr7"]},{a:"Lionel Messi",alt:["leo messi"]}]},
+ /* --- dalle Sfide Pastore e dalle live di Giuseppe Pastore (pastore:1) --- */
+ {title:"Dinne 10: i giocatori che hanno giocato sia nella Juventus sia nel Barcellona (fino al 2026, sono 15)", target:10, dif:1, pastore:1, slots:[
+  {a:"Arthur",alt:["arthur melo"]},"Gianluca Zambrotta",{a:"Martín Cáceres",alt:["caceres"]},{a:"Miralem Pjanić",alt:["pjanic"]},{a:"Wojciech Szczęsny",alt:["szczesny"]},"Edgar Davids",{a:"Zlatan Ibrahimović",alt:["ibrahimovic","ibra"]},
+  {a:"Dani Alves",alt:["daniel alves"]},{a:"João Cancelo",alt:["cancelo"]},"Thierry Henry","Michael Laudrup","Neto",{a:"Juan Pablo Sorín",alt:["sorin"]},"Lilian Thuram","Arturo Vidal"]},
+ {title:"Dinne 10: le squadre in cui hanno giocato Filippo o Simone Inzaghi (sono 13)", target:10, dif:1, pastore:1, slots:[
+  "Piacenza","Atalanta","Leffe",{a:"Hellas Verona",alt:["verona"]},"Parma",{a:"Juventus",alt:["juve"]},"Milan","Carpi","Novara","Lumezzane","Brescello","Lazio",{a:"Sampdoria",alt:["samp"]}]},
+ {title:"Dinne 10: i giocatori spagnoli che hanno giocato nella Fiorentina (fino all'autunno 2026, sono 17)", target:10, dif:1, pastore:1, slots:[
+  {a:"Víctor Valdepeñas",alt:["valdepenas"]},"Joaquín","Borja Valero",{a:"Álex Jiménez",alt:["alex jimenez","jimenez"]},"Marcos Alonso",{a:"David de Gea",alt:["de gea"]},"Guillermo Amor",{a:"José Callejón",alt:["callejon"]},
+  "Luis Helguera","Pol Lirola",{a:"Pablo Marí",alt:["mari"]},{a:"Tòfol Montiel",alt:["tofol montiel","montiel"]},{a:"Álvaro Odriozola",alt:["odriozola"]},"Javier Portillo",{a:"Mario Suárez",alt:["mario suarez"]},"Cristian Tello",{a:"Joan Verdú",alt:["verdu"]}]},
+ {title:"Dinne 8: gli 11 azzurri di USA '94 che non giocavano in Inter, Milan o Juventus", target:8, dif:1, pastore:1, slots:[
+  "Gianluca Pagliuca","Luca Marchegiani","Luca Bucci","Antonio Benarrivo","Luigi Apolloni","Lorenzo Minotti","Roberto Mussi","Alberigo Evani","Gianfranco Zola","Giuseppe Signori","Pierluigi Casiraghi"]},
+ {title:"Dinne 10: giocatori della Nazionale maggiore nati in Puglia (ne contiamo 17)", target:10, dif:1, pastore:1, slots:[
+  "Antonio Benarrivo","Francesco Caputo","Riccardo Carapellese","Antonio Cassano","Gaetano Castrovilli","Franco Causio","Antonio Conte","Raffaele Costantino","Gennaro Delvecchio",
+  "Nicola Legrottaglie","Marco Materazzi","Giandomenico Mesto","Fabrizio Miccoli","Francesco Moriero","Pasquale Padalino","Graziano Pellè","Ruggiero Rizzitelli"]},
+ {title:"Dinne 10: giocatori passati sia dal Real Madrid sia dalla Roma (fino all'autunno 2026, ne contiamo 14)", target:10, dif:1, pastore:1, slots:[
+  "Antonio Cassano","Christian Panucci","Emerson","Dean Huijsen",{a:"Antonio Rüdiger",alt:["rudiger"]},{a:"Júlio Baptista",alt:["julio baptista","baptista"]},{a:"Fernando Gago",alt:["gago"]},
+  "Borja Mayoral","Cicinho",{a:"Luis Del Sol",alt:["del sol"]},"Gabriel Heinze",{a:"Iván Helguera",alt:["ivan helguera"]},"Diego Llorente","Walter Samuel"]},
+ {title:"Dinne 10: le città dove un'italiana ha giocato una finale di Coppa dei Campioni/Champions (fino al 2026, sono 17)", target:10, dif:1, pastore:1, slots:[
+  "Bruxelles","Londra","Vienna","Milano","Lisbona","Madrid","Rotterdam","Belgrado","Atene","Roma","Barcellona",{a:"Monaco di Baviera",alt:["monaco"]},"Amsterdam","Manchester","Istanbul","Berlino","Cardiff"]},
+ {title:"Dinne 20: gli avversari scesi in campo contro l'Italia a Francia '98, tra girone e ottavi (Cile, Camerun, Austria, Norvegia: sono 56)", target:20, dif:1, pastore:1, slots:[
+  "Nelson Tapia","Moisés Villarroel","Ronald Fuentes","Javier Margas","Pedro Reyes","Francisco Rojas","Nelson Parraguez","Fabián Estay","Clarence Acuña","Iván Zamorano","Marcelo Salas","Miguel Ramírez","José Luis Sierra","Fernando Cornejo",
+  "Jacques Songo'o","Pierre Womé","Rigobert Song","Raymond Kalla","Pierre Njanka","Joseph Ndo","Didier Angibeaud","Salomon Olembé","Samuel Ipoua","François Omam-Biyik","Patrick Mboma","Joseph-Désiré Job","Alphonse Tchami",{a:"Samuel Eto'o",alt:["eto o","etoo"]},
+  "Michael Konsel","Peter Schöttel","Anton Pfeffer","Wolfgang Feiersinger","Roman Mählich","Heimo Pfeifenberger","Hannes Reinmayr","Dietmar Kühbauer","Arnold Wetl","Ivica Vastić","Toni Polster","Mario Haas","Peter Stöger","Andreas Herzog",
+  "Frode Grodås","Henning Berg","Dan Eggen","Ronny Johnsen","Stig Inge Bjørnebye","Håvard Flo","Erik Mykland","Kjetil Rekdal","Øyvind Leonhardsen","Vidar Riseth","Tore André Flo","Roar Strand","Ståle Solbakken","Ole Gunnar Solskjær"]},
+ {title:"Dinne 20: gli allenatori avversari della Juventus 2011-12, in tutte le competizioni (sono 26)", target:20, dif:1, pastore:1, slots:[
+  "Massimiliano Allegri","Luis Enrique","Claudio Ranieri","Walter Mazzarri","Edoardo Reja","Francesco Guidolin",{a:"Siniša Mihajlović",alt:["mihajlovic"]},"Delio Rossi","Daniele Arrigoni","Mario Beretta","Attilio Tesser","Vincenzo Montella","Pierpaolo Bisoli",
+  "Stefano Pioli","Alberto Malesani","Pasquale Marino","Serse Cosmi","Giuseppe Sannino","Stefano Colantuono","Devis Mangia","Bortolo Mutti","Franco Colomba","Roberto Donadoni","Massimo Ficcadenti","Davide Ballardini","Domenico Di Carlo"]},
+ {title:"Dinne 20: i convocati ai Mondiali 2002 che nel 2001-02 giocavano in Serie A, esclusi italiani, francesi, argentini e brasiliani (sono 31)", target:20, dif:1, pastore:1, slots:[
+  "Martin Laursen","Thomas Helveg","Martin Jørgensen","Fabián Carini","Paolo Montero","Pablo García","Gianni Guigou","Fabián O'Neill","Federico Magallanes","Gonzalo Sorondo","Álvaro Recoba",
+  {a:"Sebastjan Cimirotič",alt:["cimirotic"]},"Siyabonga Nomvethe","Gaizka Mendieta","Winston Parks","Okan Buruk",{a:"Hakan Şükür",alt:["hakan sukur"]},{a:"Emre Belözoğlu",alt:["emre","belozoglu"]},{a:"Ümit Davala",alt:["umit davala"]},
+  "Fernando Couto","Rui Costa",{a:"Sérgio Conceição",alt:["conceicao"]},"Nuno Gomes","Daniel Andersson",{a:"Anthony Šerić",alt:["seric"]},{a:"Davor Vugrinec",alt:["vugrinec"]},{a:"Dario Šimić",alt:["simic"]},
+  "Hidetoshi Nakata","Ruslan Nigmatullin","Pierre Womé",{a:"Ahn Jung-hwan",alt:["ahn"]}]}
 ],
 
 /* ---------- FORMAZIONI TITOLARI "UNO A TESTA" (22 giocatori) ---------- */
@@ -167,7 +471,18 @@ titolari: [
   {label:"ITA POR",a:"Gianluigi Donnarumma"},{label:"ITA TD",a:"Giovanni Di Lorenzo"},{label:"ITA DC",a:"Leonardo Bonucci"},{label:"ITA DC",a:"Giorgio Chiellini"},{label:"ITA TS",a:"Emerson Palmieri",alt:["emerson"]},
   {label:"ITA CC",a:"Nicolò Barella",alt:["barella"]},{label:"ITA REG",a:"Jorginho"},{label:"ITA CC",a:"Marco Verratti"},{label:"ITA AD",a:"Federico Chiesa"},{label:"ITA ATT",a:"Ciro Immobile"},{label:"ITA AS",a:"Lorenzo Insigne"},
   {label:"ENG POR",a:"Jordan Pickford"},{label:"ENG DC",a:"Kyle Walker"},{label:"ENG DC",a:"John Stones"},{label:"ENG DC",a:"Harry Maguire"},{label:"ENG ED",a:"Kieran Trippier"},
-  {label:"ENG CC",a:"Declan Rice"},{label:"ENG CC",a:"Kalvin Phillips"},{label:"ENG ES",a:"Luke Shaw"},{label:"ENG TQ",a:"Mason Mount"},{label:"ENG AT",a:"Raheem Sterling"},{label:"ENG ATT",a:"Harry Kane"}]}
+  {label:"ENG CC",a:"Declan Rice"},{label:"ENG CC",a:"Kalvin Phillips"},{label:"ENG ES",a:"Luke Shaw"},{label:"ENG TQ",a:"Mason Mount"},{label:"ENG AT",a:"Raheem Sterling"},{label:"ENG ATT",a:"Harry Kane"}]},
+ /* --- difficili --- */
+ {title:"Finale di Champions 1994: Milan-Barcellona 4-0, i 22 titolari", dif:1, slots:[
+  {label:"MIL POR",a:"Sebastiano Rossi"},{label:"MIL TD",a:"Mauro Tassotti"},{label:"MIL DC",a:"Filippo Galli"},{label:"MIL DC",a:"Paolo Maldini"},{label:"MIL TS",a:"Christian Panucci"},
+  {label:"MIL CC",a:"Roberto Donadoni"},{label:"MIL CC",a:"Demetrio Albertini"},{label:"MIL CC",a:"Marcel Desailly"},{label:"MIL CC",a:"Zvonimir Boban"},{label:"MIL ATT",a:"Dejan Savićević",alt:["savicevic"]},{label:"MIL ATT",a:"Daniele Massaro"},
+  {label:"BAR POR",a:"Andoni Zubizarreta",alt:["zubi"]},{label:"BAR TD",a:"Albert Ferrer"},{label:"BAR DC",a:"Ronald Koeman"},{label:"BAR DC",a:"Miguel Ángel Nadal",alt:["nadal"]},{label:"BAR TS",a:"Sergi Barjuán",alt:["sergi"]},
+  {label:"BAR CC",a:"José Mari Bakero",alt:["bakero"]},{label:"BAR CC",a:"Pep Guardiola",alt:["josep guardiola"]},{label:"BAR CC",a:"Guillermo Amor"},{label:"BAR CC",a:"Txiki Begiristain",alt:["beguiristain"]},{label:"BAR ATT",a:"Hristo Stoichkov"},{label:"BAR ATT",a:"Romário",alt:["romario"]}]},
+ {title:"Mondiale 1982: Italia-Brasile 3-2, i 22 titolari", dif:1, slots:[
+  {label:"ITA POR",a:"Dino Zoff"},{label:"ITA DIF",a:"Claudio Gentile"},{label:"ITA DIF",a:"Fulvio Collovati"},{label:"ITA LIB",a:"Gaetano Scirea"},{label:"ITA TS",a:"Antonio Cabrini"},
+  {label:"ITA CC",a:"Gabriele Oriali",alt:["lele oriali"]},{label:"ITA CC",a:"Marco Tardelli"},{label:"ITA CC",a:"Giancarlo Antognoni"},{label:"ITA AD",a:"Bruno Conti"},{label:"ITA ATT",a:"Francesco Graziani",alt:["ciccio graziani"]},{label:"ITA ATT",a:"Paolo Rossi",alt:["pablito"]},
+  {label:"BRA POR",a:"Waldir Peres",alt:["valdir peres"]},{label:"BRA TD",a:"Leandro"},{label:"BRA DC",a:"Oscar"},{label:"BRA DC",a:"Luizinho"},{label:"BRA TS",a:"Júnior",alt:["junior"]},
+  {label:"BRA CC",a:"Toninho Cerezo",alt:["cerezo"]},{label:"BRA CC",a:"Paulo Roberto Falcão",alt:["falcao"]},{label:"BRA CC",a:"Sócrates",alt:["socrates"]},{label:"BRA TQ",a:"Zico"},{label:"BRA AS",a:"Éder",alt:["eder"]},{label:"BRA ATT",a:"Serginho",alt:["serginho chulapa"]}]}
 ],
 
 /* ---------- NOMI, CITTÀ, STADI ---------- */
@@ -186,7 +501,22 @@ ncs: {
   {q:"Qual è il nome di Scirea, libero della Juventus?", a:"Gaetano"},
   {q:"Qual è il nome di Camoranesi, campione del mondo 2006?", a:"Mauro"},
   {q:"Qual è il nome di Costacurta, difensore del Milan?", a:"Alessandro", alt:["billy"]},
-  {q:"Qual è il nome di Bergomi, «lo Zio» dell'Inter?", a:"Giuseppe", alt:["beppe"]}
+  {q:"Qual è il nome di Bergomi, «lo Zio» dell'Inter?", a:"Giuseppe", alt:["beppe"]},
+ /* --- difficili --- */
+  {q:"Qual è il nome di Tassotti, terzino del Milan di Sacchi?", a:"Mauro", dif:1},
+  {q:"Qual è il nome di Pellegrini, capitano della Sampdoria campione nel 1991?", a:"Luca", dif:1},
+  {q:"Qual è il nome di Mannini, terzino della Sampdoria?", a:"Moreno", dif:1},
+  {q:"Qual è il nome di Lombardo, ala della Sampdoria e della Juventus?", a:"Attilio", dif:1},
+  {q:"Qual è il nome di Di Gennaro, regista del Verona campione 1985?", a:"Antonio", dif:1},
+  {q:"Qual è il nome di Carnevale, attaccante del Napoli di Maradona?", a:"Andrea", dif:1},
+  {q:"Qual è il nome di Fuser, esterno di Lazio e Parma?", a:"Diego", dif:1},
+  {q:"Qual è il nome di Brio, stopper della Juventus di Trapattoni?", a:"Sergio", dif:1},
+  {q:"Qual è il nome di Giannini, «il Principe» della Roma?", a:"Giuseppe", alt:["peppe"], dif:1},
+  {q:"Qual è il nome di Galderisi, «Nanu»?", a:"Giuseppe", dif:1},
+  {q:"Qual è il nome di Hübner, «Tatanka»?", a:"Dario", dif:1},
+  {q:"Qual è il nome di Protti, bomber di Bari e Livorno?", a:"Igor", dif:1},
+  {q:"Qual è il nome di Benarrivo, terzino del Parma?", a:"Antonio", dif:1},
+  {q:"Qual è il nome di Boghossian, centrocampista francese di Napoli, Sampdoria e Parma?", a:"Alain", dif:1}
  ],
  "Città": [
   {q:"In quale città gioca la Real Sociedad?", a:"San Sebastián", alt:["san sebastian","donostia"]},
@@ -203,7 +533,22 @@ ncs: {
   {q:"In quale città gioca la Pro Patria?", a:"Busto Arsizio"},
   {q:"In quale città gioca l'Anderlecht?", a:"Bruxelles", alt:["brussels"]},
   {q:"In quale città gioca la Stella Rossa?", a:"Belgrado"},
-  {q:"In quale città gioca il Celtic?", a:"Glasgow"}
+  {q:"In quale città gioca il Celtic?", a:"Glasgow"},
+ /* --- difficili --- */
+  {q:"In quale città gioca il Ludogorets?", a:"Razgrad", dif:1},
+  {q:"In quale città gioca il Rosenborg?", a:"Trondheim", dif:1},
+  {q:"In quale città gioca lo Sheriff?", a:"Tiraspol", dif:1},
+  {q:"In quale città gioca il BATE?", a:"Borisov", alt:["barysaw","borisov"], dif:1},
+  {q:"In quale città gioca la Sambenedettese?", a:"San Benedetto del Tronto", alt:["san benedetto"], dif:1},
+  {q:"In quale città gioca la Paganese?", a:"Pagani", dif:1},
+  {q:"In quale città gioca il Real Betis?", a:"Siviglia", alt:["sevilla"], dif:1},
+  {q:"In quale città gioca il Vitesse?", a:"Arnhem", dif:1},
+  {q:"In quale città gioca l'Hajduk?", a:"Spalato", alt:["split"], dif:1},
+  {q:"In quale città gioca le partite in casa il Sassuolo?", a:"Reggio Emilia", alt:["reggio"], dif:1},
+  {q:"In quale città gioca il CFR Cluj?", a:"Cluj-Napoca", alt:["cluj","cluj napoca"], dif:1},
+  {q:"In quale città gioca la Virtus Francavilla?", a:"Francavilla Fontana", alt:["francavilla"], dif:1},
+  {q:"In quale città giocava la FeralpiSalò, prima di diventare Union Brescia nel 2025?", a:"Salò", alt:["salo"], dif:1},
+  {q:"In quale città gioca la Pro Sesto?", a:"Sesto San Giovanni", alt:["sesto"], dif:1}
  ],
  "Stadi": [
   {q:"Come si chiama lo stadio della Fiorentina?", a:"Artemio Franchi", alt:["franchi"]},
@@ -219,7 +564,24 @@ ncs: {
   {q:"Come si chiama lo stadio del Boca Juniors?", a:"La Bombonera", alt:["bombonera","alberto j armando"]},
   {q:"Come si chiama lo stadio del Benfica?", a:"Estádio da Luz", alt:["da luz","luz"]},
   {q:"Come si chiama lo stadio dell'Ajax?", a:"Johan Cruijff ArenA", alt:["cruijff arena","cruyff arena","amsterdam arena"]},
-  {q:"Come si chiama lo stadio del Crotone?", a:"Ezio Scida", alt:["scida"]}
+  {q:"Come si chiama lo stadio del Crotone?", a:"Ezio Scida", alt:["scida"]},
+ /* --- difficili --- */
+  {q:"Come si chiamava lo stadio dell'Atalanta prima della sponsorizzazione?", a:"Atleti Azzurri d'Italia", alt:["atleti azzurri","comunale di bergamo"], dif:1},
+  {q:"In quale stadio giocava il Cagliari dello scudetto 1970?", a:"Amsicora", dif:1},
+  {q:"Come si chiama lo stadio della Salernitana?", a:"Arechi", dif:1},
+  {q:"Come si chiama lo stadio del Catania?", a:"Angelo Massimino", alt:["massimino","cibali"], dif:1},
+  {q:"Come si chiama lo stadio dello Spezia?", a:"Alberto Picco", alt:["picco"], dif:1},
+  {q:"Come si chiama lo stadio della Cremonese?", a:"Giovanni Zini", alt:["zini"], dif:1},
+  {q:"Come si chiama lo stadio dell'Ascoli?", a:"Cino e Lillo Del Duca", alt:["del duca"], dif:1},
+  {q:"Come si chiama lo stadio del Venezia?", a:"Pier Luigi Penzo", alt:["penzo"], dif:1},
+  {q:"Come si chiama lo stadio del Modena?", a:"Alberto Braglia", alt:["braglia"], dif:1},
+  {q:"Come si chiama lo stadio della Reggina?", a:"Oreste Granillo", alt:["granillo"], dif:1},
+  {q:"Come si chiama lo stadio del Perugia?", a:"Renato Curi", alt:["curi"], dif:1},
+  {q:"Come si chiama lo stadio del Brescia?", a:"Mario Rigamonti", alt:["rigamonti"], dif:1},
+  {q:"Come si chiama lo stadio del Foggia?", a:"Pino Zaccheria", alt:["zaccheria"], dif:1},
+  {q:"Come si chiama lo stadio dell'Olympique Marsiglia?", a:"Vélodrome", alt:["velodrome","orange velodrome"], dif:1},
+  {q:"Come si chiama lo stadio del Porto?", a:"Estádio do Dragão", alt:["dragao","do dragao"], dif:1},
+  {q:"Come si chiama lo stadio dell'Atlético Madrid dal 2017?", a:"Metropolitano", alt:["wanda metropolitano","civitas metropolitano","riyadh air metropolitano"], dif:1}
  ]
 },
 
@@ -250,7 +612,83 @@ multipla: [
  {q:"Lo stadio «Ezio Scida» è la casa di quale squadra?", o:["Catanzaro","Cosenza","Crotone","Reggina"], c:2},
  {q:"Quante volte l'Italia ha vinto l'Europeo?", o:["1","2","3","4"], c:1, n:"1968 e 2021."},
  {q:"Contro chi l'Italia perse la finale di Euro 2012?", o:["Germania","Spagna","Portogallo","Inghilterra"], c:1, n:"4-0 a Kiev."},
- {q:"Chi segnò l'ultimo rigore dell'Italia nella finale del 2006?", o:["Pirlo","Del Piero","Grosso","De Rossi"], c:2}
+ {q:"Chi segnò l'ultimo rigore dell'Italia nella finale del 2006?", o:["Pirlo","Del Piero","Grosso","De Rossi"], c:2},
+ /* --- difficili --- */
+ {q:"Quanti gol ha segnato Gunnar Nordahl in Serie A?", o:["189","225","251","274"], c:1, dif:1},
+ {q:"Quale squadra vinse lo scudetto 1969-70?", o:["Cagliari","Fiorentina","Inter","Lazio"], c:0, dif:1},
+ {q:"Quale squadra vinse lo scudetto 1975-76?", o:["Juventus","Torino","Napoli","Milan"], c:1, dif:1},
+ {q:"Quale squadra vinse lo scudetto 1973-74?", o:["Juventus","Lazio","Napoli","Inter"], c:1, dif:1},
+ {q:"Quanti gol ha segnato Roberto Baggio in Serie A?", o:["176","205","221","243"], c:1, dif:1},
+ {q:"Chi era il presidente del Napoli di Maradona?", o:["Achille Lauro","Corrado Ferlaino","Aurelio De Laurentiis","Giorgio Corbelli"], c:1, dif:1},
+ {q:"A quanti Mondiali ha partecipato Gianluigi Buffon da convocato?", o:["3","4","5","6"], c:2, n:"1998, 2002, 2006, 2010 e 2014.", dif:1},
+ {q:"In quale squadra giocava Totò Schillaci durante Italia '90?", o:["Messina","Juventus","Inter","Palermo"], c:1, dif:1},
+ {q:"In quale stadio si giocò la finale di Champions 2016 Real Madrid-Atlético?", o:["Olimpico di Roma","San Siro","Wembley","Allianz Arena"], c:1, dif:1},
+ {q:"In quale stadio si giocò la finale di Champions 2009 Barcellona-Manchester United?", o:["Olimpico di Roma","San Siro","Stade de France","Luzhniki"], c:0, dif:1},
+ {q:"Quale nazionale eliminò l'Italia agli ottavi di Euro 2024?", o:["Spagna","Svizzera","Croazia","Germania"], c:1, dif:1},
+ {q:"Chi segnò il gol della Macedonia del Nord che eliminò l'Italia nel 2022?", o:["Elmas","Trajkovski","Pandev","Bardhi"], c:1, dif:1},
+ {q:"Quante squadre partecipavano alla Serie A 1990-91?", o:["16","18","20","22"], c:1, dif:1},
+ {q:"Chi è il miglior marcatore nella storia della Lazio?", o:["Silvio Piola","Giuseppe Signori","Ciro Immobile","Giorgio Chinaglia"], c:2, dif:1},
+ {q:"Chi è il miglior marcatore nella storia del Napoli?", o:["Diego Maradona","Marek Hamšík","Dries Mertens","Lorenzo Insigne"], c:2, dif:1},
+ {q:"Chi è il miglior marcatore nella storia del Milan?", o:["Andriy Shevchenko","Gunnar Nordahl","Marco van Basten","Gianni Rivera"], c:1, dif:1},
+ {q:"Quale nazionale eliminò l'Italia nello spareggio per il Mondiale 2018?", o:["Svezia","Macedonia del Nord","Irlanda del Nord","Svizzera"], c:0, dif:1},
+ {q:"Chi vinse la Coppa Italia 1999-2000?", o:["Lazio","Inter","Parma","Roma"], c:0, n:"Fu il double con lo scudetto.", dif:1},
+ {q:"In quale squadra ha chiuso la carriera Roberto Baggio?", o:["Bologna","Brescia","Inter","Vicenza"], c:1, dif:1},
+ {q:"Chi allenava il Milan nella «notte dei riflettori» di Marsiglia, nel 1991?", o:["Arrigo Sacchi","Fabio Capello","Nils Liedholm","Giovanni Trapattoni"], c:0, dif:1},
+ /* --- dalle Sfide Pastore e dalle live di Giuseppe Pastore (pastore:1) --- */
+ {q:"Da quale città decollò per l'ultima volta l'aereo del Grande Torino, prima dello schianto di Superga?", o:["Barcellona","Lisbona","Parigi","Rotterdam"], c:0, n:"La squadra tornava da Lisbona, ma fece scalo a Barcellona. Dalla Sfida Pastore Marinozzi vs Siani.", dif:1, pastore:1},
+ {q:"Quale di questi bomber della Lazio è nato più a nord?", o:["Giorgio Chinaglia","Ciro Immobile","Silvio Piola","Giuseppe Signori"], c:3, n:"Signori è di Alzano Lombardo, in provincia di Bergamo. Dalla Sfida Pastore Marinozzi vs Siani.", dif:1, pastore:1},
+ {q:"Da dove viene «Dibu», il soprannome del portiere argentino Emiliano Martínez?", o:["Da una razza di cane","Da un cartone animato","Da un frutto tropicale","Da un taglio di carne"], c:1, n:"Da ragazzo somigliava a Dibu, protagonista di una serie argentina. Dalla Sfida Pastore Marinozzi vs Siani.", dif:1, pastore:1},
+ {q:"Quale di questi arbitri di Serie A NON è nato in Lombardia?", o:["Colombo","Fabbri","Sozza","Tremolada"], c:1, n:"Michael Fabbri è di Ravenna. Dalla Sfida Pastore Marinozzi vs Siani.", dif:1, pastore:1},
+ {q:"Inter-Juventus del febbraio 2026: qual era il risultato quando fu espulso Kalulu?", o:["0-0","1-0 Inter","0-1 Juventus","1-1"], c:3, n:"Finì 3-2 per l'Inter. Dalla Sfida Pastore Marinozzi vs Siani.", dif:1, pastore:1},
+ {q:"Una sola volta in Serie A la prima giornata ha avuto un'unica squadra vincente: quale?", o:["Fiorentina","Inter","Juventus","Roma"], c:1, n:"1979-80: Inter-Pescara 2-0, pareggi su tutti gli altri campi. Quell'Inter vinse lo scudetto. Dalla Sfida Pastore Marinozzi vs Siani.", dif:1, pastore:1},
+ {q:"Quale squadra retrocesse in Serie B e, 50 anni dopo esatti, nello stesso giorno, vinse lo scudetto?", o:["Cagliari","Fiorentina","Roma","Verona"], c:2, n:"17 giugno 1951 e 17 giugno 2001. Dalla Sfida Pastore Barsotti vs Ragusa.", dif:1, pastore:1},
+ {q:"Pedro Gonçalves è soprannominato «Pote»: che cosa significa in portoghese?", o:["Cagnolino","Capo","Pentola","Stufato di carne"], c:2, n:"Dalla Sfida Pastore Barsotti vs Ragusa.", dif:1, pastore:1},
+ {q:"In quale regione si trova lo stadio «La Piramide»?", o:["Basilicata","Calabria","Marche","Sardegna"], c:3, n:"È a Sorso, in provincia di Sassari. Dalla Sfida Pastore Barsotti vs Ragusa.", dif:1, pastore:1},
+ {q:"Nel novembre 1996 Roberto Mancini credeva di lasciare la Sampdoria: per quale club?", o:["Inter","Juventus","Lazio","Milan"], c:0, n:"L'accordo con l'Inter di Moratti saltò; nel 1997 andò alla Lazio. Dalla Sfida Pastore Barsotti vs Ragusa.", dif:1, pastore:1},
+ {q:"Che cosa successe a Messi nella prima partita con la nazionale argentina maggiore?", o:["Fu espulso","Fece una tripletta","Indossò la maglia numero 4","Vomitò per la tensione"], c:0, n:"Ungheria-Argentina, agosto 2005: espulso poco dopo essere entrato. Dalla Sfida Pastore Trevisani vs Cattaneo.", dif:1, pastore:1},
+ {q:"Che cosa successe a Buffon nella prima partita con la Nazionale maggiore?", o:["Parò un rigore","Fu ammonito per proteste","Subì un autogol","Si infortunò a una spalla"], c:2, n:"Russia-Italia 1-1 sotto la neve, 1997: autogol di Cannavaro. Dalla Sfida Pastore Trevisani vs Cattaneo.", dif:1, pastore:1},
+ {q:"Quale di questi giocatori non è mai salito sul podio del Pallone d'Oro?", o:["Steven Gerrard","Frank Lampard","Wayne Rooney","Fernando Torres"], c:2, n:"Dalla Sfida Pastore Trevisani vs Cattaneo.", dif:1, pastore:1},
+ {q:"Chi ha segnato più gol contro la Juventus nella storia?", o:["José Altafini","Roberto Boninsegna","Gunnar Nordahl","Silvio Piola"], c:0, n:"17 gol; poi chiuse la carriera proprio alla Juventus. Dalla Sfida Pastore Trevisani vs Cattaneo.", dif:1, pastore:1},
+ {q:"Quale teatro di Roma ospitò la famosa colletta dei tifosi per la Roma in crisi, nel 1964?", o:["Brancaccio","Teatro delle Vittorie","Eliseo","Sistina"], c:3, n:"Dalla Sfida Pastore Trevisani vs Cattaneo.", dif:1, pastore:1},
+ {q:"Empoli-Milan del dicembre 2021: che legame c'era tra due difensori titolari delle due squadre?", o:["Nati lo stesso giorno","Lo stesso cognome","Nati nello stesso paese","Erano cognati"], c:1, n:"Alessio Romagnoli (Milan) e Simone Romagnoli (Empoli). Dalla Sfida Pastore Trevisani vs Cattaneo.", dif:1, pastore:1},
+ {q:"Nella famosa foto di Iniesta circondato da cinque azzurri a Euro 2012, chi di questi NON c'è?", o:["Giorgio Chiellini","Daniele De Rossi","Claudio Marchisio","Thiago Motta"], c:1, n:"Con Chiellini, Marchisio e Thiago Motta c'erano Bonucci e Maggio. Dalla Sfida Pastore Viviano vs Biasin.", dif:1, pastore:1},
+ {q:"Nella foto di Ronaldo contrastato in scivolata da Cannavaro e Maldini (Italia-Brasile 1997), chi è il numero 10 brasiliano sullo sfondo?", o:["Denílson","Edmundo","Leonardo","Romário"], c:2, n:"Poche settimane dopo passò al Milan. Dalla Sfida Pastore Viviano vs Biasin.", dif:1, pastore:1},
+ {q:"A chi era rivolto il «Qué mirás, bobo?» di Messi dopo Argentina-Olanda dei Mondiali 2022?", o:["Memphis Depay","Denzel Dumfries","Virgil van Dijk","Wout Weghorst"], c:3, n:"Weghorst aveva segnato una doppietta. Dalla Sfida Pastore Viviano vs Biasin.", dif:1, pastore:1},
+ {q:"Qual è l'ultima nazionale ad aver segnato sia il primo sia l'ultimo gol della stessa edizione dei Mondiali?", o:["Francia (1998)","Brasile (2002)","Germania Ovest (1974)","Spagna (2010)"], c:2, n:"Primo gol di Breitner al Cile, ultimo di Gerd Müller in finale. Dalla Sfida Pastore Viviano vs Biasin.", dif:1, pastore:1},
+ {q:"Juventus-Cagliari dell'agosto 2017: chi fu il primo arbitro di Serie A a dare un rigore dopo aver rivisto l'azione al VAR?", o:["Daniele Doveri","Fabio Maresca","Maurizio Mariani","Daniele Orsato"], c:1, n:"Rigore per il Cagliari, Buffon parò il tiro di Farias. Dalla Sfida Pastore Viviano vs Biasin.", dif:1, pastore:1},
+ {q:"Quale di questi Paesi non ha mai avuto un giocatore in Serie A?", o:["Estonia","Lettonia","Azerbaigian","Kazakistan"], c:2, n:"Klavan (Estonia), Krollis (Lettonia), Merkel (Kazakistan) sì. Dalla Sfida Pastore Viviano vs Biasin.", dif:1, pastore:1},
+ {q:"Il cane che nel 1966 ritrovò la Coppa Rimet rubata a Londra si chiamava Pickles. Che cosa vuol dire?", o:["Bucatini","Cetriolini","Fagiolini","Patatine"], c:1, n:"Dalla Sfida Pastore Viviano vs Biasin.", dif:1, pastore:1},
+ {q:"Con quale di queste parti del corpo Messi non ha mai segnato?", o:["Fianco","Mano","Petto","Spalla"], c:3, n:"Di mano segnò all'Espanyol nel 2007, di petto nella finale del Mondiale per club 2009. Dalla Sfida Pastore Viviano vs Biasin.", dif:1, pastore:1},
+ {q:"Quale CT campione del mondo è citato nella versione spagnola di una canzone di Rino Gaetano?", o:["Franz Beckenbauer","Vicente del Bosque","Didier Deschamps","Marcello Lippi"], c:1, n:"Nella versione spagnola di «Nuntereggae più», quando era giocatore del Real. Dalla Sfida Pastore Trevisani vs Ragusa.", dif:1, pastore:1},
+ {q:"Chi è lo straniero con più gol nella storia della Serie B?", o:["Gianluca Lapadula","Pablo Granoche","Massimo Margiotta","Joel Pohjanpalo"], c:1, n:"97 gol. Dalla Sfida Pastore Trevisani vs Ragusa.", dif:1, pastore:1},
+ {q:"Chi ha giocato in Serie A tutti e quattro i derby di Genova, Milano, Roma e Torino?", o:["Marco Borriello","Nicolás Burdisso","Antonio Candreva","Angelo Peruzzi"], c:1, n:"Con Inter, Roma, Genoa e Torino. Dalla Sfida Pastore Trevisani vs Ragusa.", dif:1, pastore:1},
+ {q:"In quale di queste città nessuna squadra ha mai vinto matematicamente uno scudetto?", o:["Bergamo","Perugia","Trieste","Verona"], c:3, n:"A Verona il Milan lo perse nel 1973. Dalla Sfida Pastore Trevisani vs Ragusa.", dif:1, pastore:1},
+ {q:"Tre di questi segnarono il primo gol in Serie A lo stesso giorno, il 31 agosto 1997. Chi no?", o:["Nicola Ventola","Dario Hübner","Cristiano Lucarelli","Álvaro Recoba"], c:0, n:"Ventola segnò il primo due settimane dopo. Dalla Sfida Pastore Trevisani vs Ragusa.", dif:1, pastore:1},
+ {q:"Perché il derby di Genova del febbraio 2014 fu spostato dalla domenica a pranzo al lunedì sera?", o:["Allerta meteo","La Fiera di Sant'Agata vicino allo stadio","Un concerto al Ferraris","Sciopero dei trasporti"], c:1, n:"Dalla Sfida Pastore Trevisani vs Ragusa.", dif:1, pastore:1},
+ {q:"A quale di queste squadre Ibrahimović non ha mai segnato in Serie A?", o:["Ascoli","Cesena","Spezia","Hellas Verona"], c:2, n:"Dalla Sfida Pastore Ambrosini vs Ferrè.", dif:1, pastore:1},
+ {q:"A quale di queste squadre Lautaro Martínez non ha mai segnato in Serie A?", o:["Chievo","Benevento","Brescia","SPAL"], c:0, n:"Contro il Chievo giocò solo 26 minuti. Dalla Sfida Pastore Ambrosini vs Ferrè.", dif:1, pastore:1},
+ {q:"Ai Mondiali 2026 quale nazionale ha mandato in gol più giocatori diversi, otto?", o:["Belgio","Inghilterra","Argentina","Spagna"], c:2, n:"Dalla Sfida Pastore Ambrosini vs Ferrè.", dif:1, pastore:1},
+ {q:"Quale di questi fratelli d'arte non ha mai giocato in Serie A, fermandosi a due panchine?", o:["Antonio Donnarumma","Digão","Mario Morfeo","Max Vieri"], c:3, n:"Era in panchina con la Juve in Milan-Juventus 1-6 del 1997. Dalla Sfida Pastore Ambrosini vs Ferrè.", dif:1, pastore:1},
+ {q:"In quale di questi stadi del Sud non si è mai giocata una finale di una competizione UEFA?", o:["Catania","Avellino","Bari","Palermo"], c:0, n:"Avellino: Coppa UEFA 1990. Bari: Coppa Campioni 1991. Palermo: Supercoppa Europea 1997. Dalla Sfida Pastore Ambrosini vs Ferrè.", dif:1, pastore:1},
+ {q:"Ai Mondiali 2002, gli unici giocati dalla Cina, quale primato negativo ottenne?", o:["Più gol subiti in una partita","Nessun gol segnato","Più cartellini rossi","Più autogol"], c:1, n:"Tre sconfitte senza segnare. Dalla live di Pastore sui Mondiali 2002.", dif:1, pastore:1},
+ {q:"Germania-Arabia Saudita 8-0 del 2002: Klose fece una tripletta che ai Mondiali aveva un solo precedente. Come segnò?", o:["Tutti di sinistro","Tutti in dieci minuti","Tutti di testa","Tutti su rigore"], c:2, n:"Il precedente: Skuhravý a Italia 90. Dalla live di Pastore sui Mondiali 2002.", dif:1, pastore:1},
+ {q:"Quante vittorie consecutive in campionato fece l'Inter di Mancini nel 2006-07, record della Serie A?", o:["14","15","17","19"], c:2, n:"Dalla live di Pastore sull'Inter di Mancini.", dif:1, pastore:1},
+ {q:"Prima di quale partita di Francia '98 fu sventato un attentato del gruppo armato algerino GIA?", o:["Francia-Sudafrica","Inghilterra-Tunisia","Italia-Cile","Brasile-Scozia"], c:1, n:"A Marsiglia. Dalla live di Pastore su Francia '98.", dif:1, pastore:1},
+ {q:"Cosa successe al CT dell'Arabia Saudita, Carlos Alberto Parreira, dopo le prime due partite di Francia '98?", o:["Passò a un'altra nazionale","Fu esonerato a torneo in corso","Fu squalificato dalla FIFA","Fu ricoverato in ospedale"], c:1, n:"Dalla live di Pastore su Francia '98.", dif:1, pastore:1},
+ {q:"Italia-Camerun 3-0 di Francia '98 fu l'unica partita azzurra di quel Mondiale con una particolarità. Quale?", o:["Tutti i gol nel secondo tempo","Nessun titolare del Milan","Nessun titolare della Juventus","Due gol su rigore"], c:2, n:"Dalla live di Pastore su Francia '98.", dif:1, pastore:1},
+ {q:"Perché il CT croato Blažević indossava un képi da gendarme a Francia '98?", o:["Per scommessa con i giocatori","Per solidarietà con un gendarme ferito dagli hooligan","Regalo del presidente francese","Per scaramanzia"], c:1, n:"Il gendarme Daniel Nivel. Dalla live di Pastore su Francia '98.", dif:1, pastore:1},
+ {q:"Nello spot Nike dei brasiliani in aeroporto, prima di Francia '98, come finisce il tiro di Ronaldo?", o:["Colpisce il palo","Segna tra due paletti","Rompe una vetrata","Lo para un addetto"], c:0, n:"Dalla live di Pastore su Francia '98.", dif:1, pastore:1},
+ {q:"Perché Napoli-Juventus del novembre 2011 fu rinviata di tre settimane?", o:["Ordine pubblico","Maltempo","Lutto cittadino","Sciopero dei calciatori"], c:1, n:"Poi a Napoli uscì il sole, tra le polemiche. Dalla live di Pastore sulla Juventus 2011-12.", dif:1, pastore:1},
+ {q:"La Juve del 2011-12 aveva anche una maglia rosa. A cosa rendeva omaggio?", o:["Al Giro d'Italia","Alla lotta contro il tumore al seno","Alle prime maglie della Juventus","Al nuovo sponsor"], c:2, n:"Il bianconero arrivò nel 1903. Dalla live di Pastore sulla Juventus 2011-12.", dif:1, pastore:1},
+ {q:"Juventus-Lazio dell'aprile 2012: Del Piero entrò e segnò su punizione il gol vittoria. Che traguardo raggiunse quella sera?", o:["500 presenze in Serie A","700 presenze con la Juventus","200 gol in Serie A","Il primo gol allo Juventus Stadium"], c:1, n:"Dalla live di Pastore sulla Juventus 2011-12.", dif:1, pastore:1},
+ {q:"In quale partita Del Piero giocò per l'ultima volta con la Juventus?", o:["Juventus-Atalanta, ultima di campionato","Finale di Coppa Italia contro il Napoli","Amichevole di fine stagione","Supercoppa a Pechino"], c:1, n:"20 maggio 2012, Juventus-Napoli 0-2. Dalla live di Pastore sulla Juventus 2011-12.", dif:1, pastore:1},
+ {q:"Quale di questi calciatori ha segnato in Serie A proprio la sera del suo 20° compleanno?", o:["Mario Balotelli","Lorenzo Insigne","Alexandre Pato","Stephan El Shaarawy"], c:3, n:"Milan-Genoa 1-0 del 2012, contro la sua ex squadra. Dalla Sfida Pastore Giorgino vs Bartoloni.", dif:1, pastore:1},
+ {q:"Quale di questi attaccanti NON ha segnato in Serie A il giorno del suo 30° compleanno?", o:["Romelu Lukaku","Dries Mertens","Samuel Eto'o","Rodrigo Palacio"], c:2, n:"Dalla Sfida Pastore Giorgino vs Bartoloni.", dif:1, pastore:1},
+ {q:"«Ieri eri in un locale con whisky e una donna.» «Falso, mister: era vodka.» Quale attaccante ebbe questo scambio col suo allenatore?", o:["Ruud Gullit","Michel Platini","Preben Elkjær","Karl-Heinz Rummenigge"], c:2, n:"Ai tempi del Colonia, prima dello scudetto col Verona. Dalla Sfida Pastore Giorgino vs Bartoloni.", dif:1, pastore:1},
+ {q:"Genoa-Brescia 3-1 del 2019: per la prima volta in Serie A segnarono tutti e tre i subentrati di una squadra. Chi allenava il Genoa?", o:["Thiago Motta","Aurelio Andreazzoli","Eugenio Corini","Davide Nicola"], c:0, n:"Era il suo esordio. Segnarono Agudelo, Kouamé e Pandev. Dalla Sfida Pastore Giorgino vs Bartoloni.", dif:1, pastore:1},
+ {q:"Quale di questi centrocampisti fu espulso nell'ultima partita della sua carriera?", o:["Steven Gerrard","Riccardo Montolivo","Bastian Schweinsteiger","Juan Sebastián Verón"], c:1, n:"Atalanta-Milan del maggio 2018. Dalla Sfida Pastore Giorgino vs Bartoloni.", dif:1, pastore:1},
+ {q:"Quale bomber da oltre 150 gol in Serie A segnò i primi gol da professionista con l'Iperzola, piccolo club vicino a Bologna?", o:["Alberto Gilardino","Giuseppe Signori","Luca Toni","Antonio Di Natale"], c:3, n:"In prestito dall'Empoli, in C2. Dalla Sfida Pastore Giorgino vs Bartoloni.", dif:1, pastore:1},
+ {q:"Chi era Lluís Companys, a cui è intitolato lo stadio olimpico di Barcellona?", o:["Il primo capitano del Barça","Il primo presidente dell'Espanyol","Un politico catalano","Un bambino eroe della guerra civile"], c:2, n:"Presidente della Generalitat, fucilato nel 1940. Dalla Sfida Pastore Giorgino vs Bartoloni.", dif:1, pastore:1}
 ],
 
 /* ---------- COME SI SCRIVE (ortografia) ---------- */
@@ -270,7 +708,19 @@ scrivi: [
  {q:"L'attaccante serbo di Fiorentina e Juventus. Scrivi nome e cognome.", pron:"«Dùsciàn Vlàhovic»", a:"Dušan Vlahović"},
  {q:"L'attaccante messicano famoso per la «cuauhtemiña». Scrivi il nome.", pron:"«Kua-uté-moc»", a:"Cuauhtémoc"},
  {q:"L'attaccante islandese del Chelsea e del Barcellona. Scrivi il cognome.", pron:"«Gùd-iònsen»", a:"Gudjohnsen", alt:["guðjohnsen"]},
- {q:"Il centrocampista polacco di Siviglia e PSG. Scrivi il cognome.", pron:"«Kri-hó-viak»", a:"Krychowiak"}
+ {q:"Il centrocampista polacco di Siviglia e PSG. Scrivi il cognome.", pron:"«Kri-hó-viak»", a:"Krychowiak"},
+ /* --- difficili --- */
+ {q:"Il trequartista turco di Milan e Inter. Scrivi il cognome.", pron:"«Ciàlha-nòlu»", a:"Çalhanoğlu", dif:1},
+ {q:"Il regista bosniaco di Roma e Juventus. Scrivi il cognome.", pron:"«Piànic»", a:"Pjanić", dif:1},
+ {q:"Il centrocampista olandese di Liverpool, PSG e Roma. Scrivi il cognome.", pron:"«Vàinaldum»", a:"Wijnaldum", dif:1},
+ {q:"Il portiere belga di Chelsea e Real Madrid. Scrivi il cognome.", pron:"«Curtuà»", a:"Courtois", dif:1},
+ {q:"L'ala polacca del Borussia Dortmund e della Fiorentina. Scrivi il cognome.", pron:"«Bua-scic-òvski»", a:"Błaszczykowski", dif:1},
+ {q:"Il mediano ucraino di Shakhtar, Zenit e Bayern. Scrivi il cognome.", pron:"«Timo-sciùk»", a:"Tymoshchuk", alt:["tymoschuk"], dif:1},
+ {q:"Il portiere danese del Manchester United anni '90. Scrivi il cognome.", pron:"«Smàikel»", a:"Schmeichel", dif:1},
+ {q:"Il centrocampista svizzero di Arsenal e Leverkusen. Scrivi il cognome.", pron:"«Giàka»", a:"Xhaka", dif:1},
+ {q:"Il difensore olandese di Lazio e Inter. Scrivi il cognome.", pron:"«de Vrài»", a:"de Vrij", dif:1},
+ {q:"Il centrocampista francese di Monaco e Real Madrid. Scrivi il cognome.", pron:"«Ciua-méni»", a:"Tchouaméni", dif:1},
+ {q:"L'ala svedese dell'Arsenal degli «Invincibili». Scrivi il cognome.", pron:"«Iùng-berj»", a:"Ljungberg", dif:1}
 ],
 
 /* ---------- SOPRA O SOTTO (chi ne ha di più?) ---------- */
@@ -292,7 +742,27 @@ sopra: [
  {q:"Chi è più alto?", o:["Peter Crouch","Zlatan Ibrahimović"], c:0, n:"2,01 m contro 1,95 m."},
  {q:"Chi ha vinto più scudetti da allenatore?", o:["Giovanni Trapattoni","Marcello Lippi"], c:0, n:"7 contro 5."},
  {q:"Chi ha segnato più gol in Serie A?", o:["Alessandro Del Piero","Gabriel Batistuta"], c:0, n:"188 contro 184."},
- {q:"Chi ha vinto più Mondiali?", o:["Italia","Argentina"], c:0, n:"4 contro 3 (fino al 2022)."}
+ {q:"Chi ha vinto più Mondiali?", o:["Italia","Argentina"], c:0, n:"4 contro 3 (fino al 2022)."},
+ /* --- difficili --- */
+ {q:"Chi ha segnato più gol in Serie A?", o:["Gunnar Nordahl","Giuseppe Meazza"], c:0, n:"225 contro 216.", dif:1},
+ {q:"Chi ha segnato più gol in Serie A?", o:["Giuseppe Signori","Christian Vieri"], c:0, n:"188 contro 142.", dif:1},
+ {q:"Chi ha vinto più Coppe dei Campioni/Champions da giocatore?", o:["Paolo Maldini","Clarence Seedorf"], c:0, n:"5 contro 4.", dif:1},
+ {q:"Chi ha più presenze in Serie A?", o:["Paolo Maldini","Francesco Totti"], c:0, n:"647 contro 619.", dif:1},
+ {q:"Chi ha più presenze in Serie A?", o:["Javier Zanetti","Gianluca Pagliuca"], c:0, n:"615 contro 592.", dif:1},
+ {q:"Chi ha vinto più Coppe delle Coppe?", o:["Milan","Barcellona"], c:1, n:"2 contro 4.", dif:1},
+ {q:"Chi ha segnato più gol ai Mondiali?", o:["Pelé","Ronaldo il Fenomeno"], c:1, n:"12 contro 15.", dif:1},
+ {q:"Chi ha segnato più gol ai Mondiali?", o:["Gerd Müller","Just Fontaine"], c:0, n:"14 contro 13.", dif:1},
+ {q:"Chi ha vinto più Coppe dei Campioni/Champions?", o:["Ajax","Inter"], c:0, n:"4 contro 3.", dif:1},
+ {q:"Chi ha vinto più Copa América?", o:["Uruguay","Argentina"], c:1, n:"15 contro 16 (fino al 2024).", dif:1},
+ {q:"Quale stadio ha più posti?", o:["Signal Iduna Park","Allianz Arena"], c:0, n:"Circa 81.000 contro 75.000.", dif:1},
+ {q:"Chi è più vecchio?", o:["Paolo Maldini","Roberto Baggio"], c:1, n:"Baggio è del febbraio 1967, Maldini del giugno 1968.", dif:1},
+ {q:"Chi è più vecchio?", o:["Gianluigi Buffon","Francesco Totti"], c:1, n:"Totti è del 1976, Buffon del 1978.", dif:1},
+ {q:"Chi ha segnato più gol in una singola Serie A?", o:["Luca Toni 2005-06","Antonio Di Natale 2009-10"], c:0, n:"31 contro 29.", dif:1},
+ {q:"Quale club è più antico?", o:["Lazio","Juventus"], c:1, n:"Juventus 1897, Lazio 1900.", dif:1},
+ {q:"Quale club è più antico?", o:["Torino","Inter"], c:0, n:"1906 contro 1908.", dif:1},
+ {q:"Quale club è più antico?", o:["Napoli","Roma"], c:0, n:"1926 contro 1927.", dif:1},
+ {q:"Chi ha segnato più gol in Nazionale?", o:["Silvio Piola","Roberto Baggio"], c:0, n:"30 contro 27.", dif:1},
+ {q:"Chi ha vinto più scudetti?", o:["Bologna","Napoli"], c:0, n:"7 contro 4 (fino al 2025).", dif:1}
 ],
 
 /* ---------- L'INTRUSO ---------- */
@@ -311,14 +781,29 @@ intruso: [
  {q:"Chi NON ha vinto la Champions da allenatore del Real Madrid?", o:["Ancelotti","Zidane","Del Bosque","Mourinho"], c:3},
  {q:"Quale squadra inglese NON ha mai vinto la Coppa dei Campioni/Champions?", o:["Liverpool","Aston Villa","Nottingham Forest","Arsenal"], c:3},
  {q:"Chi NON ha vinto il Pallone d'Oro con la maglia del Milan?", o:["Gullit","Van Basten","Weah","Maldini"], c:3},
- {q:"Chi NON è nato a Roma?", o:["Totti","De Rossi","Nesta","Del Piero"], c:3, n:"Del Piero è di Conegliano."}
+ {q:"Chi NON è nato a Roma?", o:["Totti","De Rossi","Nesta","Del Piero"], c:3, n:"Del Piero è di Conegliano."},
+ /* --- difficili --- */
+ {q:"Chi NON era nella Sampdoria campione d'Italia 1991?", o:["Mancini","Vialli","Cerezo","Gullit"], c:3, n:"Gullit arrivò a Genova nel 1993.", dif:1},
+ {q:"Chi NON ha mai giocato nel Parma?", o:["Thuram","Asprilla","Zola","Batistuta"], c:3, dif:1},
+ {q:"Chi NON ha mai allenato la Juventus?", o:["Maifredi","Zaccheroni","Delneri","Mazzarri"], c:3, dif:1},
+ {q:"Chi NON ha mai allenato l'Inter?", o:["Lippi","Tardelli","Benítez","Sacchi"], c:3, dif:1},
+ {q:"Chi NON ha mai allenato il Milan?", o:["Terim","Tabárez","Zaccheroni","Mancini"], c:3, dif:1},
+ {q:"Chi NON è mai stato capocannoniere della Serie A?", o:["Lucarelli","Hübner","Amoroso","Pazzini"], c:3, dif:1},
+ {q:"Chi NON ha vinto la Scarpa d'Oro europea?", o:["Totti","Toni","Immobile","Del Piero"], c:3, dif:1},
+ {q:"Chi NON ha mai giocato nel Barcellona?", o:["Davids","Zambrotta","Ibrahimović","Nesta"], c:3, dif:1},
+ {q:"Chi NON ha mai giocato nel Chelsea?", o:["Zola","Di Matteo","Vialli","Del Piero"], c:3, dif:1},
+ {q:"Quale squadra NON ha mai vinto la Coppa Italia?", o:["Vado","Venezia","Vicenza","Verona"], c:3, dif:1},
+ {q:"Quale nazionale NON ha mai giocato una finale dei Mondiali?", o:["Svezia","Cecoslovacchia","Ungheria","Portogallo"], c:3, dif:1},
+ {q:"Chi NON era nella rosa dell'Inter del Triplete 2010?", o:["Mariga","Muntari","Quaresma","Coutinho"], c:3, n:"Coutinho arrivò a Milano nell'estate 2010.", dif:1},
+ {q:"Chi NON ha mai giocato nel Napoli?", o:["Careca","Zola","Fonseca","Caniggia"], c:3, dif:1},
+ {q:"Chi NON ha mai giocato nell'Atalanta?", o:["Vieri","Filippo Inzaghi","Caniggia","Del Piero"], c:3, dif:1}
 ],
 
 /* ---------- IL FILO ROSSO (cosa li unisce?) ---------- */
 filo: [
  {q:"Pirlo, Ibrahimović, Seedorf", a:"Hanno giocato sia nell'Inter sia nel Milan", k:[["inter"],["milan"],["derby"]]},
  {q:"Zoff, Bearzot, Lippi", a:"Hanno vinto un Mondiale con l'Italia", k:[["mondial"],["mondo"]]},
- {q:"Weah, Shevchenko, Kaká", a:"Pallone d'Oro da giocatori del Milan", k:[["pallone"]]},
+ {q:"Weah, Shevchenko, Kaká", a:"Pallone d'Oro da giocatori del Milan", k:[["pallon"],["ballon"]]},
  {q:"Batistuta, Rui Costa, Toldo", a:"Erano bandiere della Fiorentina negli anni '90", k:[["fiorentina"],["viola"]]},
  {q:"Nesta, Nedvěd, Verón", a:"Giocavano nella Lazio dello scudetto 2000", k:[["lazio"]]},
  {q:"Baresi, Massaro, Baggio", a:"Sbagliarono un rigore nella finale di USA '94", k:[["rigor"]]},
@@ -329,7 +814,20 @@ filo: [
  {q:"Cruijff, Guardiola, Xavi", a:"Giocatori e poi allenatori del Barcellona", k:[["barcellona"],["barca"],["barcelona"]]},
  {q:"Totti, Montella, Batistuta", a:"Gli attaccanti della Roma dello scudetto 2001", k:[["roma"]]},
  {q:"Chiellini, Bonucci, Barzagli", a:"La difesa BBC della Juventus", k:[["juve"],["bbc"]]},
- {q:"Careca, Alemão, Maradona", a:"Sudamericani del Napoli scudettato", k:[["napoli"]]}
+ {q:"Careca, Alemão, Maradona", a:"Sudamericani del Napoli scudettato", k:[["napoli"]]},
+ /* --- difficili --- */
+ {q:"Pagliuca, Mancini, Vialli", a:"La Sampdoria dello scudetto 1991", k:[["samp"],["doria"],["blucerchiat"]], dif:1},
+ {q:"Garella, Bagni, Giordano", a:"Il Napoli del primo scudetto (1987)", k:[["napoli"]], dif:1},
+ {q:"Hübner, Lucarelli, Amoroso", a:"Capocannonieri della Serie A con una squadra di provincia", k:[["capocannon"],["marcator"],["cannonier"]], dif:1},
+ {q:"Salenko, Stoichkov, Šuker", a:"Capocannonieri di un Mondiale (1994 e 1998)", k:[["capocannon"],["marcator"],["cannonier"],["scarpa"]], dif:1},
+ {q:"Zubizarreta, Koeman, Stoichkov", a:"Il «Dream Team» del Barcellona di Cruijff", k:[["barcellona"],["barca"],["barcelona"],["cruijff"],["cruyff"],["dream"]], dif:1},
+ {q:"Matthäus, Weah, Sammer", a:"Palloni d'Oro degli anni '90", k:[["pallon"],["ballon"]], dif:1},
+ {q:"Ravanelli, Di Canio, Zola", a:"Italiani in Premier League negli anni '90", k:[["inghilt"],["premier"],["ingles"]], dif:1},
+ {q:"Peruzzi, Marchegiani, Ballotta", a:"Portieri della Lazio", k:[["lazio"],["biancocelest"]], dif:1},
+ {q:"Mihajlović, Jugović, Savićević", a:"La Stella Rossa campione d'Europa 1991", k:[["stella"],["crvena"],["red star"]], dif:1},
+ {q:"Conte, Ferrara, Pirlo", a:"Hanno giocato nella Juventus e poi l'hanno allenata", k:[["juve"],["bianconer"]], dif:1},
+ {q:"Lineker, Schillaci, Zico", a:"Hanno giocato in Giappone", k:[["giappon"],["japan"],["j league"],["jleague"]], dif:1},
+ {q:"Briegel, Elkjær, Garella", a:"Il Verona dello scudetto 1985", k:[["verona"],["hellas"]], dif:1}
 ],
 
 /* ---------- CRONOLOGIA (dal più vecchio al più recente) ---------- */
@@ -341,7 +839,16 @@ crono: [
  {q:"Metti in ordine dal più vecchio al più recente", ev:[["Primo Pallone d'Oro di Platini",1983],["Maradona arriva al Napoli",1984],["Il Verona vince lo scudetto",1985],["La Sampdoria vince lo scudetto",1991]]},
  {q:"Metti in ordine dal più vecchio al più recente", ev:[["Ronaldo il Fenomeno arriva all'Inter",1997],["Ibrahimović arriva al Milan la prima volta",2010],["Higuaín passa alla Juventus",2016],["Cristiano Ronaldo arriva alla Juventus",2018]]},
  {q:"Metti in ordine dal più vecchio al più recente", ev:[["Finale di Euro persa col golden gol",2000],["Corea del Sud-Italia e l'arbitro Moreno",2002],["La notte di Berlino",2006],["Finale di Euro persa 4-0 con la Spagna",2012]]},
- {q:"Metti in ordine dal più vecchio al più recente", ev:[["Il Milan di Sacchi vince la Coppa dei Campioni",1989],["Il Parma vince la Coppa UEFA contro la Juve",1995],["La Lazio vince la Coppa delle Coppe",1999],["La Roma vince la Conference League",2022]]}
+ {q:"Metti in ordine dal più vecchio al più recente", ev:[["Il Milan di Sacchi vince la Coppa dei Campioni",1989],["Il Parma vince la Coppa UEFA contro la Juve",1995],["La Lazio vince la Coppa delle Coppe",1999],["La Roma vince la Conference League",2022]]},
+ /* --- difficili --- */
+ {q:"Metti in ordine dal più vecchio al più recente", dif:1, ev:[["Il Cagliari vince lo scudetto",1970],["La Lazio vince il primo scudetto",1974],["Il Torino vince l'ultimo scudetto",1976],["Il Verona vince lo scudetto",1985]]},
+ {q:"Metti in ordine dal più vecchio al più recente", dif:1, ev:[["Il Napoli vince la Coppa UEFA",1989],["La Sampdoria vince la Coppa delle Coppe",1990],["L'Inter vince la Coppa UEFA contro la Roma",1991],["Il Parma vince la Coppa delle Coppe",1993]]},
+ {q:"Metti in ordine dal più vecchio al più recente", dif:1, ev:[["Pallone d'Oro a Gullit",1987],["Pallone d'Oro a Papin",1991],["Pallone d'Oro a Weah",1995],["Pallone d'Oro a Sammer",1996]]},
+ {q:"Metti in ordine dal più vecchio al più recente", dif:1, ev:[["Weah arriva al Milan",1995],["Ronaldo arriva all'Inter",1997],["Crespo passa dal Parma alla Lazio",2000],["Buffon passa alla Juventus",2001]]},
+ {q:"Metti in ordine dal più vecchio al più recente", dif:1, ev:[["Primo Mondiale a 24 squadre",1982],["Primo Mondiale a 32 squadre",1998],["Primo Mondiale in Asia",2002],["Primo Mondiale in Africa",2010]]},
+ {q:"Metti in ordine dal più vecchio al più recente", dif:1, ev:[["La tragedia di Superga",1949],["L'Inter di Herrera vince la prima Coppa dei Campioni",1964],["L'Italia vince l'Europeo",1968],["Italia-Germania 4-3",1970]]},
+ {q:"Metti in ordine dal più vecchio al più recente", dif:1, ev:[["La «notte dei riflettori» di Marsiglia",1991],["La Juventus vince la sua ultima Coppa UEFA",1993],["Il Milan perde la finale di Champions contro l'Ajax",1995],["La Juventus perde la finale di Champions a Monaco",1997]]},
+ {q:"Metti in ordine dal più vecchio al più recente", dif:1, ev:[["Roberto Baggio passa dalla Fiorentina alla Juventus",1990],["Baggio vince il Pallone d'Oro",1993],["Baggio passa al Milan",1995],["Baggio passa al Brescia",2000]]}
 ],
 
 /* ---------- ALL'ASTA (elenchi) ---------- */
@@ -350,22 +857,38 @@ aste: [
  {title:"Le nazionali campioni d'Europa (fino al 2024)", slots:[{a:"Unione Sovietica",alt:["urss"]},"Spagna","Italia",{a:"Germania",alt:["germania ovest"]},"Cecoslovacchia","Francia",{a:"Olanda",alt:["paesi bassi"]},"Danimarca","Grecia","Portogallo"]},
  {title:"Le nazionali campioni del mondo (fino al 2022)", slots:["Brasile",{a:"Germania",alt:["germania ovest"]},"Italia","Argentina","Uruguay","Francia","Inghilterra","Spagna"]},
  {title:"Le nazioni che hanno ospitato un Mondiale (fino al 2026)", slots:["Uruguay","Italia","Francia","Brasile","Svizzera","Svezia","Cile","Inghilterra","Messico",{a:"Germania",alt:["germania ovest"]},"Argentina","Spagna",{a:"Stati Uniti",alt:["usa"]},{a:"Corea del Sud",alt:["corea"]},"Giappone","Sudafrica","Russia","Qatar","Canada"]},
- {title:"Le squadre della Serie A 2024-25", slots:["Atalanta","Bologna","Cagliari","Como","Empoli","Fiorentina","Genoa",{a:"Hellas Verona",alt:["verona"]},"Inter",{a:"Juventus",alt:["juve"]},"Lazio","Lecce","Milan","Monza","Napoli","Parma","Roma","Torino","Udinese","Venezia"]}
+ {title:"Le squadre della Serie A 2024-25", slots:["Atalanta","Bologna","Cagliari","Como","Empoli","Fiorentina","Genoa",{a:"Hellas Verona",alt:["verona"]},"Inter",{a:"Juventus",alt:["juve"]},"Lazio","Lecce","Milan","Monza","Napoli","Parma","Roma","Torino","Udinese","Venezia"]},
+ /* --- difficili --- */
+ {title:"Le squadre italiane che hanno vinto una coppa europea (Champions, Coppa delle Coppe, Coppa UEFA/Europa League, Conference)", dif:1, slots:[{a:"Juventus",alt:["juve"]},"Milan","Inter","Roma","Lazio","Parma",{a:"Sampdoria",alt:["samp"]},"Fiorentina","Napoli","Atalanta"]},
+ {title:"Le squadre in cui ha giocato Zlatan Ibrahimović", dif:1, slots:[{a:"Malmö",alt:["malmo"]},"Ajax",{a:"Juventus",alt:["juve"]},"Inter",{a:"Barcellona",alt:["barca","barcelona"]},"Milan",{a:"Paris Saint-Germain",alt:["psg","paris saint germain"]},{a:"Manchester United",alt:["united","man united"]},{a:"LA Galaxy",alt:["los angeles galaxy","galaxy"]}]}
 ],
 
 /* ---------- DOMANDE PER LA LODE (difficili) ---------- */
 lode: [
- {q:"Quale tedesco, scudettato col Verona nel 1985, da ragazzo era un atleta di decathlon?", a:"Hans-Peter Briegel", alt:["briegel"]},
- {q:"Chi segnò il gol vittoria del Manchester United al 93' della finale di Champions 1999?", a:"Ole Gunnar Solskjær", alt:["solskjaer","solskjær"]},
- {q:"Contro quale squadra il Milan abbandonò il campo nella «notte dei riflettori» del 1991?", a:"Olympique Marsiglia", alt:["marsiglia","marseille","om"]},
- {q:"Chi arbitrò la finale del Mondiale 2002 Brasile-Germania?", a:"Pierluigi Collina"},
- {q:"In quale città il Milan batté 4-0 il Barcellona nella finale del 1994?", a:"Atene"},
- {q:"Chi era il portiere della Grecia campione d'Europa nel 2004?", a:"Antonios Nikopolidis", alt:["nikopolidis"]},
- {q:"Chi segnò il gol della Grecia nella finale di Euro 2004?", a:"Angelos Charisteas", alt:["charisteas"]},
- {q:"Quale squadra vinse la prima Coppa Italia, nel 1922?", a:"Vado"},
- {q:"Chi è stato il primo africano a vincere il Pallone d'Oro?", a:"George Weah"},
- {q:"Chi segnò il gol decisivo dell'Uruguay nel «Maracanazo» del 1950?", a:"Alcides Ghiggia"},
- {q:"In quale squadra giocava Totò Schillaci prima di passare alla Juventus?", a:"Messina"},
- {q:"Chi allenava l'Hellas Verona campione d'Italia nel 1985?", a:"Osvaldo Bagnoli"}
+ {q:"Quale tedesco, scudettato col Verona nel 1985, da ragazzo era un atleta di decathlon?", a:"Hans-Peter Briegel", alt:["briegel"], dif:1},
+ {q:"Chi segnò il gol vittoria del Manchester United al 93' della finale di Champions 1999?", a:"Ole Gunnar Solskjær", alt:["solskjaer","solskjær"], dif:1},
+ {q:"Contro quale squadra il Milan abbandonò il campo nella «notte dei riflettori» del 1991?", a:"Olympique Marsiglia", alt:["marsiglia","marseille","om"], dif:1},
+ {q:"Chi arbitrò la finale del Mondiale 2002 Brasile-Germania?", a:"Pierluigi Collina", dif:1},
+ {q:"In quale città il Milan batté 4-0 il Barcellona nella finale del 1994?", a:"Atene", dif:1},
+ {q:"Chi era il portiere della Grecia campione d'Europa nel 2004?", a:"Antonios Nikopolidis", alt:["nikopolidis"], dif:1},
+ {q:"Chi segnò il gol della Grecia nella finale di Euro 2004?", a:"Angelos Charisteas", alt:["charisteas"], dif:1},
+ {q:"Quale squadra vinse la prima Coppa Italia, nel 1922?", a:"Vado", dif:1},
+ {q:"Chi è stato il primo africano a vincere il Pallone d'Oro?", a:"George Weah", dif:1},
+ {q:"Chi segnò il gol decisivo dell'Uruguay nel «Maracanazo» del 1950?", a:"Alcides Ghiggia", dif:1},
+ {q:"In quale squadra giocava Totò Schillaci prima di passare alla Juventus?", a:"Messina", dif:1},
+ {q:"Chi allenava l'Hellas Verona campione d'Italia nel 1985?", a:"Osvaldo Bagnoli", dif:1},
+ /* --- difficili --- */
+ {q:"Chi allenava la Danimarca campione d'Europa nel 1992?", a:"Richard Møller Nielsen", alt:["moller nielsen","moller-nielsen"], dif:1},
+ {q:"Come si chiamava il cane che ritrovò la Coppa Rimet rubata a Londra nel 1966?", a:"Pickles", dif:1},
+ {q:"In quale squadra giapponese giocò Totò Schillaci?", a:"Júbilo Iwata", alt:["jubilo","iwata"], dif:1},
+ {q:"Chi segnò il gol con cui l'Amburgo batté la Juventus nella finale di Coppa dei Campioni 1983?", a:"Felix Magath", dif:1},
+ {q:"Chi era il portiere della Danimarca campione d'Europa nel 1992?", a:"Peter Schmeichel", dif:1},
+ {q:"Chi segnò il rigore decisivo della Stella Rossa nella finale di Coppa dei Campioni 1991 contro il Marsiglia?", a:"Darko Pančev", alt:["pancev"], dif:1},
+ /* --- dalle Sfide Pastore e dalle live di Giuseppe Pastore (pastore:1) --- */
+ {q:"Quale terzino brasiliano, preso dalla Juventus dopo il Mondiale Under 20 2005, giocò solo pochi secondi in Coppa Italia?", a:"Gladstone", n:"Dalla Sfida Pastore Marinozzi vs Siani.", dif:1, pastore:1},
+ {q:"Tra i giocatori con almeno 3 gol al Mondiale Under 20 2005, un italiano e uno spagnolo hanno poi giocato in Serie A. Chi è lo spagnolo?", a:"Fernando Llorente", n:"L'italiano è Graziano Pellè. Dalla Sfida Pastore Marinozzi vs Siani.", dif:1, pastore:1},
+ {q:"Milan-Juventus del febbraio 2012: quale assistente dell'arbitro non vide il gol fantasma di Muntari?", a:"Roberto Romagnoli", n:"L'arbitro era Tagliavento. Dalla Sfida Pastore Trevisani vs Cattaneo.", dif:1, pastore:1},
+ {q:"Da quale club il Pescara prese Blaž Slišković nel 1987?", a:"Olympique Marsiglia", alt:["marsiglia","marseille","om"], n:"Dalla Sfida Pastore Trevisani vs Cattaneo.", dif:1, pastore:1},
+ {q:"Il 30 giugno 2002, giorno della finale mondiale, si giocò anche «l'altra finale» tra le ultime due del ranking FIFA. Chi vinse 4-0?", a:"Bhutan", n:"Contro Montserrat, a Thimphu. Citata nella live di Pastore sui Mondiali 2002.", dif:1, pastore:1}
 ]
 };

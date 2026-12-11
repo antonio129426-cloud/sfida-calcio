@@ -124,6 +124,7 @@ kbd{background:#ffffff22;border-radius:5px;padding:1px 6px;font-family:inherit}
 <body>
 <div id="app"></div>
 <div id="toast"></div>
+<script>window.ERR_DOMANDE = ''; addEventListener('error', e => { if (/domande\.js/.test(e.filename || '')) window.ERR_DOMANDE = 'riga ' + e.lineno + ': ' + e.message; });</script>
 <script src="domande.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <script>
@@ -134,6 +135,37 @@ kbd{background:#ffffff22;border-radius:5px;padding:1px 6px;font-family:inherit}
    conduttore e manda lo stato agli altri via WebRTC (PeerJS).
    ===================================================================== */
 const D = window.DOMANDE;
+if (!D) {
+  const why = String(window.ERR_DOMANDE || 'il file non si carica').replace(/[<>&]/g, '');
+  document.getElementById('app').innerHTML = `<div style="max-width:640px;margin:60px auto;padding:24px;background:#3a1414;border-radius:14px;color:#fff;font-family:sans-serif">
+    <h2>Il file delle domande ha un errore</h2><p>In <b>domande.js</b> c'è un errore di scrittura (${why}).</p>
+    <p>Di solito è una virgola o una virgoletta mancante in quella riga o alla fine della riga prima. Correggila e ricarica la pagina.</p></div>`;
+  throw new Error('domande.js non valido');
+}
+/* domande scritte male (campo mancante, opzione giusta inesistente…) vengono scartate invece di bloccare il gioco */
+const SCARTATE = [];
+(function controllaDomande(){
+  const ok = {
+    secche: x => x.q && x.a, dettaglio: x => x.q && x.a, lode: x => x.q && x.a,
+    identikit: x => x.a && Array.isArray(x.clues) && x.clues.length >= 3,
+    carriera: x => x.a && Array.isArray(x.clubs) && x.clubs.length >= 3,
+    formazioni: x => x.title && Array.isArray(x.slots) && x.slots.every(y => y && y.a),
+    rigori: x => x.title && Array.isArray(x.slots) && x.slots.every(y => y && y.a),
+    titolari: x => x.title && Array.isArray(x.slots) && x.slots.every(y => y && y.a),
+    dinne: x => x.title && Array.isArray(x.slots) && x.slots.length && x.slots.every(y => typeof y === 'string' || (y && y.a)),
+    aste: x => x.title && Array.isArray(x.slots) && x.slots.length && x.slots.every(y => typeof y === 'string' || (y && y.a)),
+    multipla: x => x.q && Array.isArray(x.o) && x.o.length >= 2 && x.o[x.c] !== undefined,
+    sopra: x => x.q && Array.isArray(x.o) && x.o.length === 2 && x.o[x.c] !== undefined,
+    intruso: x => x.q && Array.isArray(x.o) && x.o.length === 4 && x.o[x.c] !== undefined,
+    scrivi: x => x.q && x.a, filo: x => x.q && x.a && Array.isArray(x.k) && x.k.length,
+    crono: x => x.q && Array.isArray(x.ev) && x.ev.length === 4 && x.ev.every(e => e && e[0] && typeof e[1] === 'number')
+  };
+  const clean = (arr, test, name) => (Array.isArray(arr) ? arr : []).filter((x, i) => { let good = false; try { good = !!(x && test(x)); } catch(e){} if (!good) SCARTATE.push(name + ' n. ' + (i + 1)); return good; });
+  for (const k in ok) D[k] = clean(D[k], ok[k], k);
+  D.ncs = D.ncs || {};
+  for (const c of ['Nomi','Città','Stadi']) D.ncs[c] = clean(D.ncs[c], x => x.q && x.a, 'ncs ' + c);
+  if (SCARTATE.length) console.warn('Domande scartate perché incomplete:', SCARTATE);
+})();
 const app = document.getElementById('app');
 const PREFIX = 'sfidacalcio-v1-';
 let ROLE = null;            // 'local' | 'host' | 'client'
@@ -267,14 +299,26 @@ const PLAYABLE = Object.keys(M).filter(k => !M[k].special);
 
 /* scelta delle domande, evitando quelle uscite di recente */
 function pick(pool, n, key){
+  /* livello delle domande: dif:1 = difficile, pastore:1 = domanda presa da una puntata di Sfida Pastore */
+  const liv = (S && S.cfg && S.cfg.liv) || 'tutte';
+  if (liv === 'pastore') {
+    /* prima le domande di Pastore non ancora uscite; quando finiscono, si completa con quelle difficili */
+    const sub = pool.filter(x => x.pastore || x.dif);
+    if (sub.length >= n) return pickFrom(sub, n, key, x => x.pastore);
+  } else if (liv !== 'tutte') { const sub = pool.filter(x => liv === 'difficili' ? x.dif : !x.dif); if (sub.length >= n) pool = sub; }
+  return pickFrom(pool, n, key);
+}
+function pickFrom(pool, n, key, prefer){
+  if (n <= 0) return [];
   let used = {}; try { used = JSON.parse(localStorage.getItem('sc_usate')||'{}'); } catch(e){}
-  const id = x => key + ':' + (x.q || x.title || x.a);
+  const id = x => key + ':' + (x.q || x.title || x.a + (x.clues ? '|' + x.clues[0] : ''));
   let fresh = shuffle(pool.filter(x => !used[id(x)]));
   if (fresh.length < n) { pool.forEach(x => delete used[id(x)]); fresh = shuffle(pool); }
+  if (prefer) fresh = fresh.filter(prefer).concat(fresh.filter(x => !prefer(x)));
   const out = fresh.slice(0, n);
   out.forEach(x => used[id(x)] = 1);
   try { localStorage.setItem('sc_usate', JSON.stringify(used)); } catch(e){}
-  return out;
+  return prefer ? shuffle(out) : out;
 }
 
 /* ---------------- motore (solo conduttore) ---------------- */
@@ -602,7 +646,7 @@ function inviteLink(){ return (isLocalPage() && SITO_PUBBLICO ? SITO_PUBBLICO : 
 function startHost(){
   if (!window.Peer) { alert('Non riesco a caricare il modulo online (PeerJS). Controlla la connessione a Internet.'); return; }
   ROLE = 'host'; roomCode = randCode(); netState = 'Creo la stanza…';
-  S = {phase:'lobby', cfg:{n:7, nuove:true, tempo:'normale'}, sides:[{name:'Squadra Azzurra', players:[], score:0, rot:0},{name:'Squadra Rossa', players:[], score:0, rot:0}],
+  S = {phase:'lobby', cfg:{n:7, nuove:true, tempo:'normale', liv:'pastore'}, sides:[{name:'Squadra Azzurra', players:[], score:0, rot:0},{name:'Squadra Rossa', players:[], score:0, rot:0}],
        players:[], hostName:'Conduttore'};
   ME = {pid:'host', side:null};
   peer = new Peer(PREFIX + roomCode, {debug:1});
@@ -732,6 +776,7 @@ function vHome(){
       <button class="btn" onclick="const c=document.getElementById('codice').value.trim();if(c)startClient(c)">Entra</button></div></div>
   </div>
   <div class="center"><button class="btn" onclick="VIEW='rules';render()">📖 Le manche e le regole</button></div>
+  ${SCARTATE.length ? `<div class="warn" style="margin-top:16px">Attenzione: ${SCARTATE.length} domand${SCARTATE.length > 1 ? 'e sono state saltate perché scritte' : 'a è stata saltata perché scritta'} in modo incompleto in domande.js (${esc(SCARTATE.slice(0, 6).join(', '))}${SCARTATE.length > 6 ? '…' : ''}). Il gioco funziona lo stesso.</div>` : ''}
   </div>`;
 }
 function vRules(){
@@ -741,7 +786,7 @@ function vRules(){
   <div class="mlist">${cards}</div>
   <p class="center"><button class="btn y" onclick="VIEW='home';render()">← Indietro</button></p></div>`;
 }
-let SETUP = {fmt:'1v1', names:['Squadra Azzurra','Squadra Rossa'], pl:[['',''],['','']], n:7, nuove:true, tempo:'normale'};
+let SETUP = {fmt:'1v1', names:['Squadra Azzurra','Squadra Rossa'], pl:[['',''],['','']], n:7, nuove:true, tempo:'normale', liv:'pastore'};
 function vSetup(){
   const st = SETUP, two = st.fmt === '2v2';
   const team = i => `<div class="card" style="border-color:${i?'var(--b)':'var(--a)'}"><label>Nome squadra</label>
@@ -764,13 +809,14 @@ function vSettings(obj){
   return `<div class="card grid2">
    <div><label>Numero di manche</label><div class="seg">${[5,7,9].map(n => `<button class="${st.n===n?'on':''}" onclick="${set('n', n)}">${n}</button>`).join('')}</div></div>
    <div><label>Tempo per rispondere</label><div class="seg">${[['normale','Normale'],['lento','Lento'],['off','Senza timer']].map(([k,l]) => `<button class="${st.tempo===k?'on':''}" onclick="${set('tempo', `'${k}'`)}">${l}</button>`).join('')}</div></div>
+   <div><label>Domande</label><div class="seg">${[['pastore','Di Pastore'],['difficili','Difficili'],['tutte','Miste'],['facili','Facili']].map(([k,l]) => `<button class="${st.liv===k?'on':''}" onclick="${set('liv', `'${k}'`)}">${l}</button>`).join('')}</div></div>
    <div><label>Manche nuove (Sopra o sotto, L'intruso, Il filo rosso, Cronologia, All'asta)</label><div class="seg">${[[true,'Sì'],[false,'Solo Sfida Pastore']].map(([k,l]) => `<button class="${st.nuove===k?'on':''}" onclick="${set('nuove', k)}">${l}</button>`).join('')}</div></div>
   </div>`;
 }
 function startLocal(){
   ROLE = 'local'; ME = {pid:null, side:null};
   const st = SETUP, two = st.fmt === '2v2';
-  S = {phase:'mintro', cfg:{n:st.n, nuove:st.nuove, tempo:st.tempo, fmt:st.fmt}, players:[],
+  S = {phase:'mintro', cfg:{n:st.n, nuove:st.nuove, tempo:st.tempo, liv:st.liv, fmt:st.fmt}, players:[],
        sides:[0,1].map(i => ({name:(st.names[i]||'').trim() || ['Squadra Azzurra','Squadra Rossa'][i], players:st.pl[i].slice(0, two?2:1).map(x=>x.trim()).filter(Boolean), score:0, rot:0}))};
   VIEW = 'game'; newGame(); sync();
 }

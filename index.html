@@ -279,8 +279,19 @@ function accepted(item){
   }
   return [...out];
 }
+/* risposte con più nomi («Rooney e Van Nistelrooy», «Vialli, Di Matteo e Zola») */
+const parts = s => String(s).split(/\s*,\s*|\s+e\s+/).map(norm).filter(Boolean);
 function isMatch(guess, item){
   const g = norm(guess); if (!g) return false;
+  const ps = parts(item.a);
+  if (ps.length > 1) {
+    /* valgono le forme scritte nel file, oppure tutti i nomi in qualunque ordine: uno solo non basta */
+    if ([item.a, ...(item.alt||[])].some(x => norm(x) === g)) return true;
+    const gw = g.split(' '), near = (k, w) => k === w || (k.length >= 5 && lev(k, w) <= 1);
+    if (ps.every(p => { const k = p.split(' ').pop(); return gw.some(w => near(k, w)); })) return true;
+    /* le varianti brevi scritte nel file («del duca» per lo stadio dell'Ascoli) valgono con la solita tolleranza */
+    return (item.alt || []).some(x => parts(x).length === 1 && isMatch(guess, {a: x}));
+  }
   for (const n of accepted(item)) {
     if (g === n) return true;
     if (/^\d/.test(n)) continue;

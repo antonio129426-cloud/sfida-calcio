@@ -1,0 +1,2717 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Carriera Quiz - Torneo Edition ⚽ | Wikipedia Football Party</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Oswald -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
+  <!-- FontAwesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <style>
+    :root {
+      --bg-dark: #060b16;
+      --card-dark: #0e1729;
+      --pitch-green: #10b981;
+      --gold-accent: #f59e0b;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-dark);
+      background-image: 
+        radial-gradient(circle at 12% 12%, rgba(16, 185, 129, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 88% 85%, rgba(245, 158, 11, 0.12) 0%, transparent 45%),
+        linear-gradient(180deg, #060b16 0%, #0a1324 100%);
+      color: #f8fafc;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .font-display {
+      font-family: 'Oswald', sans-serif;
+      letter-spacing: 0.03em;
+    }
+
+    @keyframes slideInRow {
+      0% { opacity: 0; transform: translateY(-12px) scale(0.98); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .career-row-enter {
+      animation: slideInRow 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes pulseGold {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.4); }
+      50% { box-shadow: 0 0 24px 5px rgba(245, 158, 11, 0.25); }
+    }
+
+    .glow-gold {
+      animation: pulseGold 2.5s infinite;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-8px); }
+      40%, 80% { transform: translateX(8px); }
+    }
+
+    .animate-shake {
+      animation: shake 0.4s ease-in-out;
+    }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #080e1c; }
+    ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #334155; }
+  </style>
+</head>
+<body class="antialiased selection:bg-emerald-500 selection:text-white">
+
+  <!-- ==================== HEADER GLOBALE ==================== -->
+  <header class="border-b border-slate-800/80 bg-slate-950/75 backdrop-blur-md sticky top-0 z-40">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-3 cursor-pointer" onclick="app.returnHome()">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-700 flex items-center justify-center shadow-lg shadow-emerald-950/50 border border-emerald-400/30">
+          <i class="fa-solid fa-trophy text-white text-lg"></i>
+        </div>
+        <div>
+          <h1 class="font-display text-xl sm:text-2xl font-bold uppercase tracking-wide text-white leading-none">
+            Carriera <span class="text-emerald-400">Quiz</span> <span class="text-amber-400 text-sm sm:text-base">Torneo</span>
+          </h1>
+          <p class="text-[10px] sm:text-[11px] text-slate-400 font-medium tracking-wider uppercase">Wikipedia Football Party (1950–2026)</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <div id="connection-badge" class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-900 border border-slate-800 text-xs font-medium text-slate-300">
+          <span id="connection-dot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+          <span id="connection-text">Connessione...</span>
+        </div>
+
+        <button id="sound-toggle-btn" onclick="soundManager.toggleMute()" title="Attiva/Disattiva Suoni"
+          class="w-10 h-10 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700/70 flex items-center justify-center text-slate-300 transition active:scale-95">
+          <i id="sound-icon" class="fa-solid fa-volume-high text-emerald-400"></i>
+        </button>
+
+        <button id="exit-room-btn" onclick="app.confirmExit()" class="hidden px-3 py-2 rounded-xl bg-rose-950/60 hover:bg-rose-900/80 border border-rose-800/50 text-rose-300 text-xs font-semibold transition">
+          <i class="fa-solid fa-right-from-bracket mr-1"></i> Esci
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== NOTIFICA TOAST FLUTTUANTE ==================== -->
+  <div id="toast-container" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 pointer-events-none flex flex-col items-center gap-2 w-full max-w-md px-4"></div>
+
+  <!-- ==================== MODALE CONFERMA USCITA ==================== -->
+  <div id="exit-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-slate-900 border border-slate-700 rounded-2xl p-6 max-w-sm w-full shadow-2xl">
+      <h3 class="text-lg font-bold text-white mb-2">Abbandonare il Torneo?</h3>
+      <p class="text-sm text-slate-400 mb-6">Tornerai alla schermata principale e perderai i progressi della partita attuale.</p>
+      <div class="flex gap-3 justify-end">
+        <button onclick="document.getElementById('exit-modal').classList.add('hidden')" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm font-semibold">Annulla</button>
+        <button onclick="app.returnHome()" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-sm font-semibold">Esci ora</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MAIN CONTAINER ==================== -->
+  <main class="max-w-6xl mx-auto px-4 py-6 sm:py-8">
+
+    <!-- ============================================================
+         SCHERMATA 1: LANDING / SCELTA MODALITÀ (HOST PC vs TELEFONO vs LOCALE)
+    ============================================================ -->
+    <section id="view-landing" class="space-y-8">
+      <div class="text-center max-w-3xl mx-auto space-y-3">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-semibold uppercase tracking-wider">
+          <i class="fa-brands fa-wikipedia-w"></i> 4 Giochi • 75 Anni di Storia del Calcio
+        </div>
+        <h2 class="font-display text-4xl sm:text-5xl font-bold uppercase text-white tracking-tight">
+          La Serata Quiz Definitiva sul <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-teal-300 to-amber-400">Calcio</span>
+        </h2>
+        <p class="text-slate-400 text-sm sm:text-base">
+          Sfida i tuoi amici dal 1950 al 2026: indovina le carriere, trova i compagni di squadra, confronta i palmarès e risolvi l'identikit biografico!
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5 max-w-5xl mx-auto">
+        <!-- CARD 1: CREA STANZA MULTIPLAYER (HOST PC) -->
+        <div class="bg-slate-900/90 border border-slate-800 hover:border-emerald-500/50 rounded-3xl p-6 flex flex-col justify-between shadow-xl transition group">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 text-2xl mb-4 group-hover:scale-110 transition">
+              <i class="fa-solid fa-tv"></i>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-2">Crea Stanza (Host PC)</h3>
+            <p class="text-sm text-slate-400 leading-relaxed mb-6">
+              Proietta il tabellone sul PC o sulla TV. Genera un codice PIN e invita gli amici a usare i loro smartphone come controller.
+            </p>
+          </div>
+          <button onclick="app.initHostSetup('multiplayer')" class="w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-slate-950 font-bold text-sm uppercase tracking-wider shadow-lg shadow-emerald-950/50 transition active:scale-98 flex items-center justify-center gap-2">
+            <i class="fa-solid fa-plus-circle"></i> Crea Stanza Online
+          </button>
+        </div>
+
+        <!-- CARD 2: ENTRA CON CODICE (SMARTPHONE) -->
+        <div class="bg-slate-900/90 border border-slate-800 hover:border-amber-500/50 rounded-3xl p-6 flex flex-col justify-between shadow-xl transition group">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400 text-2xl mb-4 group-hover:scale-110 transition">
+              <i class="fa-solid fa-mobile-screen-button"></i>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-2">Entra con Telefono</h3>
+            <p class="text-sm text-slate-400 leading-relaxed mb-4">
+              Inserisci il codice stanza a 4 lettere e il tuo nickname per inviare risposte e votare dal tuo smartphone.
+            </p>
+            <div class="space-y-3 mb-4">
+              <input id="join-room-code" type="text" maxlength="5" placeholder="CODICE STANZA (es. A7X2)"
+                class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 focus:border-amber-400 focus:outline-none text-white font-display text-lg uppercase tracking-widest text-center placeholder:text-slate-600 placeholder:text-xs placeholder:font-sans placeholder:tracking-normal" />
+              <input id="join-nickname" type="text" maxlength="16" placeholder="Il tuo Nickname"
+                class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 focus:border-amber-400 focus:outline-none text-white text-sm font-medium placeholder:text-slate-600" />
+            </div>
+          </div>
+          <button onclick="app.joinRoom()" class="w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 font-bold text-sm uppercase tracking-wider shadow-lg shadow-amber-950/40 transition active:scale-98 flex items-center justify-center gap-2">
+            <i class="fa-solid fa-right-to-bracket"></i> Entra in Partita
+          </button>
+        </div>
+
+        <!-- CARD 3: GIOCA IN LOCALE (STESSO DISPOSITIVO) -->
+        <div class="bg-slate-900/90 border border-slate-800 hover:border-sky-500/50 rounded-3xl p-6 flex flex-col justify-between shadow-xl transition group">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-sky-500/15 border border-sky-500/30 flex items-center justify-center text-sky-400 text-2xl mb-4 group-hover:scale-110 transition">
+              <i class="fa-solid fa-users"></i>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-2">Locale su un Solo PC</h3>
+            <p class="text-sm text-slate-400 leading-relaxed mb-6">
+              Tutti davanti allo stesso schermo senza usare i telefoni. Aggiungi i partecipanti e giocate passandovi la tastiera!
+            </p>
+          </div>
+          <button onclick="app.initHostSetup('local')" class="w-full py-3.5 px-4 rounded-2xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-white font-bold text-sm uppercase tracking-wider transition active:scale-98 flex items-center justify-center gap-2">
+            <i class="fa-solid fa-laptop"></i> Partita Locale
+          </button>
+        </div>
+      </div>
+
+      <!-- Riepilogo dei 4 Giochi del Torneo -->
+      <div class="max-w-5xl mx-auto bg-slate-900/60 border border-slate-800/80 rounded-3xl p-6">
+        <h3 class="font-display text-lg uppercase tracking-wider text-slate-300 mb-4 flex items-center gap-2">
+          <i class="fa-solid fa-layer-group text-amber-400"></i> Le 4 Manche del Torneo Wikipedia
+        </h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+          <div class="p-3.5 rounded-2xl bg-slate-950/80 border border-slate-800">
+            <div class="font-bold text-emerald-400 mb-1">1. Indovina la Carriera</div>
+            <p class="text-slate-400">Una squadra ogni 10s da Wikipedia. Prima indovini il calciatore, più punti prendi (1000→200 pt).</p>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-slate-950/80 border border-slate-800">
+            <div class="font-bold text-sky-400 mb-1">2. Compagni di Squadra</div>
+            <p class="text-slate-400">Due campioni a confronto: scrivi il club in cui hanno giocato insieme (500 pt + bonus velocità).</p>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-slate-950/80 border border-slate-800">
+            <div class="font-bold text-amber-400 mb-1">3. Higher or Lower: Palmarès</div>
+            <p class="text-slate-400">Chi ha vinto più trofei in carriera? Vota dal telefono e costruisci la tua serie consecutiva!</p>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-slate-950/80 border border-slate-800">
+            <div class="font-bold text-rose-400 mb-1">4. Identikit Biografico (x2)</div>
+            <p class="text-slate-400">Indizi oggettivi ogni 8s (Altezza, Nazionale, Giovanili, Ritiro). Punti doppi fino a 2000 pt!</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SCHERMATA 2: CONFIGURAZIONE TORNEO & LOBBY HOST
+    ============================================================ -->
+    <section id="view-host-setup" class="hidden max-w-4xl mx-auto space-y-6">
+      <div class="bg-slate-900/95 border border-slate-800 rounded-3xl p-6 sm:p-8 shadow-2xl space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-800 pb-5">
+          <div>
+            <span id="setup-mode-badge" class="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 mb-2">
+              Modalità Multiplayer Online
+            </span>
+            <h2 class="font-display text-3xl font-bold uppercase text-white">Configura la Sfida</h2>
+          </div>
+
+          <div id="room-code-box" class="bg-slate-950 border-2 border-amber-500/60 rounded-2xl px-5 py-3 text-center glow-gold">
+            <div class="text-[11px] uppercase tracking-widest text-slate-400 font-semibold">Codice Stanza</div>
+            <div class="flex items-center justify-center gap-3 mt-0.5">
+              <span id="display-room-code" class="font-display text-3xl font-bold text-amber-400 tracking-widest">----</span>
+              <button onclick="app.copyInviteLink()" title="Copia Link di Invito" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs transition">
+                <i class="fa-solid fa-link"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Scelta Formato: Torneo Completo vs Mini-Gioco Singolo -->
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">
+            <i class="fa-solid fa-gamepad text-amber-400 mr-1"></i> Formato della Partita
+          </label>
+          <div class="grid grid-cols-1 sm:grid-cols-5 gap-2.5">
+            <button type="button" onclick="app.setGameFormat('tournament')" data-format="tournament"
+              class="format-opt-btn sm:col-span-5 py-3 px-4 rounded-2xl bg-gradient-to-r from-amber-500/20 to-emerald-500/20 border-2 border-amber-400 text-white font-bold text-sm flex items-center justify-center gap-2">
+              <i class="fa-solid fa-trophy text-amber-400"></i> TORNEO COMPLETO (Tutti e 4 i Giochi in sequenza • 13 Domande)
+            </button>
+            <button type="button" onclick="app.setGameFormat('career')" data-format="career"
+              class="format-opt-btn py-2.5 px-3 rounded-xl bg-slate-950 border border-slate-800 text-slate-400 font-semibold text-xs">
+              Solo Carriere (5)
+            </button>
+            <button type="button" onclick="app.setGameFormat('teammates')" data-format="teammates"
+              class="format-opt-btn py-2.5 px-3 rounded-xl bg-slate-950 border border-slate-800 text-slate-400 font-semibold text-xs">
+              Solo Compagni (5)
+            </button>
+            <button type="button" onclick="app.setGameFormat('palmares')" data-format="palmares"
+              class="format-opt-btn py-2.5 px-3 rounded-xl bg-slate-950 border border-slate-800 text-slate-400 font-semibold text-xs">
+              Solo Palmarès (6)
+            </button>
+            <button type="button" onclick="app.setGameFormat('identikit')" data-format="identikit"
+              class="format-opt-btn py-2.5 px-3 rounded-xl bg-slate-950 border border-slate-800 text-slate-400 font-semibold text-xs">
+              Solo Identikit (4)
+            </button>
+          </div>
+        </div>
+
+        <!-- Selettori Campionato e Epoca (1950 - 2026) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">
+              <i class="fa-solid fa-earth-europe text-emerald-400 mr-1"></i> Campionato di Riferimento
+            </label>
+            <select id="select-league" class="w-full px-4 py-3.5 rounded-2xl bg-slate-950 border border-slate-700 focus:border-emerald-400 focus:outline-none text-white font-semibold text-sm">
+              <option value="ALL" selected>🌍 Tutti i Top Campionati (Misto)</option>
+              <option value="Serie A">🇮🇹 Serie A (Italia)</option>
+              <option value="Premier League">🏴󠁧󠁢󠁥󠁮󠁧󠁿 Premier League (Inghilterra)</option>
+              <option value="La Liga">🇪🇸 La Liga (Spagna)</option>
+              <option value="Bundesliga">🇩🇪 Bundesliga (Germania)</option>
+              <option value="Ligue 1">🇫🇷 Ligue 1 (Francia)</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">
+              <i class="fa-solid fa-clock-rotate-left text-sky-400 mr-1"></i> Epoca / Decennio (1950–2026)
+            </label>
+            <select id="select-decade" class="w-full px-4 py-3.5 rounded-2xl bg-slate-950 border border-slate-700 focus:border-emerald-400 focus:outline-none text-white font-semibold text-sm">
+              <option value="ALL" selected>⏳ Tutte le Epoche (1950 – 2026)</option>
+              <option value="1950s_1960s">📜 Anni '50 & '60 (Pelé, Di Stéfano, Rivera, Yashin...)</option>
+              <option value="1970s">📺 Anni '70 (Cruijff, Beckenbauer, Riva, Gerd Müller...)</option>
+              <option value="1980s">📼 Anni '80 (Maradona, Van Basten, Platini, Zico...)</option>
+              <option value="1990s">🏟️ Anni '90 (Batistuta, Baggio, Cantona, Rivaldo...)</option>
+              <option value="2000s">⚽ Anni 2000 (Kaká, Henry, Ronaldinho, Shevchenko...)</option>
+              <option value="2010s">🔥 Anni 2010 (Nainggolan, Hazard, Suárez, Lewandowski...)</option>
+              <option value="2020s">⚡ Anni 2020 (Haaland, Mbappé, Osimhen, Bellingham...)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Gestione Giocatori -->
+        <div class="bg-slate-950/80 border border-slate-800 rounded-2xl p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold uppercase tracking-wider text-slate-300">
+              <i class="fa-solid fa-users text-emerald-400 mr-1.5"></i> Partecipanti Pronti (<span id="lobby-player-count">0</span>)
+            </h3>
+            <button id="copy-link-btn-large" onclick="app.copyInviteLink()" class="px-3 py-1.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-300 text-xs font-semibold transition flex items-center gap-1.5">
+              <i class="fa-solid fa-share-nodes"></i> Copia Link Invito
+            </button>
+          </div>
+
+          <div id="local-add-player-form" class="hidden flex gap-2">
+            <input id="local-player-name-input" type="text" maxlength="16" placeholder="Nome giocatore (es. Marco)"
+              onkeydown="if(event.key==='Enter') app.addLocalPlayer()"
+              class="flex-1 px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 focus:border-sky-400 focus:outline-none text-white text-sm" />
+            <button onclick="app.addLocalPlayer()" class="px-4 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-sm transition">
+              + Aggiungi
+            </button>
+          </div>
+
+          <div id="lobby-players-list" class="flex flex-wrap gap-2.5 min-h-[48px] items-center">
+            <p class="text-xs text-slate-500 italic">In attesa che i giocatori entrino con il codice stanza...</p>
+          </div>
+        </div>
+
+        <div class="pt-1">
+          <button id="start-game-btn" onclick="app.startGame()" class="w-full py-4 rounded-2xl bg-gradient-to-r from-emerald-500 via-teal-500 to-emerald-600 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-display text-xl font-bold uppercase tracking-wider shadow-xl shadow-emerald-950/60 transition active:scale-99 flex items-center justify-center gap-3">
+            <i class="fa-solid fa-play"></i> Avvia Torneo!
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SCHERMATA 3: INTERMEZZO INTRO ROUND TORNEO (HOST PC)
+    ============================================================ -->
+    <section id="view-round-intro" class="hidden max-w-2xl mx-auto text-center space-y-6 py-6">
+      <div class="bg-slate-900/95 border border-emerald-500/40 rounded-3xl p-8 shadow-2xl space-y-5">
+        <div id="intro-round-badge" class="inline-block px-4 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-400 text-xs font-bold uppercase tracking-widest">
+          ROUND 1 DI 4
+        </div>
+        <div id="intro-round-icon" class="text-5xl">⚽</div>
+        <h2 id="intro-round-title" class="font-display text-4xl font-bold uppercase text-white">Indovina la Carriera</h2>
+        <p id="intro-round-desc" class="text-slate-300 text-sm sm:text-base max-w-lg mx-auto leading-relaxed">
+          Una squadra ogni 10 secondi direttamente da Wikipedia. Scrivi il nome del calciatore prima degli altri!
+        </p>
+        <div class="pt-2">
+          <button onclick="app.beginCurrentStageQuestions()" class="px-8 py-4 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-display text-xl font-bold uppercase tracking-wider shadow-lg transition">
+            Inizia Manche <i class="fa-solid fa-arrow-right ml-2"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SCHERMATA 4: ARENA DI GIOCO HOST (SUPPORTA TUTTI E 4 I GIOCHI)
+    ============================================================ -->
+    <section id="view-host-game" class="hidden space-y-6">
+      <!-- Barra Superiore Stato Partita -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-3.5 flex items-center justify-between">
+          <div>
+            <div class="text-[11px] uppercase text-slate-400 font-semibold" id="hud-stage-label">Manche 1</div>
+            <div class="font-display text-2xl font-bold text-white"><span id="hud-q-current">1</span> / <span id="hud-q-total">3</span></div>
+          </div>
+          <i class="fa-solid fa-flag-checkered text-slate-600 text-xl"></i>
+        </div>
+
+        <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-3.5 flex items-center justify-between">
+          <div>
+            <div class="text-[11px] uppercase text-slate-400 font-semibold">Gioco Attivo</div>
+            <div class="text-sm font-bold text-emerald-400 truncate max-w-[140px]" id="hud-game-type">Carriera</div>
+          </div>
+          <i class="fa-solid fa-gamepad text-emerald-500/50 text-xl"></i>
+        </div>
+
+        <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-3.5 flex items-center justify-between">
+          <div>
+            <div class="text-[11px] uppercase text-slate-400 font-semibold">Punti in Palio</div>
+            <div class="font-display text-2xl font-bold text-amber-400" id="hud-points-available">1000</div>
+          </div>
+          <i class="fa-solid fa-coins text-amber-500/60 text-xl"></i>
+        </div>
+
+        <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-3.5 flex items-center justify-between">
+          <div>
+            <div class="text-[11px] uppercase text-slate-400 font-semibold">Stanza</div>
+            <div class="font-display text-2xl font-bold text-sky-400 tracking-wider" id="hud-room-code">LOCALE</div>
+          </div>
+          <i class="fa-solid fa-wifi text-sky-500/60 text-xl"></i>
+        </div>
+      </div>
+
+      <!-- Layout a 2 Colonne: Arena Domanda (Sinistra) + Classifica Live (Destra) -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+        <!-- COLONNA SINISTRA (2/3): CONTENUTO DINAMICO DEL GIOCO -->
+        <div class="lg:col-span-2 bg-slate-900/95 border border-slate-800 rounded-3xl overflow-hidden shadow-2xl flex flex-col">
+          <!-- Intestazione + Timer Bar -->
+          <div class="p-5 sm:p-6 border-b border-slate-800 bg-slate-950/60">
+            <div class="flex items-center justify-between mb-3">
+              <div class="flex items-center gap-2.5">
+                <span id="arena-wiki-badge" class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 text-xs font-bold uppercase tracking-wider flex items-center gap-1.5">
+                  <i class="fa-brands fa-wikipedia-w text-white"></i> Wikipedia Live
+                </span>
+                <span id="wiki-loading-indicator" class="hidden text-xs text-emerald-400 flex items-center gap-1.5">
+                  <i class="fa-solid fa-spinner fa-spin"></i> Caricamento...
+                </span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span id="timer-label-text" class="text-xs text-slate-400 uppercase font-semibold">Prossimo indizio:</span>
+                <span id="timer-seconds-badge" class="font-display text-2xl font-bold text-emerald-400 w-9 text-right">10s</span>
+              </div>
+            </div>
+
+            <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden">
+              <div id="timer-progress-bar" class="h-full bg-gradient-to-r from-emerald-400 to-teal-500 transition-all duration-200 ease-linear" style="width: 100%"></div>
+            </div>
+          </div>
+
+          <!-- ==================== MODALITÀ A: TABELLA CARRIERA ==================== -->
+          <div id="arena-mode-career" class="p-4 sm:p-6 flex-1 overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-slate-800 text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                  <th class="py-2.5 px-3">Anni</th>
+                  <th class="py-2.5 px-3">Squadra</th>
+                  <th class="py-2.5 px-3 text-right">Presenze</th>
+                  <th class="py-2.5 px-3 text-right">Gol</th>
+                </tr>
+              </thead>
+              <tbody id="career-table-body" class="divide-y divide-slate-800/60 text-sm sm:text-base"></tbody>
+            </table>
+
+            <div id="hidden-rows-hint" class="mt-4 py-3 px-4 rounded-2xl bg-slate-950/70 border border-dashed border-slate-800 text-center text-xs text-slate-400">
+              <i class="fa-solid fa-eye-slash mr-1.5 text-slate-500"></i>
+              <span id="hidden-rows-count">Altre squadre nascoste...</span>
+            </div>
+          </div>
+
+          <!-- ==================== MODALITÀ B: COMPAGNI DI SQUADRA ==================== -->
+          <div id="arena-mode-teammates" class="hidden p-6 flex-1 flex flex-col justify-center space-y-6">
+            <div class="text-center">
+              <span class="px-3 py-1 rounded-full bg-sky-500/15 border border-sky-500/30 text-sky-300 text-xs font-bold uppercase">
+                In quale squadra di club hanno giocato insieme?
+              </span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center">
+              <!-- Giocatore 1 -->
+              <div class="bg-slate-950 border border-slate-800 rounded-2xl p-5 text-center space-y-3">
+                <img id="tm-p1-photo" src="" alt="Giocatore 1" class="w-24 h-24 rounded-2xl object-cover mx-auto border-2 border-sky-400/50 bg-slate-800" />
+                <div>
+                  <div class="font-display text-2xl font-bold text-white uppercase" id="tm-p1-name">Giocatore 1</div>
+                  <div class="text-xs text-slate-400" id="tm-p1-meta">Ruolo • Nazione</div>
+                </div>
+              </div>
+
+              <!-- Giocatore 2 -->
+              <div class="bg-slate-950 border border-slate-800 rounded-2xl p-5 text-center space-y-3">
+                <img id="tm-p2-photo" src="" alt="Giocatore 2" class="w-24 h-24 rounded-2xl object-cover mx-auto border-2 border-amber-400/50 bg-slate-800" />
+                <div>
+                  <div class="font-display text-2xl font-bold text-white uppercase" id="tm-p2-name">Giocatore 2</div>
+                  <div class="text-xs text-slate-400" id="tm-p2-meta">Ruolo • Nazione</div>
+                </div>
+              </div>
+            </div>
+
+            <div id="tm-extra-hint" class="hidden text-center p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs font-semibold">
+              <!-- Indizio extra a metà tempo -->
+            </div>
+          </div>
+
+          <!-- ==================== MODALITÀ C: HIGHER OR LOWER PALMARÈS ==================== -->
+          <div id="arena-mode-palmares" class="hidden p-6 flex-1 flex flex-col justify-center space-y-6">
+            <div class="text-center space-y-1">
+              <div class="text-xs font-bold uppercase tracking-widest text-amber-400">Confronto Palmarès Wikipedia</div>
+              <h3 id="palmares-category-title" class="font-display text-2xl sm:text-3xl font-bold text-white uppercase">
+                Chi ha vinto più Champions League?
+              </h3>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <!-- Opzione A -->
+              <div class="bg-slate-950 border-2 border-emerald-500/40 rounded-2xl p-5 text-center space-y-3">
+                <span class="inline-block px-2.5 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300 text-xs font-bold">OPZIONE A</span>
+                <img id="pal-p1-photo" src="" alt="A" class="w-24 h-24 rounded-2xl object-cover mx-auto border border-slate-700 bg-slate-800" />
+                <div class="font-display text-2xl font-bold text-white uppercase" id="pal-p1-name">Calciatore A</div>
+                <div id="pal-p1-count" class="hidden font-display text-3xl font-bold text-emerald-400">0 Trofei</div>
+              </div>
+
+              <!-- Opzione B -->
+              <div class="bg-slate-950 border-2 border-amber-500/40 rounded-2xl p-5 text-center space-y-3">
+                <span class="inline-block px-2.5 py-0.5 rounded-md bg-amber-500/20 text-amber-300 text-xs font-bold">OPZIONE B</span>
+                <img id="pal-p2-photo" src="" alt="B" class="w-24 h-24 rounded-2xl object-cover mx-auto border border-slate-700 bg-slate-800" />
+                <div class="font-display text-2xl font-bold text-white uppercase" id="pal-p2-name">Calciatore B</div>
+                <div id="pal-p2-count" class="hidden font-display text-3xl font-bold text-amber-400">0 Trofei</div>
+              </div>
+            </div>
+
+            <div class="text-center text-xs text-slate-400">
+              Vota dal telefono: <strong class="text-emerald-400">Giocatore A</strong>, <strong class="text-amber-400">Giocatore B</strong> oppure <strong class="text-sky-400">Pareggio</strong>!
+            </div>
+          </div>
+
+          <!-- ==================== MODALITÀ D: IDENTIKIT BIOGRAFICO ==================== -->
+          <div id="arena-mode-identikit" class="hidden p-6 flex-1 space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="px-3 py-1 rounded-full bg-rose-500/15 border border-rose-500/30 text-rose-300 text-xs font-bold uppercase">
+                <i class="fa-solid fa-bolt mr-1"></i> Punti Doppi Fino a 2000 PT
+              </span>
+              <span class="text-xs text-slate-400">Indizio ogni 8 secondi</span>
+            </div>
+
+            <div id="identikit-clues-list" class="space-y-3">
+              <!-- Indizi svelati progressivamente -->
+            </div>
+          </div>
+
+          <!-- Controlli Rapidi Host & Input Locale -->
+          <div class="p-4 sm:p-5 bg-slate-950/80 border-t border-slate-800 space-y-3">
+            <!-- Input di risposta diretta se in Modalità Locale (per giochi a testo) -->
+            <div id="local-guess-bar" class="hidden flex flex-col sm:flex-row gap-2">
+              <select id="local-active-player-select" class="px-3 py-3 rounded-xl bg-slate-900 border border-slate-700 text-amber-400 font-bold text-sm focus:outline-none"></select>
+              <input id="local-guess-input" type="text" placeholder="Scrivi qui la risposta..."
+                onkeydown="if(event.key==='Enter') app.submitLocalGuess()"
+                class="flex-1 px-4 py-3 rounded-xl bg-slate-900 border border-slate-700 focus:border-emerald-400 focus:outline-none text-white text-sm font-medium" />
+              <button onclick="app.submitLocalGuess()" class="px-5 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm uppercase tracking-wider transition">
+                Invia
+              </button>
+            </div>
+
+            <!-- Pulsanti di voto locale per Palmarès -->
+            <div id="local-palmares-bar" class="hidden space-y-2">
+              <div class="flex items-center gap-2">
+                <span class="text-xs text-slate-400 font-semibold">Vota per:</span>
+                <select id="local-palmares-player-select" class="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-amber-400 font-bold text-xs"></select>
+              </div>
+              <div class="grid grid-cols-3 gap-2">
+                <button onclick="app.submitLocalPalmaresVote('A')" class="py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs uppercase">Vota A</button>
+                <button onclick="app.submitLocalPalmaresVote('TIE')" class="py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-bold text-xs uppercase">Pareggio</button>
+                <button onclick="app.submitLocalPalmaresVote('B')" class="py-2.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-bold text-xs uppercase">Vota B</button>
+              </div>
+            </div>
+
+            <!-- Pulsanti di regia Host -->
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <button id="host-next-clue-btn" onclick="app.forceNextClue()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold transition flex items-center gap-1.5">
+                <i class="fa-solid fa-forward-step text-amber-400"></i> Prossimo Indizio
+              </button>
+              <button onclick="app.revealQuestionResult(null)" class="px-3.5 py-2 rounded-xl bg-slate-800/70 hover:bg-rose-950/70 border border-slate-700 hover:border-rose-800 text-slate-300 hover:text-rose-300 text-xs font-semibold transition flex items-center gap-1.5">
+                <i class="fa-solid fa-flag"></i> Svela Soluzione
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- COLONNA DESTRA (1/3): CLASSIFICA LIVE & FEED TENTATIVI -->
+        <div class="space-y-6">
+          <div class="bg-slate-900/95 border border-slate-800 rounded-3xl p-5 shadow-xl">
+            <h3 class="font-display text-lg font-bold uppercase tracking-wide text-white mb-4 flex items-center gap-2">
+              <i class="fa-solid fa-ranking-star text-amber-400"></i> Classifica Torneo
+            </h3>
+            <div id="live-leaderboard" class="space-y-2.5"></div>
+          </div>
+
+          <div class="bg-slate-900/95 border border-slate-800 rounded-3xl p-5 shadow-xl">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3 flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span> Azioni in Diretta
+            </h3>
+            <div id="live-attempts-feed" class="space-y-2 max-h-52 overflow-y-auto pr-1 text-xs">
+              <p class="text-slate-500 italic">In attesa dei partecipanti...</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SCHERMATA 5: CONTROLLER PARTECIPANTE (SMARTPHONE)
+    ============================================================ -->
+    <section id="view-player-controller" class="hidden max-w-md mx-auto space-y-5">
+      <!-- Header Giocatore -->
+      <div class="bg-slate-900/95 border border-slate-800 rounded-3xl p-5 flex items-center justify-between shadow-xl">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-amber-400 to-orange-600 flex items-center justify-center text-slate-950 font-display text-xl font-bold" id="player-avatar-initial">
+            G
+          </div>
+          <div>
+            <div class="font-bold text-white text-base" id="player-hud-name">Giocatore</div>
+            <div class="text-xs text-slate-400">Stanza <span id="player-hud-room" class="font-mono font-bold text-amber-400">----</span></div>
+          </div>
+        </div>
+        <div class="text-right">
+          <div class="text-[11px] uppercase text-slate-400 font-semibold">I tuoi Punti</div>
+          <div class="font-display text-2xl font-bold text-emerald-400" id="player-hud-score">0</div>
+        </div>
+      </div>
+
+      <!-- Stato 1: In attesa che l'Host avvii -->
+      <div id="player-state-waiting" class="bg-slate-900/95 border border-slate-800 rounded-3xl p-8 text-center space-y-4 shadow-xl">
+        <div class="w-16 h-16 rounded-full bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center mx-auto text-emerald-400 text-2xl">
+          <i class="fa-solid fa-hourglass-half fa-spin"></i>
+        </div>
+        <h3 class="font-display text-2xl font-bold uppercase text-white">Sei nella Lobby!</h3>
+        <p class="text-sm text-slate-400">
+          Guarda lo schermo principale del PC. Il torneo inizierà a breve!
+        </p>
+      </div>
+
+      <!-- Stato 2: Domanda Attiva (Input Testo OPPURE Pulsanti Palmarès) -->
+      <div id="player-state-playing" class="hidden bg-slate-900/95 border border-slate-800 rounded-3xl p-6 space-y-5 shadow-2xl">
+        <div class="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-slate-400">
+          <span id="player-game-badge" class="text-amber-400">Carriera Quiz</span>
+          <span class="text-emerald-400"><i class="fa-solid fa-bolt mr-1"></i> In Gioco</span>
+        </div>
+
+        <div class="bg-slate-950 border border-slate-800 rounded-2xl p-3.5 text-center">
+          <div class="text-[10px] uppercase tracking-widest text-slate-500 mb-1">Indizio attuale</div>
+          <div id="player-latest-clue" class="font-bold text-amber-300 text-sm">Guarda lo schermo!</div>
+        </div>
+
+        <!-- Controller A: Scrittura Testo (Carriera, Compagni, Identikit) -->
+        <div id="player-text-controller" class="space-y-3">
+          <label id="mobile-input-label" for="mobile-guess-input" class="block text-xs font-bold uppercase tracking-wider text-slate-300">
+            Scrivi la tua risposta:
+          </label>
+          <input id="mobile-guess-input" type="text" autocomplete="off" autocorrect="off" spellcheck="false"
+            placeholder="Digita qui..."
+            onkeydown="if(event.key==='Enter') app.submitMobileGuess()"
+            class="w-full px-4 py-4 rounded-2xl bg-slate-950 border-2 border-slate-700 focus:border-emerald-400 focus:outline-none text-white text-lg font-bold text-center placeholder:text-slate-600 placeholder:font-normal placeholder:text-sm" />
+
+          <button id="mobile-submit-btn" onclick="app.submitMobileGuess()"
+            class="w-full py-4 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-slate-950 font-display text-xl font-bold uppercase tracking-wider shadow-lg shadow-emerald-950/60 transition active:scale-95">
+            <i class="fa-solid fa-paper-plane mr-2"></i> Invia Risposta
+          </button>
+        </div>
+
+        <!-- Controller B: Pulsanti Giganti per Higher or Lower Palmarès -->
+        <div id="player-palmares-controller" class="hidden space-y-3">
+          <p class="text-xs text-center text-slate-300 font-semibold">Chi ha vinto di più in questa categoria?</p>
+          <button onclick="app.submitMobileVote('A')" id="mob-vote-a"
+            class="w-full py-4 px-4 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-display text-xl font-bold uppercase tracking-wider shadow-lg transition active:scale-95">
+            Opzione A
+          </button>
+          <button onclick="app.submitMobileVote('TIE')" id="mob-vote-tie"
+            class="w-full py-3.5 px-4 rounded-2xl bg-sky-600 hover:bg-sky-500 text-white font-display text-lg font-bold uppercase tracking-wider shadow-lg transition active:scale-95">
+            <i class="fa-solid fa-equals mr-1"></i> Pareggio
+          </button>
+          <button onclick="app.submitMobileVote('B')" id="mob-vote-b"
+            class="w-full py-4 px-4 rounded-2xl bg-amber-600 hover:bg-amber-500 text-white font-display text-xl font-bold uppercase tracking-wider shadow-lg transition active:scale-95">
+            Opzione B
+          </button>
+        </div>
+
+        <div id="player-feedback-banner" class="hidden rounded-2xl p-3.5 text-center text-sm font-bold"></div>
+      </div>
+
+      <!-- Stato 3: Fine Domanda / Riepilogo sul telefono -->
+      <div id="player-state-round-end" class="hidden bg-slate-900/95 border border-slate-800 rounded-3xl p-6 text-center space-y-4 shadow-xl">
+        <div id="player-round-end-icon" class="text-4xl">⚽</div>
+        <h3 id="player-round-end-title" class="font-display text-2xl font-bold uppercase text-white">Manche Conclusa!</h3>
+        <p id="player-round-end-sub" class="text-sm text-slate-300">Guarda lo schermo principale per la soluzione e la classifica.</p>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SCHERMATA 6: SVELAMENTO SOLUZIONE (HOST PC)
+    ============================================================ -->
+    <section id="view-round-reveal" class="hidden max-w-3xl mx-auto">
+      <div class="bg-slate-900/95 border border-slate-700 rounded-3xl overflow-hidden shadow-2xl">
+        <div id="reveal-header-banner" class="p-6 bg-gradient-to-r from-emerald-600 to-teal-700 text-center">
+          <div id="reveal-status-badge" class="inline-block px-3 py-1 rounded-full bg-slate-950/40 text-white text-xs font-bold uppercase tracking-wider mb-2">
+            Soluzione Wikipedia
+          </div>
+          <h2 id="reveal-winner-headline" class="font-display text-2xl sm:text-3xl font-bold uppercase text-white">
+            Risultato
+          </h2>
+        </div>
+
+        <div class="p-6 sm:p-8 space-y-6">
+          <!-- Scheda Risultato Principale -->
+          <div class="flex flex-col sm:flex-row items-center gap-6 bg-slate-950/80 border border-slate-800 rounded-2xl p-5">
+            <img id="reveal-player-photo" src="" alt="Foto"
+              class="w-28 h-28 sm:w-32 sm:h-32 rounded-2xl object-cover border-2 border-amber-400/60 bg-slate-800 shadow-lg shrink-0" />
+            <div class="text-center sm:text-left space-y-2 flex-1">
+              <div class="text-xs font-bold uppercase tracking-wider text-amber-400" id="reveal-player-meta">Dettaglio</div>
+              <h3 class="font-display text-3xl sm:text-4xl font-bold text-white uppercase" id="reveal-player-fullname">Soluzione</h3>
+              <p id="reveal-extra-summary" class="text-xs sm:text-sm text-slate-300"></p>
+              <a id="reveal-wiki-link" href="#" target="_blank" rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold transition">
+                <i class="fa-brands fa-wikipedia-w"></i> Apri Pagina Wikipedia <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Tabella Carriera Completa (visibile per Carriera e Identikit) -->
+          <div id="reveal-career-wrapper">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2.5">Carriera Completa su Wikipedia</h4>
+            <div class="bg-slate-950 border border-slate-800 rounded-2xl overflow-hidden max-h-56 overflow-y-auto">
+              <table class="w-full text-left text-xs sm:text-sm">
+                <thead class="bg-slate-900 text-slate-400 uppercase text-[10px] font-bold">
+                  <tr>
+                    <th class="py-2 px-3">Anni</th>
+                    <th class="py-2 px-3">Squadra</th>
+                    <th class="py-2 px-3 text-right">Pres.</th>
+                    <th class="py-2 px-3 text-right">Gol</th>
+                  </tr>
+                </thead>
+                <tbody id="reveal-full-career-body" class="divide-y divide-slate-800/60"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <button id="next-round-btn" onclick="app.advanceAfterReveal()"
+            class="w-full py-4 rounded-2xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 font-display text-xl font-bold uppercase tracking-wider shadow-lg transition active:scale-99 flex items-center justify-center gap-2">
+            <span>Prossima Domanda</span> <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SCHERMATA 7: PODIO FINALE TORNEO CON MEDAGLIE SPECIALI
+    ============================================================ -->
+    <section id="view-final-podium" class="hidden max-w-3xl mx-auto text-center space-y-6">
+      <div class="bg-slate-900/95 border border-amber-500/40 rounded-3xl p-6 sm:p-8 shadow-2xl space-y-6 glow-gold">
+        <div class="w-20 h-20 rounded-full bg-amber-500/20 border-2 border-amber-400 flex items-center justify-center mx-auto text-amber-400 text-4xl">
+          <i class="fa-solid fa-trophy"></i>
+        </div>
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-amber-400">Torneo Concluso</span>
+          <h2 class="font-display text-4xl font-bold uppercase text-white mt-1">Podio & Classifica Finale</h2>
+        </div>
+
+        <!-- Medaglie Speciali della Serata -->
+        <div id="special-awards-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-left"></div>
+
+        <!-- Classifica Completa -->
+        <div id="final-leaderboard-list" class="space-y-3 text-left"></div>
+
+        <button onclick="app.returnHome()"
+          class="w-full py-4 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-display text-xl font-bold uppercase tracking-wider transition">
+          <i class="fa-solid fa-rotate-right mr-2"></i> Inizia Nuovo Torneo
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== SCRIPT APPLICAZIONE + FIREBASE + WIKIPEDIA API ==================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, getDoc, updateDoc, onSnapshot, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    /* ============================================================================
+       1. SINTETIZZATORE EFFETTI SONORI (WEB AUDIO API)
+    ============================================================================ */
+    class SoundManager {
+      constructor() {
+        this.ctx = null;
+        this.muted = false;
+      }
+
+      init() {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) this.ctx = new AudioCtx();
+        }
+        if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
+      }
+
+      toggleMute() {
+        this.muted = !this.muted;
+        const icon = document.getElementById('sound-icon');
+        if (this.muted) {
+          icon.className = 'fa-solid fa-volume-xmark text-slate-500';
+        } else {
+          icon.className = 'fa-solid fa-volume-high text-emerald-400';
+          this.init();
+          this.playTick(660, 0.08);
+        }
+      }
+
+      playTick(freq = 880, duration = 0.07) {
+        if (this.muted) return;
+        this.init();
+        if (!this.ctx) return;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, this.ctx.currentTime);
+        gain.gain.setValueAtTime(0.14, this.ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start();
+        osc.stop(this.ctx.currentTime + duration);
+      }
+
+      playNewRow() {
+        if (this.muted) return;
+        this.init();
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+        [440, 554.37].forEach((freq, i) => {
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, now + i * 0.08);
+          gain.gain.setValueAtTime(0.15, now + i * 0.08);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.08 + 0.18);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now + i * 0.08);
+          osc.stop(now + i * 0.08 + 0.18);
+        });
+      }
+
+      playWrong() {
+        if (this.muted) return;
+        this.init();
+        if (!this.ctx) return;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(160, this.ctx.currentTime);
+        osc.frequency.linearRampToValueAtTime(110, this.ctx.currentTime + 0.25);
+        gain.gain.setValueAtTime(0.16, this.ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + 0.25);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start();
+        osc.stop(this.ctx.currentTime + 0.25);
+      }
+
+      playGoalCheer() {
+        if (this.muted) return;
+        this.init();
+        if (!this.ctx) return;
+        const notes = [523.25, 659.25, 783.99, 1046.50];
+        const now = this.ctx.currentTime;
+        notes.forEach((freq, idx) => {
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, now + idx * 0.09);
+          gain.gain.setValueAtTime(0.20, now + idx * 0.09);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.09 + 0.45);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now + idx * 0.09);
+          osc.stop(now + idx * 0.09 + 0.45);
+        });
+      }
+    }
+    window.soundManager = new SoundManager();
+
+    /* ============================================================================
+       2. DATABASE STORICO CALCIATORI DAL 1950 AL 2026 (CARRIERA + BIO + PALMARÈS)
+    ============================================================================ */
+    const PLAYERS_DB = [
+      // ==================== ANNI '50 & '60 ====================
+      {
+        name: "Pelé", aliases: ["pele", "edson arantes do nascimento", "o rei"], league: "ALL", decade: "1950s_1960s",
+        role: "Attaccante", nation: "Brasile", wikiTitle: "Pelé",
+        bio: { height: "1,73 m", birthDate: "23 ottobre 1940", nationalStats: "92 presenze, 77 gol (Brasile)", youth: "Bauru • Santos", status: "Ritirato nel 1977" },
+        palmares: { ucl: 0, leagueTitles: 6, ballonDor: 0, worldCup: 3 },
+        career: [
+          { years: "1956–1974", team: "Santos", apps: "496", goals: "504" },
+          { years: "1975–1977", team: "N.Y. Cosmos", apps: "64", goals: "37" }
+        ]
+      },
+      {
+        name: "Alfredo Di Stéfano", aliases: ["di stefano", "alfredo di stefano", "saeta rubia"], league: "La Liga", decade: "1950s_1960s",
+        role: "Attaccante", nation: "Argentina / Spagna", wikiTitle: "Alfredo_Di_Stéfano",
+        bio: { height: "1,78 m", birthDate: "4 luglio 1926", nationalStats: "31 presenze, 23 gol (Spagna) + 6 pres. Argentina", youth: "River Plate", status: "Ritirato nel 1966" },
+        palmares: { ucl: 5, leagueTitles: 13, ballonDor: 2, worldCup: 0 },
+        career: [
+          { years: "1945–1949", team: "River Plate", apps: "66", goals: "49" },
+          { years: "1946", team: "→ Huracán (prestito)", apps: "25", goals: "10" },
+          { years: "1949–1953", team: "Millonarios", apps: "101", goals: "90" },
+          { years: "1953–1964", team: "Real Madrid", apps: "282", goals: "216" },
+          { years: "1964–1966", team: "Espanyol", apps: "47", goals: "11" }
+        ]
+      },
+      {
+        name: "Gianni Rivera", aliases: ["rivera", "gianni rivera", "golden boy"], league: "Serie A", decade: "1950s_1960s",
+        role: "Centrocampista", nation: "Italia", wikiTitle: "Gianni_Rivera",
+        bio: { height: "1,75 m", birthDate: "18 agosto 1943", nationalStats: "60 presenze, 14 gol (Italia)", youth: "Alessandria", status: "Ritirato nel 1979" },
+        palmares: { ucl: 2, leagueTitles: 3, ballonDor: 1, worldCup: 0 },
+        career: [
+          { years: "1958–1960", team: "Alessandria", apps: "26", goals: "6" },
+          { years: "1960–1979", team: "Milan", apps: "501", goals: "122" }
+        ]
+      },
+      {
+        name: "Sandro Mazzola", aliases: ["mazzola", "sandro mazzola"], league: "Serie A", decade: "1950s_1960s",
+        role: "Attaccante / Centrocampista", nation: "Italia", wikiTitle: "Sandro_Mazzola",
+        bio: { height: "1,78 m", birthDate: "8 novembre 1942", nationalStats: "70 presenze, 22 gol (Italia)", youth: "Inter", status: "Ritirato nel 1977" },
+        palmares: { ucl: 2, leagueTitles: 4, ballonDor: 0, worldCup: 0 },
+        career: [
+          { years: "1960–1977", team: "Inter", apps: "417", goals: "116" }
+        ]
+      },
+      {
+        name: "Eusébio", aliases: ["eusebio", "pantera nera"], league: "ALL", decade: "1950s_1960s",
+        role: "Attaccante", nation: "Portogallo", wikiTitle: "Eusébio",
+        bio: { height: "1,75 m", birthDate: "25 gennaio 1942", nationalStats: "64 presenze, 41 gol (Portogallo)", youth: "Sporting Lourenço Marques", status: "Ritirato nel 1979" },
+        palmares: { ucl: 1, leagueTitles: 11, ballonDor: 1, worldCup: 0 },
+        career: [
+          { years: "1957–1960", team: "Sporting Lourenço Marques", apps: "42", goals: "77" },
+          { years: "1960–1975", team: "Benfica", apps: "301", goals: "317" },
+          { years: "1975", team: "Boston Minutemen", apps: "8", goals: "2" },
+          { years: "1976–1977", team: "Beira-Mar", apps: "12", goals: "3" }
+        ]
+      },
+      {
+        name: "Bobby Charlton", aliases: ["charlton", "bobby charlton"], league: "Premier League", decade: "1950s_1960s",
+        role: "Centrocampista / Attaccante", nation: "Inghilterra", wikiTitle: "Bobby_Charlton",
+        bio: { height: "1,73 m", birthDate: "11 ottobre 1937", nationalStats: "106 presenze, 49 gol (Inghilterra)", youth: "Manchester United", status: "Ritirato nel 1976" },
+        palmares: { ucl: 1, leagueTitles: 3, ballonDor: 1, worldCup: 1 },
+        career: [
+          { years: "1956–1973", team: "Manchester Utd", apps: "606", goals: "199" },
+          { years: "1973–1975", team: "Preston N.E.", apps: "38", goals: "8" },
+          { years: "1976", team: "Waterford", apps: "3", goals: "1" }
+        ]
+      },
+      {
+        name: "Lev Jašin", aliases: ["yashin", "jasin", "lev yashin", "ragno nero"], league: "ALL", decade: "1950s_1960s",
+        role: "Portiere", nation: "Unione Sovietica", wikiTitle: "Lev_Jašin",
+        bio: { height: "1,89 m", birthDate: "22 ottobre 1929", nationalStats: "74 presenze (Unione Sovietica)", youth: "Dinamo Mosca", status: "Ritirato nel 1970 (Unico portiere Pallone d'Oro)" },
+        palmares: { ucl: 0, leagueTitles: 5, ballonDor: 1, worldCup: 0 },
+        career: [
+          { years: "1950–1970", team: "Dinamo Mosca", apps: "326", goals: "-240" }
+        ]
+      },
+
+      // ==================== ANNI '70 ====================
+      {
+        name: "Johan Cruijff", aliases: ["cruyff", "cruijff", "johan cruyff", "profeta del gol"], league: "La Liga", decade: "1970s",
+        role: "Attaccante", nation: "Paesi Bassi", wikiTitle: "Johan_Cruijff",
+        bio: { height: "1,78 m", birthDate: "25 aprile 1947", nationalStats: "48 presenze, 33 gol (Paesi Bassi)", youth: "Ajax", status: "Ritirato nel 1984" },
+        palmares: { ucl: 3, leagueTitles: 10, ballonDor: 3, worldCup: 0 },
+        career: [
+          { years: "1964–1973", team: "Ajax", apps: "240", goals: "190" },
+          { years: "1973–1978", team: "Barcellona", apps: "143", goals: "48" },
+          { years: "1979", team: "L.A. Aztecs", apps: "27", goals: "14" },
+          { years: "1980–1981", team: "Washington Diplomats", apps: "32", goals: "12" },
+          { years: "1981–1983", team: "Ajax", apps: "36", goals: "14" },
+          { years: "1983–1984", team: "Feyenoord", apps: "33", goals: "11" }
+        ]
+      },
+      {
+        name: "Franz Beckenbauer", aliases: ["beckenbauer", "kaiser", "franz beckenbauer"], league: "Bundesliga", decade: "1970s",
+        role: "Difensore / Libero", nation: "Germania", wikiTitle: "Franz_Beckenbauer",
+        bio: { height: "1,81 m", birthDate: "11 settembre 1945", nationalStats: "103 presenze, 14 gol (Germania Ovest)", youth: "Monaco 1906 • Bayern Monaco", status: "Ritirato nel 1983" },
+        palmares: { ucl: 3, leagueTitles: 5, ballonDor: 2, worldCup: 1 },
+        career: [
+          { years: "1964–1977", team: "Bayern Monaco", apps: "427", goals: "60" },
+          { years: "1977–1980", team: "N.Y. Cosmos", apps: "105", goals: "19" },
+          { years: "1980–1982", team: "Amburgo", apps: "28", goals: "0" },
+          { years: "1983", team: "N.Y. Cosmos", apps: "27", goals: "2" }
+        ]
+      },
+      {
+        name: "Gerd Müller", aliases: ["muller", "gerd muller", "bomber der nation"], league: "Bundesliga", decade: "1970s",
+        role: "Attaccante", nation: "Germania", wikiTitle: "Gerd_Müller",
+        bio: { height: "1,76 m", birthDate: "3 novembre 1945", nationalStats: "62 presenze, 68 gol (Germania Ovest)", youth: "TSV 1861 Nördlingen", status: "Ritirato nel 1981" },
+        palmares: { ucl: 3, leagueTitles: 4, ballonDor: 1, worldCup: 1 },
+        career: [
+          { years: "1963–1964", team: "TSV 1861 Nördlingen", apps: "31", goals: "51" },
+          { years: "1964–1979", team: "Bayern Monaco", apps: "453", goals: "398" },
+          { years: "1979–1981", team: "Ft. Lauderdale Strikers", apps: "71", goals: "38" }
+        ]
+      },
+      {
+        name: "Gigi Riva", aliases: ["riva", "gigi riva", "rombo di tuono"], league: "Serie A", decade: "1970s",
+        role: "Attaccante", nation: "Italia", wikiTitle: "Gigi_Riva",
+        bio: { height: "1,80 m", birthDate: "7 novembre 1944", nationalStats: "42 presenze, 35 gol (Record Italia)", youth: "Laveno • Legnano", status: "Ritirato nel 1976" },
+        palmares: { ucl: 0, leagueTitles: 1, ballonDor: 0, worldCup: 0 },
+        career: [
+          { years: "1962–1963", team: "Legnano", apps: "23", goals: "6" },
+          { years: "1963–1976", team: "Cagliari", apps: "315", goals: "164" }
+        ]
+      },
+      {
+        name: "Dino Zoff", aliases: ["zoff", "dino zoff"], league: "Serie A", decade: "1970s",
+        role: "Portiere", nation: "Italia", wikiTitle: "Dino_Zoff",
+        bio: { height: "1,82 m", birthDate: "28 febbraio 1942", nationalStats: "112 presenze (Italia)", youth: "Marianese • Udinese", status: "Ritirato nel 1983 (Campione del Mondo a 40 anni)" },
+        palmares: { ucl: 0, leagueTitles: 6, ballonDor: 0, worldCup: 1 },
+        career: [
+          { years: "1961–1963", team: "Udinese", apps: "38", goals: "-44" },
+          { years: "1963–1967", team: "Mantova", apps: "131", goals: "-113" },
+          { years: "1967–1972", team: "Napoli", apps: "143", goals: "-110" },
+          { years: "1972–1983", team: "Juventus", apps: "330", goals: "-225" }
+        ]
+      },
+
+      // ==================== ANNI '80 ====================
+      {
+        name: "Diego Armando Maradona", aliases: ["maradona", "diego maradona", "el pibe de oro"], league: "Serie A", decade: "1980s",
+        role: "Centrocampista / Attaccante", nation: "Argentina", wikiTitle: "Diego_Armando_Maradona",
+        bio: { height: "1,65 m", birthDate: "30 ottobre 1960", nationalStats: "91 presenze, 34 gol (Argentina)", youth: "Argentinos Juniors", status: "Ritirato nel 1997" },
+        palmares: { ucl: 0, leagueTitles: 3, ballonDor: 0, worldCup: 1 },
+        career: [
+          { years: "1976–1981", team: "Argentinos Juniors", apps: "166", goals: "116" },
+          { years: "1981–1982", team: "Boca Juniors", apps: "40", goals: "28" },
+          { years: "1982–1984", team: "Barcellona", apps: "36", goals: "22" },
+          { years: "1984–1991", team: "Napoli", apps: "188", goals: "81" },
+          { years: "1992–1993", team: "Siviglia", apps: "26", goals: "5" },
+          { years: "1993–1994", team: "Newell's Old Boys", apps: "5", goals: "0" },
+          { years: "1995–1997", team: "Boca Juniors", apps: "30", goals: "7" }
+        ]
+      },
+      {
+        name: "Marco van Basten", aliases: ["van basten", "cigno di utrecht"], league: "Serie A", decade: "1980s",
+        role: "Attaccante", nation: "Paesi Bassi", wikiTitle: "Marco_van_Basten",
+        bio: { height: "1,88 m", birthDate: "31 ottobre 1964", nationalStats: "58 presenze, 24 gol (Paesi Bassi)", youth: "EDO • UVV • Ajax", status: "Ritirato nel 1995 (a soli 30 anni)" },
+        palmares: { ucl: 2, leagueTitles: 6, ballonDor: 3, worldCup: 0 },
+        career: [
+          { years: "1981–1987", team: "Ajax", apps: "133", goals: "128" },
+          { years: "1987–1995", team: "Milan", apps: "147", goals: "90" }
+        ]
+      },
+      {
+        name: "Michel Platini", aliases: ["platini", "le roi"], league: "Serie A", decade: "1980s",
+        role: "Centrocampista", nation: "Francia", wikiTitle: "Michel_Platini",
+        bio: { height: "1,78 m", birthDate: "21 giugno 1955", nationalStats: "72 presenze, 41 gol (Francia)", youth: "Jœuf • Nancy", status: "Ritirato nel 1987" },
+        palmares: { ucl: 1, leagueTitles: 3, ballonDor: 3, worldCup: 0 },
+        career: [
+          { years: "1972–1979", team: "Nancy", apps: "181", goals: "98" },
+          { years: "1979–1982", team: "Saint-Étienne", apps: "104", goals: "58" },
+          { years: "1982–1987", team: "Juventus", apps: "147", goals: "68" }
+        ]
+      },
+      {
+        name: "Ruud Gullit", aliases: ["gullit", "ruud gullit"], league: "Serie A", decade: "1980s",
+        role: "Centrocampista / Attaccante", nation: "Paesi Bassi", wikiTitle: "Ruud_Gullit",
+        bio: { height: "1,91 m", birthDate: "1 settembre 1962", nationalStats: "66 presenze, 17 gol (Paesi Bassi)", youth: "Meerboys • DWS", status: "Ritirato nel 1998" },
+        palmares: { ucl: 2, leagueTitles: 6, ballonDor: 1, worldCup: 0 },
+        career: [
+          { years: "1979–1982", team: "Haarlem", apps: "91", goals: "32" },
+          { years: "1982–1985", team: "Feyenoord", apps: "85", goals: "31" },
+          { years: "1985–1987", team: "PSV", apps: "68", goals: "46" },
+          { years: "1987–1993", team: "Milan", apps: "117", goals: "35" },
+          { years: "1993–1994", team: "Sampdoria", apps: "31", goals: "15" },
+          { years: "1994", team: "Milan", apps: "8", goals: "3" },
+          { years: "1994–1995", team: "Sampdoria", apps: "22", goals: "9" },
+          { years: "1995–1998", team: "Chelsea", apps: "49", goals: "4" }
+        ]
+      },
+      {
+        name: "Zico", aliases: ["zico", "galinho"], league: "Serie A", decade: "1980s",
+        role: "Centrocampista / Attaccante", nation: "Brasile", wikiTitle: "Zico",
+        bio: { height: "1,72 m", birthDate: "3 marzo 1953", nationalStats: "71 presenze, 48 gol (Brasile)", youth: "Flamengo", status: "Ritirato nel 1994" },
+        palmares: { ucl: 0, leagueTitles: 4, ballonDor: 0, worldCup: 0 },
+        career: [
+          { years: "1971–1983", team: "Flamengo", apps: "212", goals: "123" },
+          { years: "1983–1985", team: "Udinese", apps: "39", goals: "22" },
+          { years: "1985–1989", team: "Flamengo", apps: "37", goals: "12" },
+          { years: "1991–1994", team: "Kashima Antlers", apps: "46", goals: "36" }
+        ]
+      },
+      {
+        name: "Karl-Heinz Rummenigge", aliases: ["rummenigge", "kalle rummenigge"], league: "Bundesliga", decade: "1980s",
+        role: "Attaccante", nation: "Germania", wikiTitle: "Karl-Heinz_Rummenigge",
+        bio: { height: "1,82 m", birthDate: "25 settembre 1955", nationalStats: "95 presenze, 45 gol (Germania Ovest)", youth: "Borussia Lippstadt", status: "Ritirato nel 1989" },
+        palmares: { ucl: 2, leagueTitles: 2, ballonDor: 2, worldCup: 0 },
+        career: [
+          { years: "1974–1984", team: "Bayern Monaco", apps: "310", goals: "162" },
+          { years: "1984–1987", team: "Inter", apps: "64", goals: "24" },
+          { years: "1987–1989", team: "Servette", apps: "50", goals: "34" }
+        ]
+      },
+
+      // ==================== ANNI '90 ====================
+      {
+        name: "Gabriel Batistuta", aliases: ["batistuta", "batigol"], league: "Serie A", decade: "1990s",
+        role: "Attaccante", nation: "Argentina", wikiTitle: "Gabriel_Batistuta",
+        bio: { height: "1,85 m", birthDate: "1 febbraio 1969", nationalStats: "78 presenze, 56 gol (Argentina)", youth: "Newell's Old Boys", status: "Ritirato nel 2005" },
+        palmares: { ucl: 0, leagueTitles: 2, ballonDor: 0, worldCup: 0 },
+        career: [
+          { years: "1988–1989", team: "Newell's Old Boys", apps: "24", goals: "7" },
+          { years: "1989–1990", team: "River Plate", apps: "21", goals: "4" },
+          { years: "1990–1991", team: "Boca Juniors", apps: "30", goals: "13" },
+          { years: "1991–2000", team: "Fiorentina", apps: "269", goals: "168" },
+          { years: "2000–2003", team: "Roma", apps: "63", goals: "30" },
+          { years: "2003", team: "→ Inter (prestito)", apps: "12", goals: "2" },
+          { years: "2003–2005", team: "Al-Arabi", apps: "21", goals: "25" }
+        ]
+      },
+      {
+        name: "Roberto Baggio", aliases: ["baggio", "roberto baggio", "divin codino"], league: "Serie A", decade: "1990s",
+        role: "Attaccante", nation: "Italia", wikiTitle: "Roberto_Baggio",
+        bio: { height: "1,74 m", birthDate: "18 febbraio 1967", nationalStats: "56 presenze, 27 gol (Italia)", youth: "Caldogno • Vicenza", status: "Ritirato nel 2004" },
+        palmares: { ucl: 0, leagueTitles: 2, ballonDor: 1, worldCup: 0 },
+        career: [
+          { years: "1982–1985", team: "Lanerossi Vicenza", apps: "36", goals: "13" },
+          { years: "1985–1990", team: "Fiorentina", apps: "94", goals: "39" },
+          { years: "1990–1995", team: "Juventus", apps: "141", goals: "78" },
+          { years: "1995–1997", team: "Milan", apps: "51", goals: "12" },
+          { years: "1997–1998", team: "Bologna", apps: "30", goals: "22" },
+          { years: "1998–2000", team: "Inter", apps: "41", goals: "9" },
+          { years: "2000–2004", team: "Brescia", apps: "95", goals: "45" }
+        ]
+      },
+      {
+        name: "Éric Cantona", aliases: ["cantona", "eric cantona", "king eric"], league: "Premier League", decade: "1990s",
+        role: "Attaccante", nation: "Francia", wikiTitle: "Éric_Cantona",
+        bio: { height: "1,88 m", birthDate: "24 maggio 1966", nationalStats: "45 presenze, 20 gol (Francia)", youth: "SO Caillolais • Auxerre", status: "Ritirato nel 1997" },
+        palmares: { ucl: 0, leagueTitles: 6, ballonDor: 0, worldCup: 0 },
+        career: [
+          { years: "1983–1988", team: "Auxerre", apps: "81", goals: "23" },
+          { years: "1988–1991", team: "Olympique Marsiglia", apps: "40", goals: "13" },
+          { years: "1991", team: "Nîmes", apps: "16", goals: "2" },
+          { years: "1992", team: "Leeds Utd", apps: "28", goals: "9" },
+          { years: "1992–1997", team: "Manchester Utd", apps: "143", goals: "64" }
+        ]
+      },
+      {
+        name: "Rivaldo", aliases: ["rivaldo"], league: "La Liga", decade: "1990s",
+        role: "Attaccante", nation: "Brasile", wikiTitle: "Rivaldo",
+        bio: { height: "1,86 m", birthDate: "19 aprile 1972", nationalStats: "74 presenze, 35 gol (Brasile)", youth: "Paulistano • Santa Cruz", status: "Ritirato nel 2015" },
+        palmares: { ucl: 1, leagueTitles: 6, ballonDor: 1, worldCup: 1 },
+        career: [
+          { years: "1991–1992", team: "Santa Cruz", apps: "18", goals: "8" },
+          { years: "1993–1994", team: "Corinthians", apps: "41", goals: "17" },
+          { years: "1994–1996", team: "Palmeiras", apps: "45", goals: "21" },
+          { years: "1996–1997", team: "Deportivo La Coruña", apps: "41", goals: "21" },
+          { years: "1997–2002", team: "Barcellona", apps: "157", goals: "86" },
+          { years: "2002–2003", team: "Milan", apps: "22", goals: "5" },
+          { years: "2004–2007", team: "Olympiacos", apps: "70", goals: "36" }
+        ]
+      },
+
+      // ==================== ANNI 2000 ====================
+      {
+        name: "Kaká", aliases: ["kaka", "ricardo kaka"], league: "Serie A", decade: "2000s",
+        role: "Centrocampista", nation: "Brasile", wikiTitle: "Kaká",
+        bio: { height: "1,86 m", birthDate: "22 aprile 1982", nationalStats: "92 presenze, 29 gol (Brasile)", youth: "San Paolo", status: "Ritirato nel 2017" },
+        palmares: { ucl: 1, leagueTitles: 2, ballonDor: 1, worldCup: 1 },
+        career: [
+          { years: "2001–2003", team: "San Paolo", apps: "59", goals: "23" },
+          { years: "2003–2009", team: "Milan", apps: "193", goals: "70" },
+          { years: "2009–2013", team: "Real Madrid", apps: "85", goals: "23" },
+          { years: "2013–2014", team: "Milan", apps: "30", goals: "7" },
+          { years: "2014–2017", team: "Orlando City", apps: "75", goals: "24" }
+        ]
+      },
+      {
+        name: "Andriy Shevchenko", aliases: ["shevchenko", "sheva"], league: "Serie A", decade: "2000s",
+        role: "Attaccante", nation: "Ucraina", wikiTitle: "Andrij_Ševčenko",
+        bio: { height: "1,83 m", birthDate: "29 settembre 1976", nationalStats: "111 presenze, 48 gol (Ucraina)", youth: "Dinamo Kiev", status: "Ritirato nel 2012" },
+        palmares: { ucl: 1, leagueTitles: 7, ballonDor: 1, worldCup: 0 },
+        career: [
+          { years: "1994–1999", team: "Dinamo Kiev", apps: "117", goals: "60" },
+          { years: "1999–2006", team: "Milan", apps: "208", goals: "127" },
+          { years: "2006–2009", team: "Chelsea", apps: "48", goals: "9" },
+          { years: "2008–2009", team: "→ Milan (prestito)", apps: "18", goals: "0" },
+          { years: "2009–2012", team: "Dinamo Kiev", apps: "55", goals: "23" }
+        ]
+      },
+      {
+        name: "Thierry Henry", aliases: ["henry", "thierry henry", "titi"], league: "Premier League", decade: "2000s",
+        role: "Attaccante", nation: "Francia", wikiTitle: "Thierry_Henry",
+        bio: { height: "1,88 m", birthDate: "17 agosto 1977", nationalStats: "123 presenze, 51 gol (Francia)", youth: "INF Clairefontaine • Monaco", status: "Ritirato nel 2014" },
+        palmares: { ucl: 1, leagueTitles: 5, ballonDor: 0, worldCup: 1 },
+        career: [
+          { years: "1994–1999", team: "Monaco", apps: "105", goals: "20" },
+          { years: "1999", team: "Juventus", apps: "16", goals: "3" },
+          { years: "1999–2007", team: "Arsenal", apps: "254", goals: "174" },
+          { years: "2007–2010", team: "Barcellona", apps: "80", goals: "35" },
+          { years: "2010–2014", team: "N.Y. Red Bulls", apps: "122", goals: "51" },
+          { years: "2012", team: "→ Arsenal (prestito)", apps: "4", goals: "1" }
+        ]
+      },
+      {
+        name: "Ronaldinho", aliases: ["ronaldinho", "gaucho"], league: "La Liga", decade: "2000s",
+        role: "Attaccante", nation: "Brasile", wikiTitle: "Ronaldinho",
+        bio: { height: "1,82 m", birthDate: "21 marzo 1980", nationalStats: "97 presenze, 33 gol (Brasile)", youth: "Grêmio", status: "Ritirato nel 2015" },
+        palmares: { ucl: 1, leagueTitles: 3, ballonDor: 1, worldCup: 1 },
+        career: [
+          { years: "1998–2001", team: "Grêmio", apps: "52", goals: "21" },
+          { years: "2001–2003", team: "Paris Saint-Germain", apps: "55", goals: "17" },
+          { years: "2003–2008", team: "Barcellona", apps: "145", goals: "70" },
+          { years: "2008–2011", team: "Milan", apps: "76", goals: "20" },
+          { years: "2011–2012", team: "Flamengo", apps: "33", goals: "15" },
+          { years: "2012–2014", team: "Atlético Mineiro", apps: "48", goals: "17" }
+        ]
+      },
+
+      // ==================== ANNI 2010 ====================
+      {
+        name: "Radja Nainggolan", aliases: ["nainggolan", "ninja"], league: "Serie A", decade: "2010s",
+        role: "Centrocampista", nation: "Belgio", wikiTitle: "Radja_Nainggolan",
+        bio: { height: "1,76 m", birthDate: "4 maggio 1988", nationalStats: "30 presenze, 6 gol (Belgio)", youth: "Germinal Beerschot • Piacenza", status: "In attività (Belgio)" },
+        palmares: { ucl: 0, leagueTitles: 1, ballonDor: 0, worldCup: 0 },
+        career: [
+          { years: "2005–2010", team: "Piacenza", apps: "71", goals: "4" },
+          { years: "2010–2014", team: "Cagliari", apps: "131", goals: "7" },
+          { years: "2014–2018", team: "Roma", apps: "155", goals: "28" },
+          { years: "2018–2021", team: "Inter", apps: "33", goals: "6" },
+          { years: "2019–2020", team: "→ Cagliari (prestito)", apps: "26", goals: "6" },
+          { years: "2021–2023", team: "Anversa", apps: "44", goals: "3" }
+        ]
+      },
+      {
+        name: "Zlatan Ibrahimović", aliases: ["ibrahimovic", "zlatan", "ibra"], league: "Ligue 1", decade: "2010s",
+        role: "Attaccante", nation: "Svezia", wikiTitle: "Zlatan_Ibrahimović",
+        bio: { height: "1,95 m", birthDate: "3 ottobre 1981", nationalStats: "122 presenze, 62 gol (Svezia)", youth: "FBK Balkan • Malmö FF", status: "Ritirato nel 2023" },
+        palmares: { ucl: 0, leagueTitles: 12, ballonDor: 0, worldCup: 0 },
+        career: [
+          { years: "1999–2001", team: "Malmö FF", apps: "40", goals: "16" },
+          { years: "2001–2004", team: "Ajax", apps: "74", goals: "35" },
+          { years: "2004–2006", team: "Juventus", apps: "70", goals: "23" },
+          { years: "2006–2009", team: "Inter", apps: "88", goals: "57" },
+          { years: "2009–2010", team: "Barcellona", apps: "29", goals: "16" },
+          { years: "2010–2012", team: "Milan", apps: "61", goals: "42" },
+          { years: "2012–2016", team: "Paris Saint-Germain", apps: "122", goals: "113" },
+          { years: "2016–2018", team: "Manchester Utd", apps: "33", goals: "17" },
+          { years: "2018–2019", team: "LA Galaxy", apps: "56", goals: "52" },
+          { years: "2020–2023", team: "Milan", apps: "64", goals: "34" }
+        ]
+      },
+      {
+        name: "Eden Hazard", aliases: ["hazard", "eden hazard"], league: "Premier League", decade: "2010s",
+        role: "Attaccante", nation: "Belgio", wikiTitle: "Eden_Hazard",
+        bio: { height: "1,75 m", birthDate: "7 gennaio 1991", nationalStats: "126 presenze, 33 gol (Belgio)", youth: "Tubize • Lilla", status: "Ritirato nel 2023" },
+        palmares: { ucl: 1, leagueTitles: 5, ballonDor: 0, worldCup: 0 },
+        career: [
+          { years: "2007–2012", team: "Lilla", apps: "147", goals: "36" },
+          { years: "2012–2019", team: "Chelsea", apps: "245", goals: "85" },
+          { years: "2019–2023", team: "Real Madrid", apps: "54", goals: "4" }
+        ]
+      },
+      {
+        name: "Robert Lewandowski", aliases: ["lewandowski"], league: "Bundesliga", decade: "2010s",
+        role: "Attaccante", nation: "Polonia", wikiTitle: "Robert_Lewandowski",
+        bio: { height: "1,85 m", birthDate: "21 agosto 1988", nationalStats: "155+ presenze, 84+ gol (Polonia)", youth: "Varsovia Varsavia", status: "In attività (Barcellona)" },
+        palmares: { ucl: 1, leagueTitles: 12, ballonDor: 0, worldCup: 0 },
+        career: [
+          { years: "2006–2008", team: "Znicz Pruszków", apps: "59", goals: "36" },
+          { years: "2008–2010", team: "Lech Poznań", apps: "58", goals: "32" },
+          { years: "2010–2014", team: "Borussia Dortmund", apps: "131", goals: "74" },
+          { years: "2014–2022", team: "Bayern Monaco", apps: "253", goals: "238" },
+          { years: "2022–", team: "Barcellona", apps: "105", goals: "75" }
+        ]
+      },
+
+      // ==================== ANNI 2020 ====================
+      {
+        name: "Erling Haaland", aliases: ["haaland", "erling haaland"], league: "Premier League", decade: "2020s",
+        role: "Attaccante", nation: "Norvegia", wikiTitle: "Erling_Haaland",
+        bio: { height: "1,95 m", birthDate: "21 luglio 2000", nationalStats: "40+ presenze, 38+ gol (Norvegia)", youth: "Bryne", status: "In attività (Manchester City)" },
+        palmares: { ucl: 1, leagueTitles: 4, ballonDor: 0, worldCup: 0 },
+        career: [
+          { years: "2016", team: "Bryne", apps: "16", goals: "0" },
+          { years: "2017–2018", team: "Molde", apps: "39", goals: "14" },
+          { years: "2019–2020", team: "Salisburgo", apps: "16", goals: "17" },
+          { years: "2020–2022", team: "Borussia Dortmund", apps: "67", goals: "62" },
+          { years: "2022–", team: "Manchester City", apps: "110", goals: "95" }
+        ]
+      },
+      {
+        name: "Kylian Mbappé", aliases: ["mbappe", "kylian mbappe"], league: "Ligue 1", decade: "2020s",
+        role: "Attaccante", nation: "Francia", wikiTitle: "Kylian_Mbappé",
+        bio: { height: "1,78 m", birthDate: "20 dicembre 1998", nationalStats: "86+ presenze, 48+ gol (Francia)", youth: "AS Bondy • INF Clairefontaine • Monaco", status: "In attività (Real Madrid)" },
+        palmares: { ucl: 0, leagueTitles: 7, ballonDor: 0, worldCup: 1 },
+        career: [
+          { years: "2015–2017", team: "Monaco", apps: "41", goals: "16" },
+          { years: "2017–2024", team: "Paris Saint-Germain", apps: "205", goals: "175" },
+          { years: "2024–", team: "Real Madrid", apps: "45", goals: "32" }
+        ]
+      },
+      {
+        name: "Victor Osimhen", aliases: ["osimhen", "victor osimhen"], league: "Serie A", decade: "2020s",
+        role: "Attaccante", nation: "Nigeria", wikiTitle: "Victor_Osimhen",
+        bio: { height: "1,85 m", birthDate: "29 dicembre 1998", nationalStats: "39+ presenze, 23+ gol (Nigeria)", youth: "Ultimate Strikers Academy", status: "In attività" },
+        palmares: { ucl: 0, leagueTitles: 1, ballonDor: 0, worldCup: 0 },
+        career: [
+          { years: "2017–2019", team: "Wolfsburg", apps: "14", goals: "0" },
+          { years: "2018–2019", team: "→ Charleroi (prestito)", apps: "25", goals: "12" },
+          { years: "2019–2020", team: "Lilla", apps: "27", goals: "13" },
+          { years: "2020–2024", team: "Napoli", apps: "108", goals: "65" },
+          { years: "2024–", team: "Galatasaray", apps: "30", goals: "25" }
+        ]
+      },
+      {
+        name: "Jude Bellingham", aliases: ["bellingham", "jude bellingham"], league: "La Liga", decade: "2020s",
+        role: "Centrocampista", nation: "Inghilterra", wikiTitle: "Jude_Bellingham",
+        bio: { height: "1,86 m", birthDate: "29 giugno 2003", nationalStats: "40+ presenze, 6+ gol (Inghilterra)", youth: "Birmingham City", status: "In attività (Real Madrid)" },
+        palmares: { ucl: 1, leagueTitles: 1, ballonDor: 0, worldCup: 0 },
+        career: [
+          { years: "2019–2020", team: "Birmingham City", apps: "41", goals: "4" },
+          { years: "2020–2023", team: "Borussia Dortmund", apps: "92", goals: "12" },
+          { years: "2023–", team: "Real Madrid", apps: "70", goals: "32" }
+        ]
+      }
+    ];
+
+    /* ============================================================================
+       3. DATABASE COPPIE "COMPAGNI DI SQUADRA" (VERIFICATI SU WIKIPEDIA)
+    ============================================================================ */
+    const TEAMMATES_DB = [
+      {
+        p1: "Gianni Rivera", p1Wiki: "Gianni_Rivera", p1Meta: "Centrocampista • Italia",
+        p2: "Sandro Mazzola", p2Wiki: "Sandro_Mazzola", p2Meta: "Attaccante • Italia",
+        sharedClub: "Nazionale Italiana", aliases: ["italia", "nazionale", "nazionale italiana"],
+        yearsTogether: "1963–1974 (celebre staffetta ai Mondiali del 1970 in Messico)",
+        league: "Serie A", decade: "1950s_1960s"
+      },
+      {
+        p1: "Johan Cruijff", p1Wiki: "Johan_Cruijff", p1Meta: "Attaccante • Paesi Bassi",
+        p2: "Johan Neeskens", p2Wiki: "Johan_Neeskens", p2Meta: "Centrocampista • Paesi Bassi",
+        sharedClub: "Barcellona", aliases: ["barcellona", "barca", "fc barcelona", "ajax"],
+        yearsTogether: "1974–1978 al Barcellona (e 1970–1973 all'Ajax)",
+        league: "La Liga", decade: "1970s"
+      },
+      {
+        p1: "Marco van Basten", p1Wiki: "Marco_van_Basten", p1Meta: "Attaccante • Paesi Bassi",
+        p2: "Carlo Ancelotti", p2Wiki: "Carlo_Ancelotti", p2Meta: "Centrocampista • Italia",
+        sharedClub: "Milan", aliases: ["milan", "ac milan"],
+        yearsTogether: "1987–1992 nel Milan di Arrigo Sacchi e Fabio Capello",
+        league: "Serie A", decade: "1980s"
+      },
+      {
+        p1: "Diego Armando Maradona", p1Wiki: "Diego_Armando_Maradona", p1Meta: "Attaccante • Argentina",
+        p2: "Bernd Schuster", p2Wiki: "Bernd_Schuster", p2Meta: "Centrocampista • Germania",
+        sharedClub: "Barcellona", aliases: ["barcellona", "barca", "fc barcelona"],
+        yearsTogether: "1982–1984 nel Barcellona",
+        league: "La Liga", decade: "1980s"
+      },
+      {
+        p1: "Roberto Baggio", p1Wiki: "Roberto_Baggio", p1Meta: "Attaccante • Italia",
+        p2: "Pep Guardiola", p2Wiki: "Pep_Guardiola", p2Meta: "Centrocampista • Spagna",
+        sharedClub: "Brescia", aliases: ["brescia", "brescia calcio"],
+        yearsTogether: "2001–2003 nel Brescia allenato da Carlo Mazzone",
+        league: "Serie A", decade: "2000s"
+      },
+      {
+        p1: "Thierry Henry", p1Wiki: "Thierry_Henry", p1Meta: "Attaccante • Francia",
+        p2: "Zlatan Ibrahimović", p2Wiki: "Zlatan_Ibrahimović", p2Meta: "Attaccante • Svezia",
+        sharedClub: "Barcellona", aliases: ["barcellona", "barca", "fc barcelona"],
+        yearsTogether: "Stagione 2009–2010 nel Barcellona di Guardiola",
+        league: "La Liga", decade: "2000s"
+      },
+      {
+        p1: "Kaká", p1Wiki: "Kaká", p1Meta: "Centrocampista • Brasile",
+        p2: "Mesut Özil", p2Wiki: "Mesut_Özil", p2Meta: "Centrocampista • Germania",
+        sharedClub: "Real Madrid", aliases: ["real madrid", "real"],
+        yearsTogether: "2010–2013 al Real Madrid con José Mourinho",
+        league: "La Liga", decade: "2010s"
+      },
+      {
+        p1: "Eden Hazard", p1Wiki: "Eden_Hazard", p1Meta: "Attaccante • Belgio",
+        p2: "Mohamed Salah", p2Wiki: "Mohamed_Salah", p2Meta: "Attaccante • Egitto",
+        sharedClub: "Chelsea", aliases: ["chelsea", "chelsea fc"],
+        yearsTogether: "2014–2015 al Chelsea",
+        league: "Premier League", decade: "2010s"
+      },
+      {
+        p1: "Erling Haaland", p1Wiki: "Erling_Haaland", p1Meta: "Attaccante • Norvegia",
+        p2: "Jude Bellingham", p2Wiki: "Jude_Bellingham", p2Meta: "Centrocampista • Inghilterra",
+        sharedClub: "Borussia Dortmund", aliases: ["borussia dortmund", "dortmund", "bvb"],
+        yearsTogether: "2020–2022 al Borussia Dortmund",
+        league: "Bundesliga", decade: "2020s"
+      },
+      {
+        p1: "Radja Nainggolan", p1Wiki: "Radja_Nainggolan", p1Meta: "Centrocampista • Belgio",
+        p2: "Lautaro Martínez", p2Wiki: "Lautaro_Martínez", p2Meta: "Attaccante • Argentina",
+        sharedClub: "Inter", aliases: ["inter", "internazionale", "fc internazionale"],
+        yearsTogether: "Stagione 2018–2019 all'Inter",
+        league: "Serie A", decade: "2010s"
+      }
+    ];
+
+    /* ============================================================================
+       4. CATEGORIE HIGHER OR LOWER PALMARÈS
+    ============================================================================ */
+    const PALMARES_CATEGORIES = [
+      { key: "ucl", question: "Chi ha vinto più Champions League / Coppe dei Campioni?" },
+      { key: "leagueTitles", question: "Chi ha vinto più Campionati Nazionali di prima divisione?" },
+      { key: "ballonDor", question: "Chi ha vinto più Palloni d'Oro?" },
+      { key: "worldCup", question: "Chi ha vinto più Mondiali FIFA?" }
+    ];
+
+    /* ============================================================================
+       5. HELPER WIKIPEDIA API (FOTO + ESTRAZIONE INFOBOX LIVE)
+    ============================================================================ */
+    const wikiPhotoCache = new Map();
+
+    async function fetchWikiThumbnail(wikiTitle, fallbackLabel = "FC") {
+      if (wikiPhotoCache.has(wikiTitle)) return wikiPhotoCache.get(wikiTitle);
+      try {
+        const endpoint = `https://it.wikipedia.org/w/api.php?action=query&titles=${encodeURIComponent(wikiTitle)}&prop=pageimages&format=json&pithumbsize=320&origin=*`;
+        const res = await fetch(endpoint);
+        if (res.ok) {
+          const data = await res.json();
+          const pages = data?.query?.pages || {};
+          const pageId = Object.keys(pages)[0];
+          if (pageId && pages[pageId]?.thumbnail?.source) {
+            const url = pages[pageId].thumbnail.source;
+            wikiPhotoCache.set(wikiTitle, url);
+            return url;
+          }
+        }
+      } catch (e) {
+        console.warn("Wiki photo fallback:", wikiTitle);
+      }
+      const initials = encodeURIComponent(fallbackLabel.slice(0, 2).toUpperCase());
+      const placeholder = `https://placehold.co/300x300/0e1729/10b981?text=${initials}`;
+      wikiPhotoCache.set(wikiTitle, placeholder);
+      return placeholder;
+    }
+
+    async function fetchWikipediaPlayerFull(playerObj) {
+      const photoUrl = await fetchWikiThumbnail(playerObj.wikiTitle, playerObj.name);
+      const wikiUrl = `https://it.wikipedia.org/wiki/${encodeURIComponent(playerObj.wikiTitle)}`;
+      let career = playerObj.career;
+
+      try {
+        const parseEndpoint = `https://it.wikipedia.org/w/api.php?action=parse&page=${encodeURIComponent(playerObj.wikiTitle)}&prop=text&section=0&format=json&origin=*`;
+        const parseRes = await fetch(parseEndpoint);
+        if (parseRes.ok) {
+          const parseData = await parseRes.json();
+          const htmlText = parseData?.parse?.text?.['*'];
+          if (htmlText) {
+            const doc = new DOMParser().parseFromString(htmlText, 'text/html');
+            const infobox = doc.querySelector('.infobox, .sinottico');
+            if (infobox) {
+              const extractedRows = [];
+              let inClubSection = false;
+              infobox.querySelectorAll('tr').forEach(tr => {
+                const txt = tr.textContent.trim();
+                if (/Squadre di club/i.test(txt)) { inClubSection = true; return; }
+                if (inClubSection && (/Nazionale/i.test(txt) || /Carriera da allenatore/i.test(txt))) { inClubSection = false; return; }
+                if (inClubSection) {
+                  const cells = tr.querySelectorAll('td');
+                  if (cells.length >= 3) {
+                    const years = cells[0]?.textContent.replace(/\[.*?\]/g, '').trim();
+                    const team = cells[1]?.textContent.replace(/\[.*?\]/g, '').trim();
+                    const statsRaw = cells[2]?.textContent.replace(/\[.*?\]/g, '').trim();
+                    if (years && team && /\d{4}/.test(years)) {
+                      let apps = statsRaw || '-', goals = '-';
+                      const m = statsRaw.match(/^(\d+)\s*\((-?\d+)\)/);
+                      if (m) { apps = m[1]; goals = m[2]; }
+                      extractedRows.push({ years, team, apps, goals });
+                    }
+                  }
+                }
+              });
+              if (extractedRows.length >= 2) career = extractedRows;
+            }
+          }
+        }
+      } catch (err) {
+        console.warn("Parsing infobox fallback:", playerObj.name);
+      }
+
+      return { ...playerObj, career, photoUrl, wikiUrl };
+    }
+
+    /* ============================================================================
+       6. FUZZY MATCHING INTELLIGENTE (NOMI CALCIATORI E CLUB)
+    ============================================================================ */
+    function normalizeStr(str) {
+      return (str || '')
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/[^a-z0-9\s]/g, '')
+        .trim();
+    }
+
+    function levenshtein(a, b) {
+      const m = Array.from({ length: b.length + 1 }, (_, i) => [i]);
+      for (let j = 0; j <= a.length; j++) m[0][j] = j;
+      for (let i = 1; i <= b.length; i++) {
+        for (let j = 1; j <= a.length; j++) {
+          m[i][j] = b.charAt(i - 1) === a.charAt(j - 1)
+            ? m[i - 1][j - 1]
+            : Math.min(m[i - 1][j - 1] + 1, m[i][j - 1] + 1, m[i - 1][j] + 1);
+        }
+      }
+      return m[b.length][a.length];
+    }
+
+    function checkTextAnswer(guessRaw, validTargetsArray) {
+      const guess = normalizeStr(guessRaw);
+      if (guess.length < 3) return false;
+
+      for (const rawTarget of validTargetsArray) {
+        const target = normalizeStr(rawTarget);
+        if (!target || target.length < 3) continue;
+        if (guess === target) return true;
+        const maxErr = target.length >= 7 ? 2 : (target.length >= 5 ? 1 : 0);
+        if (maxErr > 0 && levenshtein(guess, target) <= maxErr) return true;
+      }
+      return false;
+    }
+
+    /* ============================================================================
+       7. FIREBASE FIRESTORE INIT
+    ============================================================================ */
+    let db = null, auth = null, currentUser = null;
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'carriera-quiz-torneo';
+
+    async function initFirebase() {
+      try {
+        if (typeof __firebase_config === 'undefined') {
+          updateConnBadge(false, 'Modalità Locale');
+          return;
+        }
+        const fbApp = initializeApp(JSON.parse(__firebase_config));
+        auth = getAuth(fbApp);
+        db = getFirestore(fbApp);
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(auth);
+        }
+        currentUser = auth.currentUser;
+        updateConnBadge(true, 'Online Pronto');
+      } catch (e) {
+        console.error("Firebase init error:", e);
+        updateConnBadge(false, 'Offline / Locale');
+      }
+    }
+
+    function updateConnBadge(online, text) {
+      const dot = document.getElementById('connection-dot');
+      const label = document.getElementById('connection-text');
+      if (dot && label) {
+        dot.className = online ? 'w-2 h-2 rounded-full bg-emerald-400' : 'w-2 h-2 rounded-full bg-amber-400';
+        label.textContent = text;
+      }
+    }
+
+    /* ============================================================================
+       8. MOTORE PRINCIPALE DEL TORNEO MULTI-GIOCO
+    ============================================================================ */
+    class CarrieraTorneoApp {
+      constructor() {
+        this.mode = 'local'; // 'local' | 'multiplayer' | 'player'
+        this.gameFormat = 'tournament'; // 'tournament' | 'career' | 'teammates' | 'palmares' | 'identikit'
+        this.roomCode = null;
+        this.playerId = null;
+        this.playerName = null;
+
+        this.players = []; // [{ id, name, score, streak, fastHits, buzzerBeaters }]
+        this.stages = []; // Lista manche del torneo
+        this.currentStageIdx = 0;
+        this.currentQuestionIdx = 0;
+        this.activeQuestion = null;
+
+        this.clueIndex = 1;
+        this.secondsLeft = 10;
+        this.timerInterval = null;
+        this.questionLocked = false;
+
+        this.palmaresVotes = {}; // { playerId: 'A' | 'B' | 'TIE' }
+        this.unsubRoom = null;
+        this.unsubActions = null;
+        this.processedActionIds = new Set();
+        this.mobileCooldown = false;
+      }
+
+      showToast(msg, type = 'info') {
+        const container = document.getElementById('toast-container');
+        const el = document.createElement('div');
+        const styles = {
+          info: 'bg-slate-800 border-slate-600 text-white',
+          success: 'bg-emerald-600 border-emerald-400 text-white',
+          error: 'bg-rose-600 border-rose-400 text-white',
+          warning: 'bg-amber-500 border-amber-300 text-slate-950 font-bold'
+        };
+        el.className = `px-4 py-2.5 rounded-2xl border shadow-xl text-xs sm:text-sm transition-all duration-300 ${styles[type] || styles.info}`;
+        el.textContent = msg;
+        container.appendChild(el);
+        setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 300); }, 2800);
+      }
+
+      switchView(viewId) {
+        [
+          'view-landing',
+          'view-host-setup',
+          'view-round-intro',
+          'view-host-game',
+          'view-player-controller',
+          'view-round-reveal',
+          'view-final-podium'
+        ].forEach(id => {
+          document.getElementById(id)?.classList.toggle('hidden', id !== viewId);
+        });
+        document.getElementById('exit-room-btn')?.classList.toggle('hidden', viewId === 'view-landing');
+      }
+
+      confirmExit() {
+        document.getElementById('exit-modal').classList.remove('hidden');
+      }
+
+      returnHome() {
+        document.getElementById('exit-modal').classList.add('hidden');
+        this.stopTimer();
+        if (this.unsubRoom) { this.unsubRoom(); this.unsubRoom = null; }
+        if (this.unsubActions) { this.unsubActions(); this.unsubActions = null; }
+        this.players = [];
+        this.roomCode = null;
+        this.switchView('view-landing');
+      }
+
+      setGameFormat(fmt) {
+        this.gameFormat = fmt;
+        document.querySelectorAll('.format-opt-btn').forEach(btn => {
+          const isSel = btn.dataset.format === fmt;
+          if (btn.dataset.format === 'tournament') {
+            btn.className = isSel
+              ? 'format-opt-btn sm:col-span-5 py-3 px-4 rounded-2xl bg-gradient-to-r from-amber-500/20 to-emerald-500/20 border-2 border-amber-400 text-white font-bold text-sm flex items-center justify-center gap-2'
+              : 'format-opt-btn sm:col-span-5 py-3 px-4 rounded-2xl bg-slate-950 border border-slate-800 text-slate-400 font-bold text-sm flex items-center justify-center gap-2';
+          } else {
+            btn.className = isSel
+              ? 'format-opt-btn py-2.5 px-3 rounded-xl bg-emerald-500/20 border border-emerald-400 text-emerald-300 font-bold text-xs'
+              : 'format-opt-btn py-2.5 px-3 rounded-xl bg-slate-950 border border-slate-800 text-slate-400 font-semibold text-xs';
+          }
+        });
+      }
+
+      generateRoomCode() {
+        const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+        let res = '';
+        for (let i = 0; i < 4; i++) res += chars.charAt(Math.floor(Math.random() * chars.length));
+        return res;
+      }
+
+      /* -------------------- SETUP HOST -------------------- */
+      async initHostSetup(mode) {
+        window.soundManager.init();
+        this.mode = mode;
+        this.players = [];
+        this.processedActionIds.clear();
+
+        const badge = document.getElementById('setup-mode-badge');
+        const roomBox = document.getElementById('room-code-box');
+        const localForm = document.getElementById('local-add-player-form');
+        const copyLinkLarge = document.getElementById('copy-link-btn-large');
+
+        if (mode === 'multiplayer') {
+          if (!db || !currentUser) {
+            this.showToast('Connessione server non disponibile, passo in modalità locale.', 'warning');
+            return this.initHostSetup('local');
+          }
+          this.roomCode = this.generateRoomCode();
+          badge.textContent = 'Modalità Multiplayer Online';
+          roomBox.classList.remove('hidden');
+          copyLinkLarge.classList.remove('hidden');
+          localForm.classList.add('hidden');
+          document.getElementById('display-room-code').textContent = this.roomCode;
+
+          const roomRef = doc(db, 'artifacts', appId, 'public', 'data', 'rooms', this.roomCode);
+          await setDoc(roomRef, {
+            code: this.roomCode,
+            status: 'lobby',
+            gameType: 'career',
+            players: [],
+            latestClue: '',
+            questionId: 0,
+            createdAt: serverTimestamp()
+          });
+
+          this.unsubRoom = onSnapshot(roomRef, (snap) => {
+            if (!snap.exists()) return;
+            const data = snap.data();
+            this.players = data.players || [];
+            this.renderLobbyPlayers();
+            if (this.stages.length > 0) this.renderLeaderboard();
+          }, (err) => console.error('Lobby snapshot error:', err));
+        } else {
+          this.roomCode = 'LOCALE';
+          badge.textContent = 'Modalità Locale su un Solo PC';
+          roomBox.classList.add('hidden');
+          copyLinkLarge.classList.add('hidden');
+          localForm.classList.remove('hidden');
+          this.players = [
+            { id: 'loc-1', name: 'Giocatore 1', score: 0, streak: 0, fastHits: 0, buzzerBeaters: 0 },
+            { id: 'loc-2', name: 'Giocatore 2', score: 0, streak: 0, fastHits: 0, buzzerBeaters: 0 }
+          ];
+        }
+
+        this.renderLobbyPlayers();
+        this.switchView('view-host-setup');
+      }
+
+      copyInviteLink() {
+        if (!this.roomCode || this.roomCode === 'LOCALE') return;
+        const url = new URL(window.location.href);
+        url.searchParams.set('room', this.roomCode);
+        const temp = document.createElement('input');
+        temp.value = url.toString();
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand('copy');
+        document.body.removeChild(temp);
+        this.showToast(`Link copiato! Codice stanza: ${this.roomCode}`, 'success');
+      }
+
+      addLocalPlayer() {
+        const input = document.getElementById('local-player-name-input');
+        const name = input.value.trim();
+        if (!name) return;
+        if (this.players.length >= 10) {
+          this.showToast('Massimo 10 giocatori in locale.', 'warning');
+          return;
+        }
+        this.players.push({ id: 'loc-' + Date.now(), name, score: 0, streak: 0, fastHits: 0, buzzerBeaters: 0 });
+        input.value = '';
+        this.renderLobbyPlayers();
+      }
+
+      removeLocalPlayer(id) {
+        this.players = this.players.filter(p => p.id !== id);
+        this.renderLobbyPlayers();
+      }
+
+      renderLobbyPlayers() {
+        const container = document.getElementById('lobby-players-list');
+        document.getElementById('lobby-player-count').textContent = this.players.length;
+        if (this.players.length === 0) {
+          container.innerHTML = `<p class="text-xs text-slate-500 italic">In attesa che i giocatori entrino con il codice stanza <strong class="text-amber-400">${this.roomCode}</strong>...</p>`;
+          return;
+        }
+        container.innerHTML = this.players.map(p => `
+          <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-700 text-sm font-semibold text-white">
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            <span>${this.escapeHtml(p.name)}</span>
+            ${this.mode === 'local' ? `<button onclick="app.removeLocalPlayer('${p.id}')" class="text-slate-500 hover:text-rose-400 ml-1"><i class="fa-solid fa-xmark"></i></button>` : ''}
+          </div>
+        `).join('');
+      }
+
+      /* -------------------- JOIN SMARTPHONE -------------------- */
+      async joinRoom() {
+        window.soundManager.init();
+        const code = document.getElementById('join-room-code').value.trim().toUpperCase();
+        const nick = document.getElementById('join-nickname').value.trim();
+        if (code.length < 4) return this.showToast('Inserisci il codice stanza a 4 lettere.', 'error');
+        if (!nick) return this.showToast('Inserisci il tuo nickname.', 'error');
+        if (!db || !currentUser) return this.showToast('Multiplayer non disponibile.', 'error');
+
+        try {
+          const roomRef = doc(db, 'artifacts', appId, 'public', 'data', 'rooms', code);
+          const snap = await getDoc(roomRef);
+          if (!snap.exists()) return this.showToast('Stanza non trovata!', 'error');
+
+          this.mode = 'player';
+          this.roomCode = code;
+          this.playerName = nick;
+          this.playerId = currentUser.uid + '_' + Math.floor(Math.random() * 1000);
+
+          const data = snap.data();
+          const updated = [...(data.players || [])];
+          if (!updated.some(p => p.id === this.playerId)) {
+            updated.push({ id: this.playerId, name: this.playerName, score: 0, streak: 0, fastHits: 0, buzzerBeaters: 0 });
+            await updateDoc(roomRef, { players: updated });
+          }
+
+          document.getElementById('player-avatar-initial').textContent = this.playerName.charAt(0).toUpperCase();
+          document.getElementById('player-hud-name').textContent = this.playerName;
+          document.getElementById('player-hud-room').textContent = this.roomCode;
+
+          this.switchView('view-player-controller');
+          this.listenToRoomAsPlayer();
+        } catch (err) {
+          console.error('Join room error:', err);
+          this.showToast('Errore di connessione alla stanza.', 'error');
+        }
+      }
+
+      listenToRoomAsPlayer() {
+        const roomRef = doc(db, 'artifacts', appId, 'public', 'data', 'rooms', this.roomCode);
+        let lastQId = -1;
+
+        this.unsubRoom = onSnapshot(roomRef, (snap) => {
+          if (!snap.exists()) return;
+          const data = snap.data();
+
+          const me = (data.players || []).find(p => p.id === this.playerId);
+          if (me) document.getElementById('player-hud-score').textContent = me.score;
+
+          const waitEl = document.getElementById('player-state-waiting');
+          const playEl = document.getElementById('player-state-playing');
+          const endEl = document.getElementById('player-state-round-end');
+
+          if (data.status === 'lobby' || data.status === 'intro') {
+            waitEl.classList.remove('hidden');
+            playEl.classList.add('hidden');
+            endEl.classList.add('hidden');
+            if (data.status === 'intro') {
+              waitEl.querySelector('h3').textContent = data.stageTitle || 'Prossima Manche!';
+              waitEl.querySelector('p').textContent = 'Guarda il tabellone sul PC per le regole del round.';
+            }
+          } else if (data.status === 'playing') {
+            waitEl.classList.add('hidden');
+            playEl.classList.remove('hidden');
+            endEl.classList.add('hidden');
+
+            document.getElementById('player-game-badge').textContent = data.stageTitle || 'In Gioco';
+            document.getElementById('player-latest-clue').textContent = data.latestClue || 'Guarda lo schermo principale!';
+
+            const textCtrl = document.getElementById('player-text-controller');
+            const palCtrl = document.getElementById('player-palmares-controller');
+
+            if (data.gameType === 'palmares') {
+              textCtrl.classList.add('hidden');
+              palCtrl.classList.remove('hidden');
+              document.getElementById('mob-vote-a').textContent = data.optionA || 'Opzione A';
+              document.getElementById('mob-vote-b').textContent = data.optionB || 'Opzione B';
+              if (data.questionId !== lastQId) {
+                lastQId = data.questionId;
+                this.enableMobilePalmaresButtons(true);
+              }
+            } else {
+              textCtrl.classList.remove('hidden');
+              palCtrl.classList.add('hidden');
+              document.getElementById('mobile-input-label').textContent =
+                data.gameType === 'teammates' ? 'Scrivi il nome della squadra in comune:' : 'Scrivi il nome del calciatore:';
+            }
+          } else if (data.status === 'reveal' || data.status === 'finished') {
+            waitEl.classList.add('hidden');
+            playEl.classList.add('hidden');
+            endEl.classList.remove('hidden');
+            document.getElementById('mobile-guess-input').value = '';
+
+            if (data.status === 'finished') {
+              document.getElementById('player-round-end-icon').textContent = '🏆';
+              document.getElementById('player-round-end-title').textContent = 'Torneo Concluso!';
+              document.getElementById('player-round-end-sub').textContent = 'Guarda il podio finale e le medaglie sullo schermo principale!';
+            } else {
+              document.getElementById('player-round-end-icon').textContent = '⚽';
+              document.getElementById('player-round-end-title').textContent = data.revealHeadline || 'Manche Conclusa!';
+              document.getElementById('player-round-end-sub').textContent = data.revealedName ? `Soluzione: ${data.revealedName}` : 'Guarda lo schermo principale!';
+            }
+          }
+        }, (err) => console.error('Player snapshot error:', err));
+      }
+
+      enableMobilePalmaresButtons(enabled) {
+        ['mob-vote-a', 'mob-vote-tie', 'mob-vote-b'].forEach(id => {
+          const btn = document.getElementById(id);
+          if (btn) {
+            btn.disabled = !enabled;
+            btn.classList.toggle('opacity-40', !enabled);
+          }
+        });
+      }
+
+      async submitMobileGuess() {
+        if (this.mobileCooldown) return;
+        const input = document.getElementById('mobile-guess-input');
+        const guess = input.value.trim();
+        if (!guess) return;
+
+        window.soundManager.init();
+        this.mobileCooldown = true;
+        const btn = document.getElementById('mobile-submit-btn');
+        btn.disabled = true;
+        btn.classList.add('opacity-50');
+
+        try {
+          const col = collection(db, 'artifacts', appId, 'public', 'data', 'rooms', this.roomCode, 'actions');
+          await addDoc(col, {
+            type: 'guess',
+            playerId: this.playerId,
+            playerName: this.playerName,
+            value: guess,
+            createdAt: serverTimestamp()
+          });
+          input.value = '';
+          this.showMobileFeedback('Risposta inviata! Verifica in corso...', 'info');
+        } catch (e) {
+          this.showMobileFeedback('Errore di rete.', 'error');
+        }
+
+        setTimeout(() => {
+          this.mobileCooldown = false;
+          btn.disabled = false;
+          btn.classList.remove('opacity-50');
+        }, 1500);
+      }
+
+      async submitMobileVote(choice) {
+        window.soundManager.init();
+        this.enableMobilePalmaresButtons(false);
+        try {
+          const col = collection(db, 'artifacts', appId, 'public', 'data', 'rooms', this.roomCode, 'actions');
+          await addDoc(col, {
+            type: 'vote',
+            playerId: this.playerId,
+            playerName: this.playerName,
+            value: choice,
+            createdAt: serverTimestamp()
+          });
+          this.showMobileFeedback(`Hai votato: ${choice === 'TIE' ? 'Pareggio' : 'Opzione ' + choice}!`, 'info');
+        } catch (e) {
+          this.enableMobilePalmaresButtons(true);
+        }
+      }
+
+      showMobileFeedback(msg, type) {
+        const banner = document.getElementById('player-feedback-banner');
+        banner.classList.remove('hidden');
+        banner.className = type === 'error'
+          ? 'rounded-2xl p-3.5 text-center text-sm font-bold bg-rose-950/90 border border-rose-600 text-rose-200 animate-shake'
+          : 'rounded-2xl p-3.5 text-center text-sm font-bold bg-slate-800 border border-slate-600 text-emerald-300';
+        banner.textContent = msg;
+        setTimeout(() => banner.classList.add('hidden'), 2200);
+      }
+
+      /* -------------------- COSTRUZIONE MAZZI DOMANDE DEL TORNEO -------------------- */
+      filterPool(pool, league, decade, minCount) {
+        let filtered = pool.filter(item =>
+          (league === 'ALL' || item.league === league || item.league === 'ALL') &&
+          (decade === 'ALL' || item.decade === decade)
+        );
+        if (filtered.length < minCount) {
+          const byDecade = pool.filter(item => (decade === 'ALL' || item.decade === decade) && !filtered.includes(item));
+          filtered = [...filtered, ...byDecade];
+        }
+        if (filtered.length < minCount) {
+          const rest = pool.filter(item => !filtered.includes(item));
+          filtered = [...filtered, ...rest];
+        }
+        return this.shuffleArray(filtered);
+      }
+
+      buildTournamentStages() {
+        const league = document.getElementById('select-league').value;
+        const decade = document.getElementById('select-decade').value;
+
+        const playersPool = this.filterPool(PLAYERS_DB, league, decade, 10);
+        const teammatesPool = this.filterPool(TEAMMATES_DB, league, decade, 5);
+
+        const makePalmaresQuestions = (count) => {
+          const qs = [];
+          const pool = this.shuffleArray(PLAYERS_DB);
+          for (let i = 0; i < count; i++) {
+            const p1 = pool[(i * 2) % pool.length];
+            const p2 = pool[(i * 2 + 1) % pool.length];
+            const cat = PALMARES_CATEGORIES[i % PALMARES_CATEGORIES.length];
+            qs.push({ type: 'palmares', p1, p2, category: cat });
+          }
+          return qs;
+        };
+
+        if (this.gameFormat === 'career') {
+          return [{
+            code: 'career', title: 'Indovina la Carriera', icon: '🏟️',
+            desc: 'Una squadra ogni 10 secondi da Wikipedia. Scrivi il nome del calciatore prima degli altri!',
+            questions: playersPool.slice(0, 5).map(p => ({ type: 'career', player: p }))
+          }];
+        }
+        if (this.gameFormat === 'teammates') {
+          return [{
+            code: 'teammates', title: 'Compagni di Squadra', icon: '🤝',
+            desc: 'Due campioni a confronto: scrivi il club in cui hanno giocato insieme!',
+            questions: teammatesPool.slice(0, 5).map(t => ({ type: 'teammates', pair: t }))
+          }];
+        }
+        if (this.gameFormat === 'palmares') {
+          return [{
+            code: 'palmares', title: 'Higher or Lower: Palmarès', icon: '🏆',
+            desc: 'Confronta i trofei ufficiali su Wikipedia e costruisci la tua serie consecutiva!',
+            questions: makePalmaresQuestions(6)
+          }];
+        }
+        if (this.gameFormat === 'identikit') {
+          return [{
+            code: 'identikit', title: 'Identikit Biografico', icon: '🕵️',
+            desc: 'Indizi oggettivi ogni 8 secondi (Altezza, Nazionale, Giovanili, Ritiro). Punti doppi!',
+            questions: playersPool.slice(0, 4).map(p => ({ type: 'identikit', player: p }))
+          }];
+        }
+
+        // TORNEO COMPLETO A 4 MANCHE
+        return [
+          {
+            code: 'career', title: 'Round 1: Indovina la Carriera', icon: '⚽',
+            desc: 'Sveliamo una squadra ogni 10 secondi da Wikipedia. Prima indovini il calciatore, più punti guadagni (da 1000 a 200 pt)!',
+            questions: playersPool.slice(0, 3).map(p => ({ type: 'career', player: p }))
+          },
+          {
+            code: 'teammates', title: 'Round 2: Compagni di Squadra', icon: '🤝',
+            desc: 'Mostriamo due calciatori (con foto Wikipedia). Scrivi il nome della squadra in cui hanno giocato insieme!',
+            questions: teammatesPool.slice(0, 3).map(t => ({ type: 'teammates', pair: t }))
+          },
+          {
+            code: 'palmares', title: 'Round 3: Higher or Lower Palmarès', icon: '🏆',
+            desc: 'Vota dal telefono chi ha vinto più trofei in quella categoria (o Pareggio). Le risposte consecutive moltiplicano i punti!',
+            questions: makePalmaresQuestions(5)
+          },
+          {
+            code: 'identikit', title: 'Round 4: Identikit Biografico (Punti Doppi!)', icon: '🕵️',
+            desc: 'Ogni 8 secondi un indizio oggettivo estratto da Wikipedia. Punti doppi fino a 2000 pt per ribaltare la classifica!',
+            questions: playersPool.slice(3, 5).map(p => ({ type: 'identikit', player: p }))
+          }
+        ];
+      }
+
+      /* -------------------- AVVIO PARTITA & FLUSSO STAGE -------------------- */
+      async startGame() {
+        if (this.players.length === 0) {
+          return this.showToast('Serve almeno 1 giocatore per iniziare!', 'warning');
+        }
+
+        this.players = this.players.map(p => ({
+          ...p, score: 0, streak: 0, fastHits: 0, buzzerBeaters: 0
+        }));
+
+        this.stages = this.buildTournamentStages();
+        this.currentStageIdx = 0;
+        this.currentQuestionIdx = 0;
+
+        document.getElementById('hud-room-code').textContent = this.roomCode;
+
+        if (this.mode === 'multiplayer') {
+          this.listenToIncomingActions();
+        }
+
+        await this.showStageIntro();
+      }
+
+      async showStageIntro() {
+        const stage = this.stages[this.currentStageIdx];
+        document.getElementById('intro-round-badge').textContent =
+          this.stages.length > 1 ? `MANCHE ${this.currentStageIdx + 1} DI ${this.stages.length}` : 'SFIDA SINGOLA';
+        document.getElementById('intro-round-icon').textContent = stage.icon;
+        document.getElementById('intro-round-title').textContent = stage.title;
+        document.getElementById('intro-round-desc').textContent = stage.desc;
+
+        this.switchView('view-round-intro');
+        await this.syncHostState('intro', { stageTitle: stage.title });
+      }
+
+      async beginCurrentStageQuestions() {
+        this.currentQuestionIdx = 0;
+        await this.loadNextQuestion();
+      }
+
+      listenToIncomingActions() {
+        if (this.unsubActions) this.unsubActions();
+        const col = collection(db, 'artifacts', appId, 'public', 'data', 'rooms', this.roomCode, 'actions');
+
+        this.unsubActions = onSnapshot(col, (snap) => {
+          snap.docChanges().forEach(change => {
+            if (change.type === 'added') {
+              const id = change.doc.id;
+              if (this.processedActionIds.has(id)) return;
+              this.processedActionIds.add(id);
+
+              const data = change.doc.data();
+              if (this.questionLocked) return;
+
+              if (data.type === 'guess' && this.activeQuestion?.type !== 'palmares') {
+                this.evaluateTextGuess(data.playerId, data.playerName, data.value);
+              } else if (data.type === 'vote' && this.activeQuestion?.type === 'palmares') {
+                this.registerPalmaresVote(data.playerId, data.playerName, data.value);
+              }
+            }
+          });
+        }, (err) => console.error('Actions listener error:', err));
+      }
+
+      async loadNextQuestion() {
+        const stage = this.stages[this.currentStageIdx];
+        if (this.currentQuestionIdx >= stage.questions.length) {
+          // Stage finito -> passa al prossimo stage o al podio finale
+          this.currentStageIdx++;
+          if (this.currentStageIdx >= this.stages.length) {
+            return this.endGamePodium();
+          }
+          return this.showStageIntro();
+        }
+
+        const q = stage.questions[this.currentQuestionIdx];
+        this.currentQuestionIdx++;
+        this.questionLocked = false;
+        this.clueIndex = 1;
+        this.palmaresVotes = {};
+
+        document.getElementById('hud-stage-label').textContent = stage.title.split(':')[0];
+        document.getElementById('hud-q-current').textContent = this.currentQuestionIdx;
+        document.getElementById('hud-q-total').textContent = stage.questions.length;
+        document.getElementById('live-attempts-feed').innerHTML = `<p class="text-slate-500 italic">In attesa dei partecipanti...</p>`;
+
+        // Nascondi tutte le sub-arene e mostra quella giusta
+        ['arena-mode-career', 'arena-mode-teammates', 'arena-mode-palmares', 'arena-mode-identikit'].forEach(id => {
+          document.getElementById(id).classList.add('hidden');
+        });
+
+        const localGuessBar = document.getElementById('local-guess-bar');
+        const localPalBar = document.getElementById('local-palmares-bar');
+        const nextClueBtn = document.getElementById('host-next-clue-btn');
+
+        localGuessBar.classList.add('hidden');
+        localPalBar.classList.add('hidden');
+        nextClueBtn.classList.remove('hidden');
+
+        this.switchView('view-host-game');
+        this.renderLeaderboard();
+
+        document.getElementById('wiki-loading-indicator').classList.remove('hidden');
+
+        if (q.type === 'career') {
+          const enriched = await fetchWikipediaPlayerFull(q.player);
+          this.activeQuestion = { ...q, player: enriched };
+          document.getElementById('hud-game-type').textContent = 'Carriera';
+          document.getElementById('arena-mode-career').classList.remove('hidden');
+          if (this.mode === 'local') {
+            localGuessBar.classList.remove('hidden');
+            this.populateLocalSelect('local-active-player-select');
+          }
+          this.renderCareerUI();
+          this.startCountdown(10);
+
+        } else if (q.type === 'teammates') {
+          const [photo1, photo2] = await Promise.all([
+            fetchWikiThumbnail(q.pair.p1Wiki, q.pair.p1),
+            fetchWikiThumbnail(q.pair.p2Wiki, q.pair.p2)
+          ]);
+          this.activeQuestion = { ...q, photo1, photo2 };
+          document.getElementById('hud-game-type').textContent = 'Compagni';
+          document.getElementById('arena-mode-teammates').classList.remove('hidden');
+          document.getElementById('tm-p1-photo').src = photo1;
+          document.getElementById('tm-p1-name').textContent = q.pair.p1;
+          document.getElementById('tm-p1-meta').textContent = q.pair.p1Meta;
+          document.getElementById('tm-p2-photo').src = photo2;
+          document.getElementById('tm-p2-name').textContent = q.pair.p2;
+          document.getElementById('tm-p2-meta').textContent = q.pair.p2Meta;
+          document.getElementById('tm-extra-hint').classList.add('hidden');
+          nextClueBtn.classList.add('hidden');
+
+          if (this.mode === 'local') {
+            localGuessBar.classList.remove('hidden');
+            this.populateLocalSelect('local-active-player-select');
+          }
+          document.getElementById('hud-points-available').textContent = '600';
+          this.startCountdown(18);
+
+        } else if (q.type === 'palmares') {
+          const [photo1, photo2] = await Promise.all([
+            fetchWikiThumbnail(q.p1.wikiTitle, q.p1.name),
+            fetchWikiThumbnail(q.p2.wikiTitle, q.p2.name)
+          ]);
+          this.activeQuestion = { ...q, photo1, photo2 };
+          document.getElementById('hud-game-type').textContent = 'Palmarès';
+          document.getElementById('arena-mode-palmares').classList.remove('hidden');
+          document.getElementById('palmares-category-title').textContent = q.category.question;
+          document.getElementById('pal-p1-photo').src = photo1;
+          document.getElementById('pal-p1-name').textContent = q.p1.name;
+          document.getElementById('pal-p1-count').classList.add('hidden');
+          document.getElementById('pal-p2-photo').src = photo2;
+          document.getElementById('pal-p2-name').textContent = q.p2.name;
+          document.getElementById('pal-p2-count').classList.add('hidden');
+          nextClueBtn.classList.add('hidden');
+
+          if (this.mode === 'local') {
+            localPalBar.classList.remove('hidden');
+            this.populateLocalSelect('local-palmares-player-select');
+          }
+          document.getElementById('hud-points-available').textContent = '400+';
+          this.startCountdown(12);
+
+        } else if (q.type === 'identikit') {
+          const enriched = await fetchWikipediaPlayerFull(q.player);
+          const clues = [
+            { label: "Ruolo & Altezza", value: `${enriched.role} • ${enriched.bio.height}` },
+            { label: "Data di Nascita & Nazionalità", value: `${enriched.bio.birthDate} • ${enriched.nation}` },
+            { label: "Bilancio in Nazionale", value: enriched.bio.nationalStats },
+            { label: "Settore Giovanile", value: enriched.bio.youth },
+            { label: "Stato Attuale / Ritiro", value: enriched.bio.status }
+          ];
+          this.activeQuestion = { ...q, player: enriched, clues };
+          document.getElementById('hud-game-type').textContent = 'Identikit x2';
+          document.getElementById('arena-mode-identikit').classList.remove('hidden');
+          if (this.mode === 'local') {
+            localGuessBar.classList.remove('hidden');
+            this.populateLocalSelect('local-active-player-select');
+          }
+          this.renderIdentikitUI();
+          this.startCountdown(8);
+        }
+
+        document.getElementById('wiki-loading-indicator').classList.add('hidden');
+        await this.syncHostState('playing');
+      }
+
+      populateLocalSelect(selectId) {
+        const el = document.getElementById(selectId);
+        if (el) {
+          el.innerHTML = this.players.map(p => `<option value="${p.id}">${this.escapeHtml(p.name)}</option>`).join('');
+        }
+      }
+
+      /* -------------------- RENDERING SPECIFICI PER GIOCO -------------------- */
+      renderCareerUI() {
+        const career = this.activeQuestion.player.career;
+        const visible = career.slice(0, this.clueIndex);
+        const tbody = document.getElementById('career-table-body');
+
+        tbody.innerHTML = visible.map((row, idx) => {
+          const isLatest = idx === visible.length - 1;
+          return `
+            <tr class="${isLatest ? 'career-row-enter bg-emerald-500/10' : 'hover:bg-slate-800/40'}">
+              <td class="py-3 px-3 font-mono text-xs sm:text-sm text-slate-400 whitespace-nowrap">${this.escapeHtml(row.years)}</td>
+              <td class="py-3 px-3 font-bold text-white flex items-center gap-2">
+                ${isLatest ? '<span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>' : ''}
+                <span>${this.escapeHtml(row.team)}</span>
+              </td>
+              <td class="py-3 px-3 text-right font-mono font-semibold text-slate-200">${this.escapeHtml(row.apps)}</td>
+              <td class="py-3 px-3 text-right font-mono font-bold text-amber-400">${this.escapeHtml(row.goals)}</td>
+            </tr>
+          `;
+        }).join('');
+
+        const rem = career.length - this.clueIndex;
+        const hintBox = document.getElementById('hidden-rows-hint');
+        if (rem > 0) {
+          hintBox.classList.remove('hidden');
+          document.getElementById('hidden-rows-count').textContent =
+            rem === 1 ? 'Manca 1 squadra alla fine della carriera...' : `Mancano ancora ${rem} squadre alla fine della carriera...`;
+        } else {
+          hintBox.classList.add('hidden');
+        }
+
+        const pts = this.calculateDynamicPoints(career.length, this.clueIndex, 1000, 200);
+        document.getElementById('hud-points-available').textContent = pts;
+      }
+
+      renderIdentikitUI() {
+        const clues = this.activeQuestion.clues;
+        const visible = clues.slice(0, this.clueIndex);
+        const listEl = document.getElementById('identikit-clues-list');
+
+        listEl.innerHTML = visible.map((c, idx) => {
+          const isLatest = idx === visible.length - 1;
+          return `
+            <div class="${isLatest ? 'career-row-enter bg-rose-500/10 border-rose-500/40' : 'bg-slate-950/80 border-slate-800'} border rounded-2xl p-4 flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider text-slate-400">${this.escapeHtml(c.label)}</span>
+              <span class="font-bold text-white text-sm sm:text-base text-right">${this.escapeHtml(c.value)}</span>
+            </div>
+          `;
+        }).join('');
+
+        const pts = this.calculateDynamicPoints(clues.length, this.clueIndex, 2000, 500);
+        document.getElementById('hud-points-available').textContent = pts;
+      }
+
+      calculateDynamicPoints(totalSteps, currentStep, maxPts, minPts) {
+        if (totalSteps <= 1) return maxPts;
+        const ratio = Math.max(0, totalSteps - currentStep) / (totalSteps - 1);
+        return Math.round(minPts + ratio * (maxPts - minPts));
+      }
+
+      /* -------------------- TIMER & AVANZAMENTO INDIZI -------------------- */
+      startCountdown(durationSec) {
+        this.stopTimer();
+        this.maxStepSeconds = durationSec;
+        this.secondsLeft = durationSec;
+        this.updateTimerBar();
+
+        this.timerInterval = setInterval(async () => {
+          if (this.questionLocked) return;
+
+          this.secondsLeft -= 1;
+          this.updateTimerBar();
+
+          if (this.secondsLeft <= 3 && this.secondsLeft > 0) {
+            window.soundManager.playTick(880, 0.08);
+          }
+
+          // Indizio extra a metà tempo per Compagni di Squadra
+          if (this.activeQuestion.type === 'teammates' && this.secondsLeft === 9) {
+            const hint = document.getElementById('tm-extra-hint');
+            hint.textContent = `Indizio periodo: ${this.activeQuestion.pair.yearsTogether}`;
+            hint.classList.remove('hidden');
+            window.soundManager.playNewRow();
+          }
+
+          if (this.secondsLeft <= 0) {
+            await this.handleStepTimeout();
+          }
+        }, 1000);
+      }
+
+      stopTimer() {
+        if (this.timerInterval) {
+          clearInterval(this.timerInterval);
+          this.timerInterval = null;
+        }
+      }
+
+      updateTimerBar() {
+        const badge = document.getElementById('timer-seconds-badge');
+        const bar = document.getElementById('timer-progress-bar');
+        badge.textContent = `${Math.max(0, this.secondsLeft)}s`;
+        const pct = (Math.max(0, this.secondsLeft) / (this.maxStepSeconds || 10)) * 100;
+        bar.style.width = `${pct}%`;
+
+        if (this.secondsLeft <= 3) {
+          badge.className = 'font-display text-2xl font-bold text-rose-400 w-9 text-right animate-pulse';
+          bar.className = 'h-full bg-gradient-to-r from-rose-500 to-amber-500 transition-all duration-200 ease-linear';
+        } else {
+          badge.className = 'font-display text-2xl font-bold text-emerald-400 w-9 text-right';
+          bar.className = 'h-full bg-gradient-to-r from-emerald-400 to-teal-500 transition-all duration-200 ease-linear';
+        }
+      }
+
+      async handleStepTimeout() {
+        const q = this.activeQuestion;
+        if (q.type === 'career') {
+          if (this.clueIndex < q.player.career.length) {
+            this.clueIndex++;
+            this.secondsLeft = 10;
+            window.soundManager.playNewRow();
+            this.renderCareerUI();
+            this.updateTimerBar();
+            await this.syncHostState('playing');
+          } else {
+            await this.revealQuestionResult(null);
+          }
+        } else if (q.type === 'identikit') {
+          if (this.clueIndex < q.clues.length) {
+            this.clueIndex++;
+            this.secondsLeft = 8;
+            window.soundManager.playNewRow();
+            this.renderIdentikitUI();
+            this.updateTimerBar();
+            await this.syncHostState('playing');
+          } else {
+            await this.revealQuestionResult(null);
+          }
+        } else if (q.type === 'palmares') {
+          await this.evaluatePalmaresOutcome();
+        } else {
+          await this.revealQuestionResult(null);
+        }
+      }
+
+      async forceNextClue() {
+        if (this.questionLocked) return;
+        await this.handleStepTimeout();
+      }
+
+      /* -------------------- VALUTAZIONE RISPOSTE E VOTI -------------------- */
+      submitLocalGuess() {
+        if (this.questionLocked) return;
+        const input = document.getElementById('local-guess-input');
+        const select = document.getElementById('local-active-player-select');
+        const guess = input.value.trim();
+        if (!guess) return;
+
+        const p = this.players.find(pl => pl.id === select.value);
+        input.value = '';
+        if (p) this.evaluateTextGuess(p.id, p.name, guess);
+      }
+
+      submitLocalPalmaresVote(choice) {
+        if (this.questionLocked) return;
+        const select = document.getElementById('local-palmares-player-select');
+        const p = this.players.find(pl => pl.id === select.value);
+        if (p) this.registerPalmaresVote(p.id, p.name, choice);
+      }
+
+      async evaluateTextGuess(playerId, playerName, guessText) {
+        if (this.questionLocked) return;
+        const q = this.activeQuestion;
+        let isCorrect = false;
+        let pointsEarned = 0;
+
+        if (q.type === 'career' || q.type === 'identikit') {
+          const full = normalizeStr(q.player.name);
+          const last = full.split(/\s+/).pop();
+          isCorrect = checkTextAnswer(guessText, [full, last, ...(q.player.aliases || [])]);
+          pointsEarned = q.type === 'career'
+            ? this.calculateDynamicPoints(q.player.career.length, this.clueIndex, 1000, 200)
+            : this.calculateDynamicPoints(q.clues.length, this.clueIndex, 2000, 500);
+        } else if (q.type === 'teammates') {
+          isCorrect = checkTextAnswer(guessText, [q.pair.sharedClub, ...(q.pair.aliases || [])]);
+          pointsEarned = 400 + Math.round((this.secondsLeft / 18) * 250);
+        }
+
+        const feedEl = document.getElementById('live-attempts-feed');
+        if (feedEl.querySelector('p.italic')) feedEl.innerHTML = '';
+
+        if (isCorrect) {
+          this.questionLocked = true;
+          this.stopTimer();
+          window.soundManager.playGoalCheer();
+
+          const isFirstClue = this.clueIndex === 1;
+          const isBuzzer = this.secondsLeft <= 3;
+
+          this.players = this.players.map(p => {
+            if (p.id !== playerId) return p;
+            return {
+              ...p,
+              score: p.score + pointsEarned,
+              fastHits: p.fastHits + (isFirstClue ? 1 : 0),
+              buzzerBeaters: p.buzzerBeaters + (isBuzzer ? 1 : 0)
+            };
+          });
+
+          const item = document.createElement('div');
+          item.className = 'p-2.5 rounded-xl bg-emerald-500/20 border border-emerald-500/50 text-emerald-300 font-bold flex items-center justify-between';
+          item.innerHTML = `<span><i class="fa-solid fa-check-circle mr-1"></i> ${this.escapeHtml(playerName)}: "${this.escapeHtml(guessText)}"</span><span>+${pointsEarned}</span>`;
+          feedEl.prepend(item);
+
+          await this.revealQuestionResult({ id: playerId, name: playerName, points: pointsEarned });
+        } else {
+          window.soundManager.playWrong();
+          const item = document.createElement('div');
+          item.className = 'p-2 rounded-xl bg-rose-950/50 border border-rose-900/50 text-rose-300 flex items-center justify-between';
+          item.innerHTML = `<span><i class="fa-solid fa-xmark mr-1"></i> <strong>${this.escapeHtml(playerName)}</strong>: ${this.escapeHtml(guessText)}</span><span class="text-[10px] uppercase opacity-75">Errato</span>`;
+          feedEl.prepend(item);
+        }
+      }
+
+      async registerPalmaresVote(playerId, playerName, choice) {
+        if (this.questionLocked || this.palmaresVotes[playerId]) return;
+        this.palmaresVotes[playerId] = choice;
+        window.soundManager.playTick(660, 0.06);
+
+        const feedEl = document.getElementById('live-attempts-feed');
+        if (feedEl.querySelector('p.italic')) feedEl.innerHTML = '';
+        const item = document.createElement('div');
+        item.className = 'p-2 rounded-xl bg-slate-800 border border-slate-700 text-slate-200 flex items-center justify-between';
+        item.innerHTML = `<span><i class="fa-solid fa-check text-emerald-400 mr-1"></i> <strong>${this.escapeHtml(playerName)}</strong> ha votato!</span><span class="text-[10px] text-amber-400 font-bold">BLOCCATO</span>`;
+        feedEl.prepend(item);
+
+        // Se tutti hanno votato, chiudi subito la domanda!
+        if (Object.keys(this.palmaresVotes).length >= this.players.length) {
+          await this.evaluatePalmaresOutcome();
+        }
+      }
+
+      async evaluatePalmaresOutcome() {
+        if (this.questionLocked) return;
+        this.questionLocked = true;
+        this.stopTimer();
+
+        const q = this.activeQuestion;
+        const valA = q.p1.palmares[q.category.key] || 0;
+        const valB = q.p2.palmares[q.category.key] || 0;
+        const correctChoice = valA > valB ? 'A' : (valB > valA ? 'B' : 'TIE');
+
+        document.getElementById('pal-p1-count').textContent = `${valA} Trofei`;
+        document.getElementById('pal-p1-count').classList.remove('hidden');
+        document.getElementById('pal-p2-count').textContent = `${valB} Trofei`;
+        document.getElementById('pal-p2-count').classList.remove('hidden');
+
+        let winnersCount = 0;
+        this.players = this.players.map(p => {
+          const vote = this.palmaresVotes[p.id];
+          if (vote === correctChoice) {
+            winnersCount++;
+            const newStreak = (p.streak || 0) + 1;
+            const gained = 300 + (newStreak * 100);
+            return { ...p, score: p.score + gained, streak: newStreak };
+          }
+          return { ...p, streak: 0 };
+        });
+
+        if (winnersCount > 0) window.soundManager.playGoalCheer();
+        else window.soundManager.playWrong();
+
+        const winnerLabel = correctChoice === 'A' ? q.p1.name : (correctChoice === 'B' ? q.p2.name : 'Pareggio');
+        await this.revealQuestionResult({
+          customHeadline: `Risposta esatta: ${winnerLabel} (${valA} vs ${valB}) — ${winnersCount} indovinati!`
+        });
+      }
+
+      /* -------------------- SVELAMENTO SOLUZIONE -------------------- */
+      async revealQuestionResult(winnerInfo) {
+        this.questionLocked = true;
+        this.stopTimer();
+
+        const q = this.activeQuestion;
+        const banner = document.getElementById('reveal-header-banner');
+        const badge = document.getElementById('reveal-status-badge');
+        const headline = document.getElementById('reveal-winner-headline');
+        const careerWrapper = document.getElementById('reveal-career-wrapper');
+
+        if (winnerInfo?.customHeadline) {
+          banner.className = 'p-6 bg-gradient-to-r from-amber-600 to-orange-600 text-center';
+          badge.textContent = 'Verdetto Palmarès Wikipedia';
+          headline.textContent = winnerInfo.customHeadline;
+        } else if (winnerInfo) {
+          banner.className = 'p-6 bg-gradient-to-r from-emerald-600 to-teal-700 text-center';
+          badge.textContent = 'Risposta Esatta!';
+          headline.textContent = `${winnerInfo.name} ha indovinato (+${winnerInfo.points} pt)!`;
+        } else {
+          banner.className = 'p-6 bg-gradient-to-r from-slate-800 to-slate-700 text-center';
+          badge.textContent = 'Tempo Scaduto';
+          headline.textContent = 'Nessuno ha indovinato in tempo!';
+        }
+
+        let revealedName = '';
+
+        if (q.type === 'career' || q.type === 'identikit') {
+          revealedName = q.player.name;
+          document.getElementById('reveal-player-photo').src = q.player.photoUrl;
+          document.getElementById('reveal-player-meta').textContent = `${q.player.role} • ${q.player.nation} (${q.player.bio.birthDate})`;
+          document.getElementById('reveal-player-fullname').textContent = q.player.name;
+          document.getElementById('reveal-extra-summary').textContent = `${q.player.bio.nationalStats} • ${q.player.bio.status}`;
+          document.getElementById('reveal-wiki-link').href = q.player.wikiUrl;
+
+          careerWrapper.classList.remove('hidden');
+          document.getElementById('reveal-full-career-body').innerHTML = q.player.career.map(r => `
+            <tr>
+              <td class="py-2 px-3 font-mono text-slate-400 whitespace-nowrap">${this.escapeHtml(r.years)}</td>
+              <td class="py-2 px-3 font-semibold text-white">${this.escapeHtml(r.team)}</td>
+              <td class="py-2 px-3 text-right font-mono text-slate-300">${this.escapeHtml(r.apps)}</td>
+              <td class="py-2 px-3 text-right font-mono font-bold text-amber-400">${this.escapeHtml(r.goals)}</td>
+            </tr>
+          `).join('');
+
+        } else if (q.type === 'teammates') {
+          revealedName = q.pair.sharedClub;
+          document.getElementById('reveal-player-photo').src = q.photo1;
+          document.getElementById('reveal-player-meta').textContent = `${q.pair.p1} & ${q.pair.p2}`;
+          document.getElementById('reveal-player-fullname').textContent = q.pair.sharedClub;
+          document.getElementById('reveal-extra-summary').textContent = q.pair.yearsTogether;
+          document.getElementById('reveal-wiki-link').href = `https://it.wikipedia.org/wiki/${encodeURIComponent(q.pair.p1Wiki)}`;
+          careerWrapper.classList.add('hidden');
+
+        } else if (q.type === 'palmares') {
+          const valA = q.p1.palmares[q.category.key] || 0;
+          const valB = q.p2.palmares[q.category.key] || 0;
+          revealedName = `${q.p1.name} (${valA}) vs ${q.p2.name} (${valB})`;
+          document.getElementById('reveal-player-photo').src = valA >= valB ? q.photo1 : q.photo2;
+          document.getElementById('reveal-player-meta').textContent = q.category.question;
+          document.getElementById('reveal-player-fullname').textContent = revealedName;
+          document.getElementById('reveal-extra-summary').textContent = 'Dati verificati dal palmarès ufficiale Wikipedia.';
+          document.getElementById('reveal-wiki-link').href = `https://it.wikipedia.org/wiki/${encodeURIComponent(q.p1.wikiTitle)}`;
+          careerWrapper.classList.add('hidden');
+        }
+
+        const stage = this.stages[this.currentStageIdx];
+        const isLastQOfStage = this.currentQuestionIdx >= stage.questions.length;
+        const isLastStage = this.currentStageIdx >= this.stages.length - 1;
+
+        const btnSpan = document.getElementById('next-round-btn').querySelector('span');
+        if (isLastQOfStage && isLastStage) {
+          btnSpan.textContent = 'Vedi Podio Finale & Medaglie';
+        } else if (isLastQOfStage) {
+          btnSpan.textContent = 'Passa al Prossimo Round';
+        } else {
+          btnSpan.textContent = 'Prossima Domanda';
+        }
+
+        this.switchView('view-round-reveal');
+        await this.syncHostState('reveal', {
+          revealHeadline: headline.textContent,
+          revealedName
+        });
+      }
+
+      async advanceAfterReveal() {
+        await this.loadNextQuestion();
+      }
+
+      async syncHostState(status, extra = {}) {
+        if (this.mode !== 'multiplayer' || !db) return;
+        try {
+          const roomRef = doc(db, 'artifacts', appId, 'public', 'data', 'rooms', this.roomCode);
+          const q = this.activeQuestion;
+          let latestClue = '';
+
+          if (q?.type === 'career') {
+            const r = q.player.career[this.clueIndex - 1];
+            if (r) latestClue = `${r.years} • ${r.team} (${r.apps} pres., ${r.goals} gol)`;
+          } else if (q?.type === 'identikit') {
+            const c = q.clues[this.clueIndex - 1];
+            if (c) latestClue = `${c.label}: ${c.value}`;
+          } else if (q?.type === 'teammates') {
+            latestClue = `${q.pair.p1} & ${q.pair.p2}`;
+          } else if (q?.type === 'palmares') {
+            latestClue = q.category.question;
+          }
+
+          await updateDoc(roomRef, {
+            status,
+            gameType: q?.type || 'career',
+            stageTitle: this.stages[this.currentStageIdx]?.title || '',
+            questionId: this.currentStageIdx * 100 + this.currentQuestionIdx,
+            players: this.players,
+            latestClue,
+            optionA: q?.p1?.name || '',
+            optionB: q?.p2?.name || '',
+            ...extra
+          });
+        } catch (err) {
+          console.error('Sync Firestore error:', err);
+        }
+      }
+
+      renderLeaderboard() {
+        const sorted = [...this.players].sort((a, b) => b.score - a.score);
+        document.getElementById('live-leaderboard').innerHTML = sorted.map((p, idx) => {
+          const medal = idx === 0 ? '🥇' : idx === 1 ? '🥈' : idx === 2 ? '🥉' : `#${idx + 1}`;
+          return `
+            <div class="flex items-center justify-between p-3 rounded-2xl ${idx === 0 ? 'bg-amber-500/10 border border-amber-500/30' : 'bg-slate-950/70 border border-slate-800/80'}">
+              <div class="flex items-center gap-2.5">
+                <span class="text-sm font-bold w-6 text-center">${medal}</span>
+                <span class="font-semibold text-sm text-white">${this.escapeHtml(p.name)}</span>
+                ${p.streak >= 2 ? `<span class="text-[10px] px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 font-bold">🔥${p.streak}</span>` : ''}
+              </div>
+              <span class="font-display text-lg font-bold text-emerald-400">${p.score} pt</span>
+            </div>
+          `;
+        }).join('');
+      }
+
+      /* -------------------- PODIO FINALE CON MEDAGLIE -------------------- */
+      async endGamePodium() {
+        window.soundManager.playGoalCheer();
+        const sorted = [...this.players].sort((a, b) => b.score - a.score);
+        const mvp = sorted[0];
+        const encyclo = [...this.players].sort((a, b) => (b.fastHits || 0) - (a.fastHits || 0))[0];
+        const buzzer = [...this.players].sort((a, b) => (b.buzzerBeaters || 0) - (a.buzzerBeaters || 0))[0];
+
+        document.getElementById('special-awards-grid').innerHTML = `
+          <div class="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/30">
+            <div class="text-xs font-bold uppercase text-amber-400 mb-1">👑 MVP della Serata</div>
+            <div class="font-bold text-white text-base">${this.escapeHtml(mvp?.name || '-')}</div>
+            <div class="text-[11px] text-slate-400">Vincitore assoluto del Torneo</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/30">
+            <div class="text-xs font-bold uppercase text-emerald-400 mb-1">🧠 Enciclopedia Vivente</div>
+            <div class="font-bold text-white text-base">${this.escapeHtml(encyclo?.name || '-')}</div>
+            <div class="text-[11px] text-slate-400">Indovinato al primo indizio (${encyclo?.fastHits || 0}x)</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-sky-500/10 border border-sky-500/30">
+            <div class="text-xs font-bold uppercase text-sky-400 mb-1">⏱️ Zona Cesarini</div>
+            <div class="font-bold text-white text-base">${this.escapeHtml(buzzer?.name || '-')}</div>
+            <div class="text-[11px] text-slate-400">Risposte negli ultimi 3 secondi (${buzzer?.buzzerBeaters || 0}x)</div>
+          </div>
+        `;
+
+        document.getElementById('final-leaderboard-list').innerHTML = sorted.map((p, idx) => {
+          const isFirst = idx === 0;
+          return `
+            <div class="flex items-center justify-between p-4 rounded-2xl ${isFirst ? 'bg-gradient-to-r from-amber-500/20 to-yellow-600/10 border-2 border-amber-400' : 'bg-slate-950 border border-slate-800'}">
+              <div class="flex items-center gap-3">
+                <span class="font-display text-2xl font-bold ${isFirst ? 'text-amber-400' : 'text-slate-400'} w-8">#${idx + 1}</span>
+                <div>
+                  <div class="font-bold text-white text-base">${this.escapeHtml(p.name)}</div>
+                  ${isFirst ? '<div class="text-[11px] uppercase tracking-wider text-amber-400 font-bold">Campione del Torneo Wikipedia</div>' : ''}
+                </div>
+              </div>
+              <div class="font-display text-2xl font-bold text-emerald-400">${p.score} pt</div>
+            </div>
+          `;
+        }).join('');
+
+        this.switchView('view-final-podium');
+        await this.syncHostState('finished');
+      }
+
+      shuffleArray(arr) {
+        const copy = [...arr];
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+      }
+
+      escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+    }
+
+    window.app = new CarrieraTorneoApp();
+
+    window.addEventListener('DOMContentLoaded', async () => {
+      await initFirebase();
+      const params = new URLSearchParams(window.location.search);
+      const roomParam = params.get('room');
+      if (roomParam) {
+        const roomInput = document.getElementById('join-room-code');
+        if (roomInput) {
+          roomInput.value = roomParam.toUpperCase();
+          document.getElementById('join-nickname')?.focus();
+          window.app.showToast(`Codice stanza ${roomParam.toUpperCase()} precompilato! Inserisci il tuo nickname.`, 'info');
+        }
+      }
+    });
+  </script>
+</body>
+</html>

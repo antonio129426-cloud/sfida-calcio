@@ -443,17 +443,36 @@ function nextPlayer(side){
   const sd = S.sides[side]; const p = sd.players.length ? sd.players[sd.rot % sd.players.length] : null; sd.rot++; return p;
 }
 function tf(){ return S.cfg.tempo === 'lento' ? 1.6 : 1; }
-function setDL(sec, fn, always){
+/* quiet = scadenza che non conta come «azione» per il tasto Indietro (fine lettura, indizio automatico) */
+function setDL(sec, fn, always, quiet){
   clearDL();
   if (S.cfg.tempo === 'off' && !always) return;
   const ms = sec * 1000 * tf();
   S.dl = {end: Date.now() + ms, tot: ms};
-  timer = setTimeout(() => { timer = null; S.dl = null; fn(); sync(); }, ms);
+  timer = setTimeout(() => { timer = null; S.dl = null; if (quiet) fn(); else record(fn); sync(); }, ms);
+}
+/* ---- «Indietro»: il conduttore annulla l'ultima azione (sua, di un giocatore o di un tempo scaduto) ---- */
+let HIST = [];
+const stateStr = () => JSON.stringify({S, H}, (k, x) => (k === 'now' || k === 'dl' || k === 'msg' || typeof x === 'function' || (k === 'd' && x && x.mech)) ? undefined : x);
+function record(fn){
+  if (!S || ROLE === 'client') return fn();
+  const before = stateStr(); fn();
+  if (S && stateStr() !== before) { HIST.push(before); if (HIST.length > 60) HIST.shift(); }
+}
+function undo(){
+  if (!HIST.length || !S || ROLE === 'client') return;
+  const o = JSON.parse(HIST.pop()), pl = S.players, sp = S.sides.map(x => x.players);
+  clearDL();
+  S = o.S; S.players = pl; S.sides.forEach((x, i) => { x.players = sp[i]; });
+  H = o.H; if (H && H.m) H.m.d = M[H.m.id];
+  if (S.phase === 'play' && S.m && S.m.v && mech().rearm) mech().rearm();
+  msg('↩ Indietro di un passo', 'info');
 }
 function clearDL(){ if (timer) clearTimeout(timer); timer = null; if (S) S.dl = null; }
 const mech = () => MECH[H.m.d.mech];
 
 function newGame(){
+  HIST = [];
   const ids = shuffle(PLAYABLE.filter(k => (S.cfg.nuove || M[k].tag !== 'Novita') && enough(k))).slice(0, S.cfg.n);
   const first = ids.includes('secche') ? ['secche'] : [], last = ids.includes('dinne') ? ['dinne'] : [];
   S.order = [...first, ...ids.filter(k => k !== 'secche' && k !== 'dinne'), ...last];
@@ -486,6 +505,10 @@ function finale(){
 }
 
 const MECH = {};
+/* Prenotazione: prima tutti leggono (prenotazioni chiuse), poi chi si prenota ha poco tempo per rispondere,
+   così prenotarsi «al buio» per leggere con calma non conviene più. */
+const RISPOSTA_SEC = {testo:12, opzioni:6};
+function readSec(v){ const t = v.prog ? v.clues[0] : v.q + ' ' + (v.opts || []).join(' '); return Math.min(7, Math.max(2.5, 1.2 + t.length * 0.04)); }
 /* ----- A PRENOTAZIONE (domande secche, dettaglio, identikit, carriera, intruso, filo rosso) ----- */
 MECH.buzz = {
   begin(){ const d = H.m.d; H.items = pick(d.src(), d.n, d.key || H.m.id); H.i = -1; this.next(); },
@@ -503,17 +526,25 @@ MECH.buzz = {
       if (d.opts) v.opts = it.o;
       if (d.filo) v.q = it.q; v.filo = !!d.filo;
     }
-    S.m.v = v; this.arm();
+    S.m.v = v; this.startRead();
   },
+  startRead(){
+    const v = S.m.v; v.read = true;
+    setDL(readSec(v), () => { v.read = false; this.arm(); }, true, true);
+    if (S.dl) S.dl.kind = 'read';
+  },
+  armAnswer(side){ setDL(H.m.d.opts ? RISPOSTA_SEC.opzioni : RISPOSTA_SEC.testo, () => this.wrong(side, 'Tempo scaduto')); },
+  rearm(){ const v = S.m.v; if (v.kind !== 'buzz' || v.reveal) return; if (v.read) this.startRead(); else if (v.buzz !== null) this.armAnswer(v.buzz); else this.arm(); },
   arm(){
     const v = S.m.v, d = H.m.d;
     if (d.prog) {
-      if (v.clues.length < v.tot) setDL(7, () => this.clue());
+      if (v.clues.length < v.tot) setDL(7, () => this.clue(), false, true);
       else setDL(10, () => this.reveal(null));
     } else setDL(v.locked[0] || v.locked[1] ? 15 : 25, () => this.reveal(null));
   },
   clue(){
     const v = S.m.v; if (!v || v.reveal || v.buzz !== null) return;
+    v.read = false;
     const all = H.items[H.i][H.m.d.prog];
     if (v.clues.length < all.length) { v.clues.push(all[v.clues.length]); v.pts = v.tot - v.clues.length + 1; this.arm(); }
     else this.reveal(null);
@@ -522,10 +553,10 @@ MECH.buzz = {
     const v = S.m.v; if (!v || v.reveal) return;
     const d = H.m.d, it = H.items[H.i];
     if (a.t === 'buzz') {
-      if (v.buzz !== null || v.locked[side]) return;
+      if (v.buzz !== null || v.locked[side] || v.read) return;
       v.buzz = side; v.who = nextPlayer(side);
       msg(`${sideName(side)} si prenota!`, 'buzz');
-      setDL(d.opts ? 12 : 20, () => this.wrong(side, 'Tempo scaduto'));
+      this.armAnswer(side);
       return;
     }
     if (v.buzz !== side) return;
@@ -589,9 +620,10 @@ MECH.turni = {
     if (d.input === 'opt') v.opts = it.o;
     if (d.input === 'spell') { v.pron = it.pron; v.letters = lettersOf(it.a); }
     if (d.input === 'order') { H.ev = shuffle(it.ev); v.ev = H.ev.map(e => e[0]); }
-    S.m.v = v;
-    setDL(d.sec || (d.input === 'spell' ? 40 : 30), () => this.act(side, {t:'timeout'}));
+    S.m.v = v; this.armQ();
   },
+  armQ(){ const v = S.m.v, d = H.m.d; setDL(d.sec || (d.input === 'spell' ? 40 : 30), () => this.act(v.side, {t:'timeout'})); },
+  rearm(){ const v = S.m.v; if (v.kind === 'turni' && !v.reveal) this.armQ(); },
   act(side, a){
     const v = S.m.v; if (!v) return;
     if (a.t === 'choose') return this.choose(side, a.cat);
@@ -629,8 +661,12 @@ MECH.lista = {
       turn:trailing(), misses:[0,0], out:[false,false], last:null, reveal:false};
     if (d.asta) { v.asta = {phase:'bid', bid:0, by:null, turn:v.turn, max:Math.min(H.slots.length, d.maxBid || 99), size:H.slots.length}; v.target = null; }
     v.who = nextPlayer(v.turn);
-    S.m.v = v; this.arm();
+    /* il tempo non parte da solo: prima si legge la richiesta, poi qualcuno preme «Via!» */
+    v.started = S.cfg.tempo === 'off';
+    S.m.v = v; if (v.started) this.arm(); else clearDL();
   },
+  go(){ const v = S.m.v; if (!v || v.kind !== 'lista' || v.started || v.reveal) return; v.started = true; msg('Via! Parte il tempo', 'info'); this.arm(); },
+  rearm(){ const v = S.m.v; if (v.kind === 'lista' && !v.reveal && v.started) this.arm(); },
   arm(){
     const v = S.m.v;
     if (v.asta && v.asta.phase === 'bid') return setDL(25, () => { if (v.asta.bid === 0) this.act(v.asta.turn, {t:'bid', n:1}); else this.act(v.asta.turn, {t:'fold'}); });
@@ -638,6 +674,7 @@ MECH.lista = {
   },
   act(side, a){
     const v = S.m.v; if (!v || v.kind !== 'lista' || v.reveal) return;
+    if (!v.started) { if (a.t === 'go') this.go(); return; }
     if (v.asta && v.asta.phase === 'bid') {
       const A = v.asta; if (A.turn !== side) return;
       if (a.t === 'bid') { const n = Math.floor(+a.n); if (!(n > A.bid && n <= A.max)) return;
@@ -701,7 +738,7 @@ MECH.turni.nextItem = MECH.turni.next;
 /* azioni dei giocatori (arrivano dalla tastiera locale o dalla rete) */
 function act(side, a){
   if (!S || S.phase !== 'play' || (side !== 0 && side !== 1)) return;
-  mech().act(side, a); sync();
+  record(() => mech().act(side, a)); sync();
 }
 /* VAR: il conduttore convalida una risposta che la correzione automatica ha scartato */
 function varOk(k){
@@ -718,7 +755,13 @@ function varOk(k){
 /* comandi del conduttore */
 function ctl(a){
   if (!S) return;
+  if (a.t === 'undo') { undo(); sync(); return; }
+  record(() => ctlDo(a));
+  sync();
+}
+function ctlDo(a){
   switch (a.t) {
+    case 'go': if (S.phase === 'play' && H.m.d.mech === 'lista') MECH.lista.go(); break;
     case 'begin': if (S.phase === 'mintro') { S.phase = 'play'; mech().begin(); } break;
     case 'next':
       if (S.phase === 'mend') nextManche();
@@ -731,7 +774,6 @@ function ctl(a){
     case 'end': clearDL(); finale(); break;
     case 'again': newGame(); break;
   }
-  sync();
 }
 
 /* ---------------- rete ---------------- */
@@ -856,6 +898,7 @@ function render(){
   const af = document.querySelector('[data-autofocus]'); if (af && (!keep || !document.getElementById(keep.id))) af.focus();
   if (S && S.msg && S.msg.id !== lastMsgId) { lastMsgId = S.msg.id; showToast(S.msg); }
   tick();
+  if (aggPronto) applicaAggiornamento();
 }
 function showToast(m){
   const t = document.getElementById('toast'); t.innerHTML = `<div class="${m.kind}">${esc(m.text)}</div>`; beep(m.kind);
@@ -869,7 +912,7 @@ function tick(){
   const end = S.dl.end + (ROLE === 'client' ? clockOffset : 0);
   const left = Math.max(0, end - Date.now());
   bar.style.width = (100 * left / S.dl.tot) + '%';
-  bar.style.background = left < 5000 ? '#ff6b6b' : '';
+  bar.style.background = S.dl.kind === 'read' ? 'linear-gradient(90deg,#3d86ff,#9cc2ff)' : left < 5000 ? '#ff6b6b' : '';
 }
 setInterval(tick, 200);
 
@@ -897,7 +940,8 @@ function vHome(){
 function vRules(){
   const cards = PLAYABLE.map(k => `<div class="card"><div class="row" style="justify-content:space-between;flex-wrap:nowrap"><b class="mt"><span class="mi">${ICON[k] || '⚽'}</span>${esc(M[k].t)}</b><span class="tag ${M[k].tag}">${TAGNAME[M[k].tag]}</span></div><p class="mut" style="margin:8px 0 0">${esc(M[k].r)}</p><p class="pts small" style="margin:6px 0 0">Punti: ${esc(M[k].p)}</p></div>`).join('');
   return h`<div class="wrap"><h1 class="logo sm">Le <span>manche</span></h1>
-  <div class="card"><p style="margin:0">Ogni partita estrae a caso alcune manche: le domande secche aprono, il «Dinne 20» chiude. Le domande già uscite non tornano finché l'archivio non è finito. Le risposte scritte vengono corrette in automatico (gli errori di battitura piccoli si perdonano). Il conduttore ha il <b>VAR</b> per correggere i punteggi.</p></div>
+  <div class="card"><p style="margin:0">Ogni partita estrae a caso alcune manche: le domande secche aprono, il «Dinne 20» chiude. Le domande già uscite non tornano finché l'archivio non è finito. Le risposte scritte vengono corrette in automatico (gli errori di battitura piccoli si perdonano). Il conduttore ha il <b>VAR</b> per correggere i punteggi.</p>
+  <p style="margin:8px 0 0">Nelle manche a prenotazione i pulsanti si sbloccano dopo qualche secondo di lettura (barra blu): chi si prenota ha poi poco tempo per rispondere, quindi prenotarsi senza aver letto non conviene. Negli elenchi (rigori, «Dinne 20», formazioni, titolari, asta) il tempo parte solo quando si preme <b>«Via!»</b>. Se qualcosa va storto, il conduttore preme <b>«↩ Indietro»</b> (o Ctrl+Z) e annulla l'ultima azione.</p></div>
   <div class="mlist">${cards}</div>
   <p class="center"><button class="btn y" onclick="VIEW='home';render()">← Indietro</button></p></div>`;
 }
@@ -987,14 +1031,16 @@ function vIntro(){
     <h2 class="intro-t">${esc(m.t)}</h2>
     <p class="intro-r">${esc(m.r)}</p>
     <p class="chip-pts">${esc(m.p || '')}</p>
-    ${isCtl() ? `<button class="btn y big" style="max-width:360px" onclick="ctl({t:'begin'})" data-autofocus>Inizia la manche</button>` : '<p class="mut">Il conduttore sta per iniziare…</p>'}</div>`;
+    ${isCtl() ? `<button class="btn y big" style="max-width:360px" onclick="ctl({t:'begin'})" data-autofocus>Inizia la manche</button>` : '<p class="mut">Il conduttore sta per iniziare…</p>'}
+    ${undoBtn() ? `<p>${undoBtn()}</p>` : ''}</div>`;
 }
 function vMend(){
   const nx = S.order[S.mi+1];
   return `<div class="center"><div class="kicker">Fine manche</div><h2 class="intro-t" style="margin-top:4px">${esc(S.m.t)}</h2>
     ${bigScore()}
     <p class="mut">${nx ? 'Prossima: <b>' + (ICON[nx] || '') + ' ' + esc(M[nx].t) + '</b>' : 'Era l\'ultima manche!'}</p>
-    ${isCtl() ? `<button class="btn y big" style="max-width:360px" onclick="ctl({t:'next'})" data-autofocus>${nx ? 'Prossima manche' : 'Vai al verdetto'}</button>` : '<p class="mut">In attesa del conduttore…</p>'}</div>`;
+    ${isCtl() ? `<button class="btn y big" style="max-width:360px" onclick="ctl({t:'next'})" data-autofocus>${nx ? 'Prossima manche' : 'Vai al verdetto'}</button>` : '<p class="mut">In attesa del conduttore…</p>'}
+    ${undoBtn() ? `<p>${undoBtn()}</p>` : ''}</div>`;
 }
 function vOver(){
   const w = S.winner, sw = S.sides[w], gap = Math.abs(S.sides[0].score - S.sides[1].score);
@@ -1005,7 +1051,7 @@ function vOver(){
    ${bigScore()}
    <p class="mut">${line}</p>
    ${isCtl() ? `<div class="row" style="justify-content:center"><button class="btn y big" style="max-width:300px" onclick="ctl({t:'again'})">Rivincita</button>
-   <button class="btn" onclick="location.href=location.pathname">Torna al menu</button></div>` : '<p class="mut">Grazie di aver giocato!</p>'}</div>`;
+   <button class="btn" onclick="location.href=location.pathname">Torna al menu</button>${undoBtn()}</div>` : '<p class="mut">Grazie di aver giocato!</p>'}</div>`;
 }
 function vCtl(){
   if (!isCtl() || S.phase !== 'play') return '';
@@ -1014,9 +1060,10 @@ function vCtl(){
   const adj = i => `<span class="var"><b style="color:${i?'#ff9d9d':'#8fb8ff'}">${esc(S.sides[i].name)}</b><button class="btn sm" onclick="ctl({t:'adj',s:${i},d:-1})">−1</button><button class="btn sm" onclick="ctl({t:'adj',s:${i},d:1})">+1</button></span>`;
   return `<div class="ctl">${done ? `<button class="btn y" onclick="ctl({t:'next'})" id="avanti" data-autofocus>Avanti ▶</button>` : `<button class="btn" onclick="ctl({t:'skip'})">Salta / mostra risposta</button>`}
    ${prog && !done && v.buzz === null ? `<button class="btn" onclick="ctl({t:'clue'})">Prossimo indizio</button>` : ''}
-   ${varBtns(v)}<span class="mut small" style="align-self:center">VAR:</span>${adj(0)}${adj(1)}
+   ${undoBtn()}${varBtns(v)}<span class="mut small" style="align-self:center">VAR:</span>${adj(0)}${adj(1)}
    <button class="btn sm" onclick="if(confirm('Chiudere la partita e andare al verdetto?'))ctl({t:'end'})">Fine partita</button></div>`;
 }
+function undoBtn(){ return isCtl() && HIST.length ? `<button class="btn sm" onclick="ctl({t:'undo'})" title="Annulla l'ultima azione (anche Ctrl+Z)">↩ Indietro</button>` : ''; }
 function varBtns(v){
   if (v.kind === 'buzz' && v.reveal) return v.tries.map((t, k) => t.var ? '' : `<button class="btn sm" onclick="ctl({t:'var',k:${k}})">✓ «${esc(t.text)}» era giusta: +${t.pts} a ${esc(sideName(t.side))}</button>`).join('');
   if (v.kind === 'turni' && v.reveal && !v.reveal.ok && v.reveal.typed) return `<button class="btn sm" onclick="ctl({t:'var'})">✓ «${esc(v.reveal.given)}» era giusta${v.pts ? `: +${v.pts} a ${esc(sideName(v.side))}` : ''}</button>`;
@@ -1062,7 +1109,8 @@ function vBuzz(v){
     else if (canAct(v.buzz)) x += `<button class="btn" onclick="doAct(${v.buzz},{t:'pass'})">Passo</button>`;
   } else {
     const mine = [0,1].filter(s => canAct(s));
-    x += `<div class="buzzers ${mine.length===1?'one':''}">${mine.map(s => `<button class="buzzer s${s}" ${v.locked[s]?'disabled':''} onclick="doAct(${s},{t:'buzz'})">🔔 ${esc(sideName(s))}${ROLE==='local' ? `<small>tasto ${s?'L':'A'}</small>` : '<small>prenotati!</small>'}</button>`).join('')}</div>`;
+    if (v.read) x += `<p class="mut center small">📖 Leggete bene: le prenotazioni si aprono tra un attimo.</p>`;
+    x += `<div class="buzzers ${mine.length===1?'one':''}">${mine.map(s => `<button class="buzzer s${s}" ${v.locked[s] || v.read ?'disabled':''} onclick="doAct(${s},{t:'buzz'})">🔔 ${esc(sideName(s))}${v.read ? '<small>leggete…</small>' : ROLE==='local' ? `<small>tasto ${s?'L':'A'}</small>` : '<small>prenotati!</small>'}</button>`).join('')}</div>`;
     if (!mine.length) x += '<p class="mut center">Guardi la partita da conduttore.</p>';
   }
   return {html:x, active:v.buzz};
@@ -1106,6 +1154,12 @@ function vLista(v){
   const hideSlots = A && A.phase === 'bid';
   const grid = hideSlots ? '' : `<div class="slots">${v.slots.map(s => `<div class="slot ${s.f ? 'f' + s.f.side : s.miss ? 'miss' : ''}"><div class="l">${esc(s.label || '')}</div><div class="v">${s.f ? esc(s.f.a) : s.miss ? esc(s.miss) : '?'}</div></div>`).join('')}</div>`;
   if (hideSlots) x += `<p class="mut">In tutto sono <b>${A.size}</b>. Quanti ne sai dire? (offerta massima ${A.max})</p>`;
+  if (!v.started && !v.reveal) {
+    const go = isCtl() ? "ctl({t:'go'})" : (ME.side === 0 || ME.side === 1) ? `doAct(${ME.side},{t:'go'})` : '';
+    x += `<div class="ready center"><p>📖 Leggete con calma la richiesta: il tempo parte solo quando premete «Via!».</p>
+      ${go ? `<button class="btn y big" style="max-width:360px" onclick="${go}" data-autofocus>▶ Via! Parte il tempo</button>` : '<p class="mut">In attesa del via…</p>'}</div>`;
+    return {html: x + grid, active:null};
+  }
   if (A && A.phase === 'bid' && !v.reveal) {
     x += `<div class="who s${A.turn}">Tocca a ${esc(sideName(A.turn))}${v.who ? ' (' + esc(v.who) + ')' : ''}: rilancia o lascia</div>`;
     x += `<p>Offerta attuale: <b class="pts" style="font-size:22px">${A.bid || 'nessuna'}</b>${A.by !== null ? ' di ' + esc(sideName(A.by)) : ''}</p>`;
@@ -1166,6 +1220,7 @@ function vJoin(){
 
 /* tastiera: A e L come pulsanti in locale */
 document.addEventListener('keydown', e => {
+  if (isCtl() && S && (e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && e.target.tagName !== 'INPUT') { e.preventDefault(); ctl({t:'undo'}); return; }
   if (ROLE !== 'local' || !S || S.phase !== 'play') return;
   if (e.target.tagName === 'INPUT') return;
   const k = e.key.toLowerCase(), v = S.m.v;
@@ -1175,6 +1230,34 @@ document.addEventListener('keydown', e => {
 /* avvio */
 const qs = new URLSearchParams(location.search);
 if (qs.get('stanza')) startClient(qs.get('stanza')); else render();
+
+/* Aggiornamenti subito: GitHub Pages fa tenere i file al browser per 10 minuti.
+   All'apertura (e quando si torna sulla scheda) il gioco chiede al sito se index.html o domande.js sono cambiati:
+   se sì, il browser si tiene la copia nuova e la pagina si ricarica da sola, ma solo dalla schermata iniziale,
+   mai durante una partita o con una stanza online aperta. */
+var aggPronto = false;   /* var: render() la legge già prima di questa riga */
+async function controllaAggiornamenti(){
+  if (!/^https?:$/.test(location.protocol)) return;
+  try {
+    const firma = r => r.headers.get('etag') || r.headers.get('last-modified') || '';
+    for (const u of [location.href.split('#')[0], 'domande.js']) {
+      const vecchio = await fetch(u, {cache:'force-cache'});
+      const fresco = await fetch(u, {cache:'no-cache'});
+      if (!vecchio.ok || !fresco.ok) continue;
+      const a = firma(vecchio), b = firma(fresco);
+      if (a && b ? a !== b : (await vecchio.text()) !== (await fresco.text())) aggPronto = true;
+    }
+    applicaAggiornamento();
+  } catch(e) {}
+}
+function applicaAggiornamento(){
+  if (!aggPronto || ROLE !== null || VIEW !== 'home') return;
+  const ultimo = +sessionStorage.getItem('sc_agg') || 0;
+  if (Date.now() - ultimo < 60000) return;
+  sessionStorage.setItem('sc_agg', Date.now()); location.reload();
+}
+controllaAggiornamenti();
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') controllaAggiornamenti(); });
 </script>
 </body>
 </html>

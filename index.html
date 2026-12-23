@@ -66,6 +66,13 @@ input:focus{border-color:var(--y);box-shadow:0 0 0 3px #ffd23f33}
 .seg{display:flex;background:#04120acc;border-radius:12px;padding:4px;gap:4px;border:1px solid var(--line)}
 .seg button{flex:1;border:0;border-radius:9px;padding:9px 6px;background:transparent;color:var(--mut);font-weight:700;cursor:pointer;transition:background .15s,color .15s}
 .seg button:hover{color:var(--txt)}
+.pickm{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;margin:10px 0 14px}
+.pickm button{display:flex;align-items:center;gap:10px;text-align:left;min-height:52px;padding:8px 10px;border-radius:12px;border:2px solid #ffffff2a;background:#04120acc;color:var(--txt);font-weight:700;font-size:15px;cursor:pointer}
+.pickm button:hover{border-color:#ffffff66}
+.pickm button.on{border-color:#ffc400;background:#ffc40022}
+.pickm i{flex:none;width:30px;height:30px;display:grid;place-items:center;border-radius:50%;font-style:normal;font-size:17px}
+.pickm .on i{background:#ffc400;color:#231a00;font-weight:900}
+.pickm small{display:block;font-weight:500;font-size:12px;color:var(--mut)}
 .seg button.on{background:linear-gradient(180deg,#ffe36b,#ffc400);color:#231a00}
 .tag{display:inline-block;font-family:var(--fd);font-size:13px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;padding:4px 11px;border-radius:99px;background:#ffffff22;white-space:nowrap}
 .tag.Pastore{background:var(--y);color:#231a00}.tag.Torneo{background:#8ad7ff;color:#06263a}.tag.Novita{background:#c9a6ff;color:#20103a}
@@ -134,6 +141,13 @@ input:focus{border-color:var(--y);box-shadow:0 0 0 3px #ffd23f33}
 .buzzer small{display:block;font-family:var(--fb);font-style:normal;font-size:13px;font-weight:600;opacity:.85;text-transform:none}
 .buzzers.one{grid-template-columns:1fr}
 .answer{display:flex;gap:8px;margin-top:10px}
+.ist{display:flex;align-items:center;justify-content:center;gap:14px;margin:12px 0;font-size:30px}
+.ist-sq{flex:1;max-width:340px;text-align:center;padding:16px 10px;border-radius:16px;font-weight:800;font-size:28px;line-height:1.1;overflow-wrap:anywhere}
+.ist-sq small{display:block;font-size:12px;font-weight:600;opacity:.8;margin-bottom:6px}
+.ist-sq.s0{background:#1f5fd6;color:#fff}.ist-sq.s1{background:#c92f38;color:#fff}
+.ist-n{font-size:130px;font-weight:900;line-height:1.2;text-align:center;color:var(--y)}
+.ist-n.via{font-size:64px}
+.ist-ok{display:flex;justify-content:center;gap:24px;flex-wrap:wrap;margin-bottom:6px}
 .answer input{font-size:19px}
 .who{font-family:var(--fd);font-weight:800;font-size:22px;margin:8px 0;text-transform:uppercase;letter-spacing:.3px}
 .who.s0{color:#8fb8ff}.who.s1{color:#ff9d9d}
@@ -193,7 +207,7 @@ input:focus{border-color:var(--y);box-shadow:0 0 0 3px #ffd23f33}
 .mlist .card{margin:0;padding:16px}
 .banner{position:fixed;bottom:0;left:0;right:0;background:#a32525;padding:8px;text-align:center;font-weight:700;z-index:8}
 kbd{background:#ffffff22;border-radius:5px;padding:1px 7px;font-family:inherit;border-bottom:2px solid #0006}
-@media(max-width:640px){.slots{grid-template-columns:1fr 1fr;gap:6px}.slot{min-height:44px;padding:6px 8px}.answer input{min-width:0}.buzzer{font-size:22px;padding:20px 8px}.big-score .n{font-size:60px}}
+@media(max-width:640px){.ist{gap:8px}.ist-sq{font-size:20px}.ist-f{flex-direction:column}.slots{grid-template-columns:1fr 1fr;gap:6px}.slot{min-height:44px;padding:6px 8px}.answer input{min-width:0}.buzzer{font-size:22px;padding:20px 8px}.big-score .n{font-size:60px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -202,6 +216,7 @@ kbd{background:#ffffff22;border-radius:5px;padding:1px 7px;font-family:inherit;b
 <div id="toast"></div>
 <script>window.ERR_DOMANDE = ''; addEventListener('error', e => { if (/domande\.js/.test(e.filename || '')) window.ERR_DOMANDE = 'riga ' + e.lineno + ': ' + e.message; });</script>
 <script src="domande.js"></script>
+<script src="squadre.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <script>
 'use strict';
@@ -327,10 +342,10 @@ function beep(kind){
 /* ---------------- catalogo manche ---------------- */
 const M = {
   secche:    {t:'Domande secche', tag:'Pastore', mech:'buzz', n:8, pts:1, steal:true, src:()=>D.secche,
-              p:'1 punto a risposta · rubata: 1 punto · 8 domande (max 8)',
+              p:'1 punto a risposta, anche di rimbalzo · 8 domande (max 8)',
               r:'Domande secche a prenotazione: chi è più veloce si prenota e risponde. Se sbagli, l\'altra squadra può rispondere e prendersi il punto.'},
   dettaglio: {t:'Indovina il dettaglio', tag:'Pastore', mech:'buzz', n:5, pts:2, steal:true, src:()=>D.dettaglio,
-              p:'2 punti · rubata: 2 punti · 5 scene (max 10)',
+              p:'2 punti · di rimbalzo: 1 punto · 5 scene (max 10)',
               r:'Una scena famosa raccontata in poche parole: chi ne è il protagonista? A prenotazione. Se sbagli, l\'altra squadra può rispondere.'},
   identikit: {t:'Identikit', tag:'Pastore', mech:'buzz', n:2, prog:'clues', src:()=>D.identikit,
               p:'da 5 a 1 punto · 2 personaggi (max 10)',
@@ -362,27 +377,30 @@ const M = {
   sopra:     {t:'Sopra o sotto', tag:'Novita', mech:'turni', per:4, pts:1, input:'opt', src:()=>D.sopra,
               p:'1 punto · 4 a testa · niente rubate (max 4 a squadra)',
               r:'Due nomi, un numero: chi ne ha di più? Vale poco perché si può tirare a indovinare.'},
-  intruso:   {t:'L\'intruso', tag:'Novita', mech:'buzz', n:4, pts:2, stealPts:1, steal:true, opts:true, src:()=>D.intruso,
-              p:'2 punti · rubata: 1 punto · 4 domande (max 8)',
-              r:'Quattro nomi, uno non c\'entra. A prenotazione. Se sbagli, l\'altra squadra può scegliere tra le tre opzioni rimaste, ma la rubata vale solo 1 punto.'},
+  intruso:   {t:'L\'intruso', tag:'Novita', mech:'buzz', n:4, pts:2, steal:true, opts:true, src:()=>D.intruso,
+              p:'2 punti · di rimbalzo: 1 punto · 4 domande (max 8)',
+              r:'Quattro nomi, uno non c\'entra. A prenotazione. Se sbagli, l\'altra squadra può scegliere tra le tre opzioni rimaste, ma di rimbalzo vale solo 1 punto.'},
   filo:      {t:'Il filo rosso', tag:'Novita', mech:'buzz', n:3, pts:3, steal:true, filo:true, src:()=>D.filo,
-              p:'3 punti · rubata: 3 punti · 3 domande (max 9)',
+              p:'3 punti · di rimbalzo: 2 punti · 3 domande (max 9)',
               r:'Tre nomi: cosa li unisce? Scrivi il collegamento in poche parole. A prenotazione. In caso di dubbio decide il VAR del conduttore.'},
-  crono:     {t:'Cronologia', tag:'Novita', mech:'turni', per:2, pts:3, input:'order', sec:45, src:()=>D.crono,
+  crono:     {t:'Cronologia', tag:'Novita', mech:'turni', per:2, pts:3, input:'order', sec:45, mescola:true, src:()=>D.crono,
               p:'3 punti se l\'ordine è tutto giusto · 2 a testa · niente rubate (max 6 a squadra)',
-              r:'Quattro eventi da mettere in ordine, dal più vecchio al più recente. Basta un errore e la sequenza non vale.'},
+              r:'Quattro eventi da mettere in ordine, dal più vecchio al più recente: una volta sullo stesso tema, una volta mescolati tra coppe, scudetti, trasferimenti e altro. Basta un errore e la sequenza non vale.'},
   asta:      {t:'All\'asta', tag:'Novita', mech:'lista', n:1, asta:true, maxBid:12, src:()=>D.aste,
               p:'punti = offerta (max 12) · se fallisci, l\'altra squadra prende metà offerta',
               r:'Un elenco, un\'asta: «ne dico 5», «ne dico 7»… Comincia chi è sotto. Chi offre di più deve dirne almeno quanti ha promesso, con 3 errori in tutto al massimo. Se ce la fa prende tanti punti quanto l\'offerta; se fallisce, l\'altra squadra ne prende la metà (arrotondata per eccesso).'},
   dove:      {t:'Ma dove giocava?', tag:'Novita', mech:'buzz', n:5, pts:2, steal:true, src:()=>D.dove,
-              p:'2 punti · rubata: 2 punti · 5 domande (max 10)',
+              p:'2 punti · di rimbalzo: 1 punto · 5 domande (max 10)',
               r:'Un giocatore e una stagione: in quale squadra giocava? A prenotazione. Se sbagli, l\'altra squadra può rispondere. Omaggio al libro di Giuseppe Pastore.'},
+  istinto:   {t:'Istinto puro', tag:'Novita', mech:'istinto', n:5, pts:2, src:()=>(window.SQUADRE && SQUADRE.sq) || [],
+              p:'2 punti · di rimbalzo: 1 punto · 5 turni (max 10)',
+              r:'Al «3, 2, 1» ognuno dice d\'istinto una squadra (o una nazionale), tutti e due insieme. Poi ci si prenota: chi ha giocato in entrambe? Se sbagli, l\'altra squadra può rispondere. Se dite la stessa squadra è il bug del sistema: si rifà. Omaggio alle live di Cronache di Spogliatoio.'},
   spareggio: {t:'Spareggio', tag:'Pastore', mech:'buzz', n:1, pts:1, steal:true, special:true, key:'secche', src:()=>D.secche,
               p:'1 punto · si ripete finché qualcuno risponde giusto',
               r:'Parità! Una domanda secca a prenotazione: chi risponde giusto vince la partita.'}
 };
 const ICON = {secche:'⚡', dettaglio:'🎬', identikit:'🕵️', formazione:'📋', rigori:'🥅', dinne:'🗣️', carriera:'🧭', ncs:'🏙️', multipla:'🔢',
-  scrivi:'✍️', titolari:'👥', sopra:'↕️', intruso:'🚫', filo:'🧵', crono:'⏳', asta:'💰', dove:'📍', spareggio:'⚔️'};
+  scrivi:'✍️', titolari:'👥', sopra:'↕️', intruso:'🚫', filo:'🧵', crono:'⏳', asta:'💰', dove:'📍', istinto:'🧠', spareggio:'⚔️'};
 const TAGNAME = {Pastore:'Sfida Pastore', Torneo:'Sfida Pastore · Torneo', Novita:'Novità'};
 const PLAYABLE = Object.keys(M).filter(k => !M[k].special);
 
@@ -471,11 +489,83 @@ function undo(){
 function clearDL(){ if (timer) clearTimeout(timer); timer = null; if (S) S.dl = null; }
 const mech = () => MECH[H.m.d.mech];
 
+/* ---- estrazione delle manche ----
+   Più domande nuove restano a una manche, più è facile che esca: così le domande si ripetono meno.
+   Nessuna resta fuori per sempre: chi manca da troppe partite entra di diritto. */
+const leggi = k => { try { return JSON.parse(localStorage.getItem(k) || '{}'); } catch(e) { return {}; } };
+const SEMPRE_DIVERSE = 30;   /* Istinto puro e Cronologia mescolano gli elementi: contano come una manche molto ricca */
+/* domande mai uscite di una manche; null = combinazioni sempre diverse */
+function nuoveRimaste(k){
+  const d = M[k]; if (d.mech === 'istinto' || d.mescola) return null;
+  const u = leggi('sc_usate2'), conta = (a, key) => a.filter(x => !u[qid(key, x)]).length;
+  return d.cats ? Object.keys(D.ncs).reduce((t, c) => t + conta(D.ncs[c], 'ncs-' + c), 0) : conta(d.src(), d.key || k);
+}
+/* quante volte si può ancora giocare senza ripetere domande */
+function autonomia(k){
+  const n = nuoveRimaste(k), d = M[k]; if (n === null) return SEMPRE_DIVERSE;
+  return n / (d.cats ? d.per * 2 : d.n || d.per * 2 || 1);
+}
+function estraiManche(pool, n){
+  const salti = leggi('sc_salti'), limite = Math.ceil(2 * pool.length / n);
+  const out = shuffle(pool).filter(k => (salti[k] || 0) >= limite).sort((a, b) => salti[b] - salti[a]).slice(0, n);
+  const urna = pool.filter(k => !out.includes(k)).map(k => ({k, p:Math.min(SEMPRE_DIVERSE, Math.max(1, autonomia(k)))}));
+  while (out.length < n && urna.length) {
+    let r = Math.random() * urna.reduce((t, x) => t + x.p, 0), i = 0;
+    while (i < urna.length - 1 && (r -= urna[i].p) > 0) i++;
+    out.push(urna.splice(i, 1)[0].k);
+  }
+  return shuffle(out);
+}
+function segnaUscite(uscite, pool){
+  const salti = leggi('sc_salti');
+  pool.forEach(k => salti[k] = (salti[k] || 0) + 1); uscite.forEach(k => salti[k] = 0);
+  try { localStorage.setItem('sc_salti', JSON.stringify(salti)); } catch(e){}
+}
+/* ---- Cronologia: metà quartetti a tema (dal file), metà eventi diversi mescolati ----
+   Si preferiscono gli eventi usciti meno volte. fisso:1 su una domanda = i suoi eventi non si mescolano. */
+const TEMI = [/pallone d'oro/i, /champions|coppa dei campioni|décima/i, /coppa uefa|europa league|conference|coppa delle coppe|mitropa/i, /mondiale|berlino|maracan|mano de dios|corea/i, /europeo|finale di euro/i, /scudetto/i, /premier|liga\b|bundesliga|ligue/i, /passa |arriva|arrivano|torna /i, /\bct\b|allenatore|panchina/i, /inaugura|allianz|stadium/i, /nasce/i];
+const tema = t => { const i = TEMI.findIndex(r => r.test(t)); return i < 0 ? t : i; };
+function mescolaEventi(quanti, evita){
+  const usi = leggi('sc_eventi'), facili = S.cfg.liv === 'facili', visti = new Set(evita), ev = [];
+  D.crono.forEach((x, k) => { if (x.fisso || (facili && x.dif)) return; x.ev.forEach(e => { if (!visti.has(e[0])) { visti.add(e[0]); ev.push({e, k}); } }); });
+  const minimo = facili ? 4 : 2, arco = facili ? 99 : 30, out = [];
+  for (let q = 0; q < quanti; q++) {
+    let best = null;
+    for (let prova = 0; prova < 40 && !best; prova++) {
+      const lista = shuffle(ev).sort((a, b) => (usi[a.e[0]] || 0) - (usi[b.e[0]] || 0)), scelti = [lista[Math.min(prova, lista.length - 1)]];
+      for (const c of lista) {
+        if (scelti.length === 4) break;
+        const anni = [...scelti.map(x => x.e[1]), c.e[1]];
+        if (scelti.every(x => x.k !== c.k && tema(x.e[0]) !== tema(c.e[0]) && Math.abs(x.e[1] - c.e[1]) >= minimo) && Math.max(...anni) - Math.min(...anni) <= arco) scelti.push(c);
+      }
+      if (scelti.length === 4) best = scelti;
+    }
+    if (!best) break;
+    best.forEach(x => { usi[x.e[0]] = (usi[x.e[0]] || 0) + 1; ev.splice(ev.indexOf(x), 1); });
+    out.push({q:'Eventi mescolati: metti in ordine dal più vecchio al più recente', ev:best.map(x => x.e)});
+  }
+  try { localStorage.setItem('sc_eventi', JSON.stringify(usi)); } catch(e){}
+  return out;
+}
+/* i due quartetti a tema vanno uno per squadra, e così i due mescolati */
+function domandeCrono(){
+  const per = M.crono.per, misti = Math.floor(per / 2) * 2, tot = per * 2;
+  const temi = pick(D.crono, tot - misti, 'crono'), mix = mescolaEventi(misti, temi.flatMap(x => x.ev.map(e => e[0])));
+  return [...temi, ...mix, ...(mix.length < misti ? pick(D.crono, misti - mix.length, 'crono') : [])];
+}
+
 function newGame(){
   HIST = [];
-  const ids = shuffle(PLAYABLE.filter(k => (S.cfg.nuove || M[k].tag !== 'Novita') && enough(k))).slice(0, S.cfg.n);
-  const first = ids.includes('secche') ? ['secche'] : [], last = ids.includes('dinne') ? ['dinne'] : [];
-  S.order = [...first, ...ids.filter(k => k !== 'secche' && k !== 'dinne'), ...last];
+  if (S.cfg.modo === 'scelte' && S.cfg.scelte.length) {
+    S.order = [...S.cfg.scelte];
+    try { localStorage.setItem('sc_scelte', JSON.stringify(S.order)); } catch(e){}
+    segnaUscite(S.order, []);
+  } else {
+    const pool = PLAYABLE.filter(k => (S.cfg.nuove || M[k].tag !== 'Novita') && enough(k)), ids = estraiManche(pool, S.cfg.n);
+    const first = ids.includes('secche') ? ['secche'] : [], last = ids.includes('dinne') ? ['dinne'] : [];
+    S.order = [...first, ...ids.filter(k => k !== 'secche' && k !== 'dinne'), ...last];
+    segnaUscite(ids, pool);
+  }
   S.sides.forEach(s => { s.score = 0; s.rot = 0; });
   S.mi = 0; S.winner = null;
   startManche(S.order[0]);
@@ -510,6 +600,10 @@ const MECH = {};
 const RISPOSTA_SEC = {testo:12, opzioni:6};
 function readSec(v){ const t = v.prog ? v.clues[0] : v.q + ' ' + (v.opts || []).join(' '); return Math.min(7, Math.max(2.5, 1.2 + t.length * 0.04)); }
 /* ----- A PRENOTAZIONE (domande secche, dettaglio, identikit, carriera, intruso, filo rosso) ----- */
+/* di rimbalzo (l'altra squadra ha sbagliato) la domanda vale un punto in meno, ma mai meno di 1.
+   Identikit e Carriera (prog) no: lì il valore scende già con gli indizi */
+function rimbalzo(v, side){ if (!v.prog && !v.locked[1-side]) { v.pts = Math.max(1, v.pts - 1); } }
+const perPunti = v => v.prog ? '' : ` per ${v.pts} punt${v.pts === 1 ? 'o' : 'i'}`;
 MECH.buzz = {
   begin(){ const d = H.m.d; H.items = pick(d.src(), d.n, d.key || H.m.id); H.i = -1; this.next(); },
   next(){
@@ -577,8 +671,8 @@ MECH.buzz = {
     if (!v || v.reveal || v.buzz !== side) return;
     if (!passed && d.pen) addScore(side, -d.pen);
     v.locked[side] = true; v.buzz = null;
-    if (d.stealPts && !v.locked[1-side]) v.pts = d.stealPts;
-    msg(`${why}: ${sideName(side)} è fuori${v.locked[1-side] ? '' : ', tocca a ' + sideName(1-side)}`, passed ? 'info' : 'ko');
+    rimbalzo(v, side);
+    msg(`${why}: ${sideName(side)} è fuori${v.locked[1-side] ? '' : ', tocca a ' + sideName(1-side) + perPunti(v)}`, passed ? 'info' : 'ko');
     if (v.locked[0] && v.locked[1]) return this.reveal(null);
     this.arm();
   },
@@ -598,7 +692,7 @@ MECH.turni = {
   begin(){
     const d = H.m.d; H.q = []; H.qi = -1;
     if (d.cats) { H.first = trailing(); H.round = 0; S.m.v = {kind:'choose', side:H.first, cats:Object.keys(D.ncs), used:[]}; return; }
-    const items = pick(d.src(), d.per * 2, H.m.id), first = trailing();
+    const items = d.mescola ? domandeCrono() : pick(d.src(), d.per * 2, H.m.id), first = trailing();
     items.forEach((it, i) => H.q.push({side: i % 2 === 0 ? first : 1 - first, it}));
     this.next();
   },
@@ -735,6 +829,106 @@ MECH.lista = {
 };
 MECH.turni.nextItem = MECH.turni.next;
 
+/* ----- ISTINTO PURO: due squadre dette insieme, poi a prenotazione chi ha giocato in entrambe ----- */
+let ARCH = null;
+function archivio(){
+  if (ARCH) return ARCH;
+  const Q = window.SQUADRE, nomi = Q.sq.map(x => x[0]);
+  const g = Q.g.split('\n').map(r => { const k = r.lastIndexOf('|'), c = r.slice(k + 1), t = new Set(); for (let i = 0; i < c.length; i += 2) t.add(parseInt(c.substr(i, 2), 36)); return {a:r.slice(0, k), t}; });
+  (Q.agg || []).forEach(([a, ...sq]) => {
+    const t = sq.map(x => nomi.indexOf(x)).filter(i => i >= 0), gia = g.find(x => norm(x.a) === norm(a));
+    if (gia) t.forEach(i => gia.t.add(i)); else g.push({a, t:new Set(t)});
+  });
+  return ARCH = {nomi, g};
+}
+function trovaSquadra(txt){
+  const n = norm(txt); if (!n) return -1;
+  const sq = SQUADRE.sq, es = sq.findIndex(x => x.some(k => norm(k) === n));
+  if (es >= 0 || n.length < 5) return es;
+  const vic = sq.map((x, i) => i).filter(i => sq[i].some(k => norm(k).length >= 5 && lev(norm(k), n) <= 1));
+  return vic.length === 1 ? vic[0] : -1;
+}
+const inComune = (a, b) => archivio().g.filter(x => x.t.has(a) && x.t.has(b)).map(x => x.a);
+MECH.istinto = {
+  begin(){ H.i = -1; this.next(); },
+  next(){
+    H.i++; if (H.i >= H.m.d.n) return endManche();
+    H.sq = [null, null]; H.ok = [];
+    S.m.v = {kind:'istinto', i:H.i+1, n:H.m.d.n, pts:H.m.d.pts, fase:'via', nota:'', conta:3, pronta:[false,false], err:[false,false], sq:null, buzz:null, locked:[false,false], tries:[], last:null, reveal:null};
+    clearDL();
+  },
+  go(){ const v = S.m.v; if (!v || v.fase !== 'via' || v.reveal) return; v.fase = 'conta'; v.conta = 3; v.nota = ''; this.conta(); },
+  conta(){
+    const v = S.m.v;
+    clearDL();
+    timer = setTimeout(() => { timer = null; if (--v.conta > 0) this.conta(); else { v.fase = 'squadre'; this.armSq(); } sync(); }, 900);
+  },
+  armSq(){ setDL(15, () => this.tempoSq()); },
+  tempoSq(){
+    /* chi non ha detto niente se ne vede assegnare una tra le più note */
+    const v = S.m.v, note = shuffle(['Juventus','Inter','Milan','Roma','Lazio','Napoli','Fiorentina','Real Madrid','Barcellona','Chelsea','PSG']).map(x => trovaSquadra(x)).filter(i => i >= 0 && !H.sq.includes(i));
+    [0,1].forEach(s => { if (H.sq[s] === null) { H.sq[s] = note.pop(); v.pronta[s] = true; } });
+    msg('Troppo tardi: squadra assegnata a caso', 'info'); this.incrocia();
+  },
+  squadra(side, text){
+    const v = S.m.v; if (v.fase !== 'squadre' || v.pronta[side]) return;
+    const i = trovaSquadra(String(text || '').slice(0, 60));
+    v.err[side] = i < 0; if (i < 0) return msg(`${sideName(side)}: squadra non in archivio, dinne un'altra`, 'ko');
+    H.sq[side] = i; v.pronta[side] = true;
+    if (v.pronta[0] && v.pronta[1]) this.incrocia();
+  },
+  rifai(nota){ const v = S.m.v; clearDL(); H.sq = [null, null]; v.fase = 'via'; v.nota = nota; v.pronta = [false,false]; v.err = [false,false]; msg(nota, 'ko'); },
+  incrocia(){
+    const v = S.m.v, [a, b] = H.sq, nomi = archivio().nomi;
+    if (a === b) return this.rifai(`Bug del sistema! Avete detto tutti e due «${nomi[a]}»: si rifà`);
+    H.ok = inComune(a, b);
+    if (!H.ok.length) return this.rifai(`${nomi[a]} e ${nomi[b]}: in archivio non c'è nessuno in comune, si rifà`);
+    v.sq = [nomi[a], nomi[b]]; v.fase = 'gioca'; this.arm();
+  },
+  arm(){ const v = S.m.v; setDL(v.locked[0] || v.locked[1] ? 15 : 30, () => this.reveal(null)); },
+  armAnswer(side){ setDL(8, () => this.wrong(side, 'Tempo scaduto')); },
+  rearm(){
+    const v = S.m.v; if (v.kind !== 'istinto' || v.reveal) return;
+    if (v.fase === 'conta') this.conta(); else if (v.fase === 'squadre') this.armSq();
+    else if (v.fase === 'gioca') { if (v.buzz !== null) this.armAnswer(v.buzz); else this.arm(); }
+  },
+  act(side, a){
+    const v = S.m.v; if (!v || v.reveal) return;
+    if (a.t === 'go') return this.go();
+    if (a.t === 'squadra') return this.squadra(side, a.text);
+    if (v.fase !== 'gioca') return;
+    if (a.t === 'buzz') {
+      if (v.buzz !== null || v.locked[side]) return;
+      v.buzz = side; v.who = nextPlayer(side); msg(`${sideName(side)} si prenota!`, 'buzz'); return this.armAnswer(side);
+    }
+    if (v.buzz !== side) return;
+    if (a.t === 'pass') return this.wrong(side, 'Passa', true);
+    if (a.t !== 'ans') return;
+    const text = String(a.text || '').slice(0, 80), n = norm(text);
+    const nome = H.ok.find(x => norm(x) === n) || H.ok.find(x => isMatch(text, {a:x}));
+    v.last = {side, text, ok:!!nome};
+    if (nome) { addScore(side, v.pts); msg(`Giusto! +${v.pts} a ${sideName(side)}`, 'ok'); return this.reveal(side, nome); }
+    if (text.trim()) v.tries.push({side, text, pts:v.pts});
+    this.wrong(side, 'Sbagliato');
+  },
+  wrong(side, why, passed){
+    const v = S.m.v; if (!v || v.reveal || v.buzz !== side) return;
+    v.locked[side] = true; v.buzz = null; rimbalzo(v, side);
+    msg(`${why}: ${sideName(side)} è fuori${v.locked[1-side] ? '' : ', tocca a ' + sideName(1-side) + perPunti(v)}`, passed ? 'info' : 'ko');
+    if (v.locked[0] && v.locked[1]) return this.reveal(null);
+    this.arm();
+  },
+  reveal(by, nome){
+    clearDL(); const v = S.m.v; v.buzz = null;
+    const altri = H.ok.filter(x => x !== nome), top = altri.slice(0, 8);
+    v.reveal = nome ? {by, a:nome, n:altri.length ? 'Andavano bene anche: ' + top.join(', ') + (altri.length > 8 ? ` e altri ${altri.length - 8}` : '') : 'Era l\'unico in archivio!'}
+      : {by:null, a:top.slice(0, 3).join(', ') || 'Turno saltato', n:altri.length > 3 ? 'E anche: ' + top.slice(3).join(', ') + (altri.length > 8 ? ` e altri ${altri.length - 8}` : '') : ''};
+    if (by === null) msg(H.ok.length ? 'Nessuno ci è arrivato' : 'Turno saltato', 'info');
+  },
+  skip(){ const v = S.m.v; if (v && !v.reveal) this.reveal(null); },
+  done(){ return S.m.v && S.m.v.reveal; }
+};
+
 /* azioni dei giocatori (arrivano dalla tastiera locale o dalla rete) */
 function act(side, a){
   if (!S || S.phase !== 'play' || (side !== 0 && side !== 1)) return;
@@ -743,7 +937,7 @@ function act(side, a){
 /* VAR: il conduttore convalida una risposta che la correzione automatica ha scartato */
 function varOk(k){
   const v = S.m && S.m.v; if (!v || S.phase !== 'play') return;
-  if (v.kind === 'buzz' && v.reveal && v.tries[k] && !v.tries[k].var) {
+  if ((v.kind === 'buzz' || v.kind === 'istinto') && v.reveal && v.tries[k] && !v.tries[k].var) {
     const t = v.tries[k]; t.var = true; addScore(t.side, t.pts);
     msg(`VAR: «${t.text}» era giusta, +${t.pts} a ${sideName(t.side)}`, 'ok');
   }
@@ -761,7 +955,7 @@ function ctl(a){
 }
 function ctlDo(a){
   switch (a.t) {
-    case 'go': if (S.phase === 'play' && H.m.d.mech === 'lista') MECH.lista.go(); break;
+    case 'go': if (S.phase === 'play' && mech().go) mech().go(); break;
     case 'begin': if (S.phase === 'mintro') { S.phase = 'play'; mech().begin(); } break;
     case 'next':
       if (S.phase === 'mend') nextManche();
@@ -795,7 +989,7 @@ function inviteLink(){ return (isLocalPage() && SITO_PUBBLICO ? SITO_PUBBLICO : 
 function startHost(){
   if (!window.Peer) { alert('Non riesco a caricare il modulo online (PeerJS). Controlla la connessione a Internet.'); return; }
   ROLE = 'host'; roomCode = randCode(); netState = 'Creo la stanza…';
-  S = {phase:'lobby', cfg:{n:7, nuove:true, tempo:'normale', liv:'pastore'}, sides:[{name:'Squadra Azzurra', players:[], score:0, rot:0},{name:'Squadra Rossa', players:[], score:0, rot:0}],
+  S = {phase:'lobby', cfg:{n:7, nuove:true, tempo:'normale', liv:'pastore', modo:'caso', scelte:scelteSalvate()}, sides:[{name:'Squadra Azzurra', players:[], score:0, rot:0},{name:'Squadra Rossa', players:[], score:0, rot:0}],
        players:[], hostName:'Conduttore'};
   ME = {pid:'host', side:null};
   peer = new Peer(PREFIX + roomCode, {debug:1});
@@ -940,12 +1134,12 @@ function vHome(){
 function vRules(){
   const cards = PLAYABLE.map(k => `<div class="card"><div class="row" style="justify-content:space-between;flex-wrap:nowrap"><b class="mt"><span class="mi">${ICON[k] || '⚽'}</span>${esc(M[k].t)}</b><span class="tag ${M[k].tag}">${TAGNAME[M[k].tag]}</span></div><p class="mut" style="margin:8px 0 0">${esc(M[k].r)}</p><p class="pts small" style="margin:6px 0 0">Punti: ${esc(M[k].p)}</p></div>`).join('');
   return h`<div class="wrap"><h1 class="logo sm">Le <span>manche</span></h1>
-  <div class="card"><p style="margin:0">Ogni partita estrae a caso alcune manche: le domande secche aprono, il «Dinne 20» chiude. Le domande già uscite non tornano finché l'archivio non è finito. Le risposte scritte vengono corrette in automatico (gli errori di battitura piccoli si perdonano). Il conduttore ha il <b>VAR</b> per correggere i punteggi.</p>
-  <p style="margin:8px 0 0">Nelle manche a prenotazione i pulsanti si sbloccano dopo qualche secondo di lettura (barra blu): chi si prenota ha poi poco tempo per rispondere, quindi prenotarsi senza aver letto non conviene. Negli elenchi (rigori, «Dinne 20», formazioni, titolari, asta) il tempo parte solo quando si preme <b>«Via!»</b>. Se qualcosa va storto, il conduttore preme <b>«↩ Indietro»</b> (o Ctrl+Z) e annulla l'ultima azione.</p></div>
+  <div class="card"><p style="margin:0">Prima di iniziare potete scegliere voi le manche e il loro ordine, oppure farle estrarre a caso. A caso escono più spesso quelle con più domande nuove, ma nessuna resta fuori a lungo; le domande secche aprono, il «Dinne 20» chiude. Le domande già uscite non tornano finché l'archivio non è finito. Le risposte scritte vengono corrette in automatico (gli errori di battitura piccoli si perdonano). Il conduttore ha il <b>VAR</b> per correggere i punteggi.</p>
+  <p style="margin:8px 0 0">Nelle manche a prenotazione i pulsanti si sbloccano dopo qualche secondo di lettura (barra blu). Chi risponde di rimbalzo, dopo l’errore degli altri, prende un punto in meno (ma sempre almeno 1); in Identikit e Carriera no, perché lì il valore scende già con gli indizi. Chi si prenota ha poi poco tempo per rispondere, quindi prenotarsi senza aver letto non conviene. Negli elenchi (rigori, «Dinne 20», formazioni, titolari, asta) il tempo parte solo quando si preme <b>«Via!»</b>. Se qualcosa va storto, il conduttore preme <b>«↩ Indietro»</b> (o Ctrl+Z) e annulla l'ultima azione.</p></div>
   <div class="mlist">${cards}</div>
   <p class="center"><button class="btn y" onclick="VIEW='home';render()">← Indietro</button></p></div>`;
 }
-let SETUP = {fmt:'1v1', names:['Squadra Azzurra','Squadra Rossa'], pl:[['',''],['','']], n:7, nuove:true, tempo:'normale', liv:'pastore'};
+let SETUP = {fmt:'1v1', names:['Squadra Azzurra','Squadra Rossa'], pl:[['',''],['','']], n:7, nuove:true, tempo:'normale', liv:'pastore', modo:'caso', scelte:scelteSalvate()};
 function vSetup(){
   const st = SETUP, two = st.fmt === '2v2';
   const team = i => `<div class="card" style="border-color:${i?'var(--b)':'var(--a)'}"><label>Nome squadra</label>
@@ -961,21 +1155,34 @@ function vSetup(){
   <div class="grid2">${team(0)}${team(1)}</div>
   ${vSettings('SETUP')}
   <div class="row" style="justify-content:space-between"><button class="btn" onclick="VIEW='home';render()">← Indietro</button>
-  <button class="btn y big" style="width:auto" onclick="startLocal()">Fischio d'inizio ⚽</button></div></div>`;
+  <button class="btn y big" style="width:auto" onclick="startLocal()" ${mancheOk(st) ? '' : 'disabled'}>Fischio d'inizio ⚽</button></div></div>`;
 }
 function vSettings(obj){
   const st = obj === 'SETUP' ? SETUP : S.cfg, set = (k, v) => `${obj === 'SETUP' ? 'SETUP' : 'S.cfg'}.${k}=${v};${obj === 'SETUP' ? 'render()' : 'sync()'}`;
-  return `<div class="card grid2">
-   <div><label>Numero di manche</label><div class="seg">${[5,7,9].map(n => `<button class="${st.n===n?'on':''}" onclick="${set('n', n)}">${n}</button>`).join('')}</div></div>
+  const agg = obj === 'SETUP' ? 'render()' : 'sync()', ref = obj === 'SETUP' ? 'SETUP' : 'S.cfg', mio = st.modo === 'scelte';
+  return `<div class="card"><label>Quali manche si giocano</label><div class="seg">${[['caso','A caso'],['scelte','Le scelgo io']].map(([k,l]) => `<button class="${st.modo===k?'on':''}" onclick="${set('modo', `'${k}'`)}">${l}</button>`).join('')}</div>
+   ${mio ? `<p class="mut small">Toccale nell'ordine in cui le volete giocare. Toccatene una già scelta per toglierla.</p>
+   <div class="pickm">${PLAYABLE.filter(enough).map(k => { const pos = st.scelte.indexOf(k), nq = nuoveRimaste(k);
+     return `<button class="${pos >= 0 ? 'on' : ''}" aria-pressed="${pos >= 0}" onclick="scegliManche(${ref},'${k}');${agg}"><i>${pos >= 0 ? pos + 1 : ICON[k] || '⚽'}</i><span>${esc(M[k].t)}<small>${nq === null ? 'sempre diverse' : nq + (nq === 1 ? ' domanda nuova' : ' domande nuove')}</small></span></button>`; }).join('')}</div>
+   <div class="row"><b>${st.scelte.length ? (st.scelte.length === 1 ? '1 manche scelta' : st.scelte.length + ' manche scelte') : 'Scegliete almeno una manche'}</b>
+     <button class="btn sm" onclick="${ref}.scelte=PLAYABLE.filter(enough);${agg}">Tutte</button><button class="btn sm" onclick="${ref}.scelte=[];${agg}">Svuota</button></div>` : ''}</div>
+  <div class="card grid2">
+   ${mio ? '' : `<div><label>Numero di manche</label><div class="seg">${[5,7,9].map(n => `<button class="${st.n===n?'on':''}" onclick="${set('n', n)}">${n}</button>`).join('')}</div></div>`}
    <div><label>Tempo per rispondere</label><div class="seg">${[['normale','Normale'],['lento','Lento'],['off','Senza timer']].map(([k,l]) => `<button class="${st.tempo===k?'on':''}" onclick="${set('tempo', `'${k}'`)}">${l}</button>`).join('')}</div></div>
    <div><label>Domande</label><div class="seg">${[['pastore','Di Pastore'],['difficili','Difficili'],['tutte','Miste'],['facili','Facili']].map(([k,l]) => `<button class="${st.liv===k?'on':''}" onclick="${set('liv', `'${k}'`)}">${l}</button>`).join('')}</div></div>
-   <div><label>Manche nuove (Ma dove giocava?, Sopra o sotto, L'intruso, Il filo rosso, Cronologia, All'asta)</label><div class="seg">${[[true,'Sì'],[false,'Solo Sfida Pastore']].map(([k,l]) => `<button class="${st.nuove===k?'on':''}" onclick="${set('nuove', k)}">${l}</button>`).join('')}</div></div>
+   ${mio ? '' : `<div><label>Manche nuove (${PLAYABLE.filter(k => M[k].tag === 'Novita').map(k => esc(M[k].t)).join(', ')})</label><div class="seg">${[[true,'Sì'],[false,'Solo Sfida Pastore']].map(([k,l]) => `<button class="${st.nuove===k?'on':''}" onclick="${set('nuove', k)}">${l}</button>`).join('')}</div></div>`}
   </div>`;
 }
+function scelteSalvate(){
+  try { return JSON.parse(localStorage.getItem('sc_scelte') || '[]').filter(k => PLAYABLE.includes(k) && enough(k)); } catch(e) { return []; }
+}
+function scegliManche(cfg, k){ const i = cfg.scelte.indexOf(k); if (i >= 0) cfg.scelte.splice(i, 1); else cfg.scelte.push(k); }
+const mancheOk = cfg => cfg.modo !== 'scelte' || cfg.scelte.length > 0;
 function startLocal(){
+  if (!mancheOk(SETUP)) return;
   ROLE = 'local'; ME = {pid:null, side:null};
   const st = SETUP, two = st.fmt === '2v2';
-  S = {phase:'mintro', cfg:{n:st.n, nuove:st.nuove, tempo:st.tempo, liv:st.liv, fmt:st.fmt}, players:[],
+  S = {phase:'mintro', cfg:{n:st.n, nuove:st.nuove, tempo:st.tempo, liv:st.liv, fmt:st.fmt, modo:st.modo, scelte:[...st.scelte]}, players:[],
        sides:[0,1].map(i => ({name:(st.names[i]||'').trim() || ['Squadra Azzurra','Squadra Rossa'][i], players:st.pl[i].slice(0, two?2:1).map(x=>x.trim()).filter(Boolean), score:0, rot:0}))};
   VIEW = 'game'; newGame(); sync();
 }
@@ -1065,7 +1272,7 @@ function vCtl(){
 }
 function undoBtn(){ return isCtl() && HIST.length ? `<button class="btn sm" onclick="ctl({t:'undo'})" title="Annulla l'ultima azione (anche Ctrl+Z)">↩ Indietro</button>` : ''; }
 function varBtns(v){
-  if (v.kind === 'buzz' && v.reveal) return v.tries.map((t, k) => t.var ? '' : `<button class="btn sm" onclick="ctl({t:'var',k:${k}})">✓ «${esc(t.text)}» era giusta: +${t.pts} a ${esc(sideName(t.side))}</button>`).join('');
+  if ((v.kind === 'buzz' || v.kind === 'istinto') && v.reveal) return v.tries.map((t, k) => t.var ? '' : `<button class="btn sm" onclick="ctl({t:'var',k:${k}})">✓ «${esc(t.text)}» era giusta: +${t.pts} a ${esc(sideName(t.side))}</button>`).join('');
   if (v.kind === 'turni' && v.reveal && !v.reveal.ok && v.reveal.typed) return `<button class="btn sm" onclick="ctl({t:'var'})">✓ «${esc(v.reveal.given)}» era giusta${v.pts ? `: +${v.pts} a ${esc(sideName(v.side))}` : ''}</button>`;
   return '';
 }
@@ -1086,6 +1293,7 @@ function vPlay(){
   if (v.kind === 'choose') return vChoose(v);
   if (v.kind === 'turni') return vTurni(v);
   if (v.kind === 'lista') return vLista(v);
+  if (v.kind === 'istinto') return vIstinto(v);
   return {html:''};
 }
 function vBuzz(v){
@@ -1113,6 +1321,39 @@ function vBuzz(v){
     x += `<div class="buzzers ${mine.length===1?'one':''}">${mine.map(s => `<button class="buzzer s${s}" ${v.locked[s] || v.read ?'disabled':''} onclick="doAct(${s},{t:'buzz'})">🔔 ${esc(sideName(s))}${v.read ? '<small>leggete…</small>' : ROLE==='local' ? `<small>tasto ${s?'L':'A'}</small>` : '<small>prenotati!</small>'}</button>`).join('')}</div>`;
     if (!mine.length) x += '<p class="mut center">Guardi la partita da conduttore.</p>';
   }
+  return {html:x, active:v.buzz};
+}
+function mandaSquadre(lati){
+  /* prima si leggono tutte le caselle: la schermata si ridisegna a ogni invio */
+  lati.map(s => [s, (document.getElementById('sq' + s) || {}).value]).forEach(([s, t]) => { if (t !== undefined) doAct(s, {t:'squadra', text:t}); });
+}
+function vIstinto(v){
+  let x = `<div class="meta"><span>Turno ${v.i} di ${v.n}</span><span class="pts">vale ${v.pts} punti</span></div>${timerBar()}`;
+  const mine = [0,1].filter(s => canAct(s));
+  if (v.sq) x += `<div class="ist">${v.sq.map((n, s) => `<div class="ist-sq s${s}"><small>${esc(sideName(s))}</small>${esc(n)}</div>`).join('<b>+</b>')}</div><div class="q center">Chi ha giocato in entrambe?</div>`;
+  if (v.last && !v.last.ok) x += `<div class="feedback ko">${esc(sideName(v.last.side))}: «${esc(v.last.text || '—')}» ✗</div>`;
+  if (v.reveal) return {html:x + revealBox(v.reveal, v.reveal.by !== null ? `Risposta — punti a ${esc(sideName(v.reveal.by))}` : v.sq ? 'Potevate dire' : 'Turno saltato') + waitNote(), active:null};
+  if (v.fase === 'via') {
+    const go = isCtl() ? "ctl({t:'go'})" : mine.length ? `doAct(${mine[0]},{t:'go'})` : '';
+    return {html:x + `<div class="ready center">${v.nota ? `<div class="q">${esc(v.nota)}</div>` : '<div class="q">Pensate a una squadra… anzi no: istinto puro!</div>'}
+      <p>${ROLE === 'local' ? 'Al «VIA» dite la squadra ad alta voce, tutti e due insieme. Poi la scrivete.' : 'Al «VIA» scrivete subito la prima squadra che vi viene in mente: si scoprono insieme.'}</p>
+      ${go ? `<button class="btn y big" style="max-width:360px" onclick="${go}" data-autofocus>▶ 3, 2, 1…</button>` : waitNote()}</div>`, active:null};
+  }
+  if (v.fase === 'conta') return {html:x + `<div class="ist-n">${v.conta}</div>`, active:null};
+  if (v.fase === 'squadre') {
+    const manca = mine.filter(s => !v.pronta[s]);
+    x += `<div class="ist-n via">VIA!</div>`;
+    x += `<div class="ist-ok">${[0,1].map(s => `<span class="s${s}">${esc(sideName(s))}: ${v.pronta[s] ? 'squadra detta ✓' : v.err[s] ? 'non in archivio, un\'altra!' : '…'}</span>`).join('')}</div>`;
+    if (manca.length) x += `<form class="answer ist-f" onsubmit="event.preventDefault();mandaSquadre([${manca}])">
+      ${manca.map((s, k) => `<input type="text" id="sq${s}" data-key="sq${S.mi}-${v.i}-${s}" list="elsq" autocomplete="off" placeholder="${esc(sideName(s))}: squadra o nazionale" ${k ? '' : 'data-autofocus'}>`).join('')}
+      <button class="btn y">Ecco!</button></form><datalist id="elsq">${((window.SQUADRE || {}).sq || []).map(q => `<option value="${esc(q[0])}">`).join('')}</datalist>`;
+    else x += '<p class="mut center">Aspettiamo l\'altra squadra…</p>';
+    return {html:x, active:null};
+  }
+  if (v.buzz !== null) {
+    x += `<div class="who s${v.buzz}">🔔 Risponde ${esc(sideName(v.buzz))}${v.who ? ' (' + esc(v.who) + ')' : ''}</div>`;
+    if (canAct(v.buzz)) x += ansBox(v.buzz, 'ans', {key:`i${S.mi}-${v.i}-${v.buzz}-${v.locked}`, text:'Nome del giocatore'});
+  } else x += mine.length ? `<div class="buzzers ${mine.length===1?'one':''}">${mine.map(s => `<button class="buzzer s${s}" ${v.locked[s]?'disabled':''} onclick="doAct(${s},{t:'buzz'})">🔔 ${esc(sideName(s))}<small>${ROLE==='local' ? 'tasto ' + (s?'L':'A') : 'prenotati!'}</small></button>`).join('')}</div>` : '<p class="mut center">Guardi la partita da conduttore.</p>';
   return {html:x, active:v.buzz};
 }
 function vChoose(v){
@@ -1206,7 +1447,7 @@ function vLobby(){
      <div><label>Tu giochi?</label><div class="seg">${[[null,'Solo conduttore'],[0,esc(S.sides[0].name)],[1,esc(S.sides[1].name)]].map(([k,l]) => `<button class="${ME.side===k?'on':''}" onclick="ME.side=${k};refreshTeams();sync()">${l}</button>`).join('')}</div></div></div>
    ${vSettings('S')}
    <div class="row" style="justify-content:space-between"><button class="btn" onclick="if(confirm('Chiudere la stanza?'))location.href=location.pathname">Chiudi stanza</button>
-   <button class="btn y big" style="width:auto" ${ready ? '' : 'disabled'} onclick="newGame();sync()">Fischio d'inizio ⚽</button></div>
+   <button class="btn y big" style="width:auto" ${ready && mancheOk(S.cfg) ? '' : 'disabled'} onclick="newGame();sync()">Fischio d'inizio ⚽</button></div>
    ${ready ? '' : '<p class="mut center">Serve almeno un giocatore per squadra.</p>'}</div>`;
 }
 function vTeams(){ return `<div class="grid2">${[0,1].map(i => `<div><b style="color:${i?'#ff9d9d':'#8fb8ff'}">${esc(S.sides[i].name)}</b><ul class="plist">${S.sides[i].players.map(n => `<li>${esc(n)}</li>`).join('') || '<li class="mut">nessuno</li>'}</ul></div>`).join('')}</div>`; }
@@ -1224,7 +1465,7 @@ document.addEventListener('keydown', e => {
   if (ROLE !== 'local' || !S || S.phase !== 'play') return;
   if (e.target.tagName === 'INPUT') return;
   const k = e.key.toLowerCase(), v = S.m.v;
-  if (v && v.kind === 'buzz' && (k === 'a' || k === 'l')) { e.preventDefault(); act(k === 'a' ? 0 : 1, {t:'buzz'}); }
+  if (v && (v.kind === 'buzz' || v.kind === 'istinto') && (k === 'a' || k === 'l')) { e.preventDefault(); act(k === 'a' ? 0 : 1, {t:'buzz'}); }
 });
 
 /* avvio */
@@ -1232,7 +1473,7 @@ const qs = new URLSearchParams(location.search);
 if (qs.get('stanza')) startClient(qs.get('stanza')); else render();
 
 /* Aggiornamenti subito: GitHub Pages fa tenere i file al browser per 10 minuti.
-   All'apertura (e quando si torna sulla scheda) il gioco chiede al sito se index.html o domande.js sono cambiati:
+   All'apertura (e quando si torna sulla scheda) il gioco chiede al sito se index.html, domande.js o squadre.js sono cambiati:
    se sì, il browser si tiene la copia nuova e la pagina si ricarica da sola, ma solo dalla schermata iniziale,
    mai durante una partita o con una stanza online aperta. */
 var aggPronto = false;   /* var: render() la legge già prima di questa riga */
@@ -1240,7 +1481,7 @@ async function controllaAggiornamenti(){
   if (!/^https?:$/.test(location.protocol)) return;
   try {
     const firma = r => r.headers.get('etag') || r.headers.get('last-modified') || '';
-    for (const u of [location.href.split('#')[0], 'domande.js']) {
+    for (const u of [location.href.split('#')[0], 'domande.js', 'squadre.js']) {
       const vecchio = await fetch(u, {cache:'force-cache'});
       const fresco = await fetch(u, {cache:'no-cache'});
       if (!vecchio.ok || !fresco.ok) continue;

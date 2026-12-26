@@ -150,12 +150,12 @@ input:focus{border-color:var(--y);box-shadow:0 0 0 3px #ffd23f33}
 .modi{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
 .answer{display:flex;gap:8px;margin-top:10px}
 .ist{display:flex;align-items:center;justify-content:center;gap:14px;margin:12px 0;font-size:30px}
-.ist-sq{flex:1;max-width:340px;text-align:center;padding:16px 10px;border-radius:16px;font-weight:800;font-size:28px;line-height:1.1;overflow-wrap:anywhere}
+.ist-sq{flex:1;max-width:340px;text-align:center;padding:16px 10px;border-radius:16px;font-weight:800;font-size:28px;line-height:1.1;overflow-wrap:anywhere;background:#ffffff17;border:2px solid var(--y)}
+.fatto{margin:8px 0 2px;opacity:.8}
 .ist-sq small{display:block;font-size:12px;font-weight:600;opacity:.8;margin-bottom:6px}
-.ist-sq.s0{background:#1f5fd6;color:#fff}.ist-sq.s1{background:#c92f38;color:#fff}
-.ist-n{font-size:130px;font-weight:900;line-height:1.2;text-align:center;color:var(--y)}
-.ist-n.via{font-size:64px}
-.ist-ok{display:flex;justify-content:center;gap:24px;flex-wrap:wrap;margin-bottom:6px}
+
+
+
 .answer input{font-size:19px}
 .who{font-family:var(--fd);font-weight:800;font-size:22px;margin:8px 0;text-transform:uppercase;letter-spacing:.3px}
 .who.s0{color:#8fb8ff}.who.s1{color:#ff9d9d}
@@ -215,7 +215,7 @@ input:focus{border-color:var(--y);box-shadow:0 0 0 3px #ffd23f33}
 .mlist .card{margin:0;padding:16px}
 .banner{position:fixed;bottom:0;left:0;right:0;background:#a32525;padding:8px;text-align:center;font-weight:700;z-index:8}
 kbd{background:#ffffff22;border-radius:5px;padding:1px 7px;font-family:inherit;border-bottom:2px solid #0006}
-@media(max-width:640px){.ist{gap:8px}.ist-sq{font-size:20px}.ist-f{flex-direction:column}.slots{grid-template-columns:1fr 1fr;gap:6px}.slot{min-height:44px;padding:6px 8px}.answer input{min-width:0}.gara{grid-template-columns:1fr}.buzzer{font-size:22px;padding:20px 8px}.big-score .n{font-size:60px}}
+@media(max-width:640px){.ist{gap:8px}.ist-sq{font-size:20px}.slots{grid-template-columns:1fr 1fr;gap:6px}.slot{min-height:44px;padding:6px 8px}.answer input{min-width:0}.gara{grid-template-columns:1fr}.buzzer{font-size:22px;padding:20px 8px}.big-score .n{font-size:60px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -297,38 +297,95 @@ function accepted(item){
     const w = n.split(' ');
     if (w.length > 1 && !/^\d/.test(n)) {
       if (w[w.length-1].length >= 4) out.add(w[w.length-1]);
-      if (w.length > 2) out.add(w.slice(-2).join(' '));
+      if (w.length > 2) { out.add(w.slice(-2).join(' ')); out.add(w.slice(1).join(' ')); }
     }
   }
   return [...out];
 }
 /* risposte con più nomi («Rooney e Van Nistelrooy», «Vialli, Di Matteo e Zola») */
 const parts = s => String(s).split(/\s*,\s*|\s+e\s+/).map(norm).filter(Boolean);
-function isMatch(guess, item){
-  const g = norm(guess); if (!g) return false;
+/* ---- nomi scritti male ----
+   Una risposta vale anche con lettere scambiate, saltate o doppie, o scritta «come si sente» (Levandoschi, Sveinstaiger).
+   Più il nome è lungo, più si perdona. Se però quello che è scritto è un altro nome vero (Maggio per Baggio) non vale. */
+function errori(a, b){   /* come lev, ma due lettere vicine scambiate contano un errore solo */
+  if (Math.abs(a.length-b.length) > 3) return 9;
+  let pp = null, p = Array.from({length:b.length+1},(_,i)=>i);
+  for (let i=1;i<=a.length;i++){ const c=[i]; for(let j=1;j<=b.length;j++){ c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));
+      if (i>1 && j>1 && a[i-1]===b[j-2] && a[i-2]===b[j-1]) c[j]=Math.min(c[j],pp[j-2]+1); } pp=p; p=c; }
+  return p[b.length];
+}
+const SUONI = new Map();
+function suono(w){
+  if (SUONI.has(w)) return SUONI.get(w);
+  const s = w.replace(/sch(?=[ei]$)/g,'sk').replace(/sch|sh|sz/g,'s').replace(/ph/g,'f').replace(/[ck]h|cz|ck|c|q/g,'k').replace(/x/g,'ks').replace(/h/g,'')
+    .replace(/w/g,'v').replace(/[jy]/g,'i').replace(/z/g,'s').replace(/(.)\1+/g,'$1');
+  SUONI.set(w, s); return s;
+}
+let NOTI = null;   /* parole dei nomi veri: risposte dell'archivio e giocatori più famosi */
+function noti(){
+  if (NOTI) return NOTI;
+  NOTI = new Set(); const add = x => norm(x).split(' ').forEach(w => { if (w.length > 3) NOTI.add(w); });
+  const giro = x => { if (Array.isArray(x)) x.forEach(giro); else if (x && typeof x === 'object') { if (typeof x.a === 'string') add(x.a); Object.values(x).forEach(y => { if (y && typeof y === 'object') giro(y); }); } };
+  giro(D);
+  if (window.SQUADRE) { SQUADRE.g.split('\n', 3000).forEach(r => add(r.slice(0, r.lastIndexOf('|')))); SQUADRE.sq.forEach(x => add(x[0])); }
+  return NOTI;
+}
+const altroNome = (g, w) => noti().has(g) && suono(g) !== suono(w);
+/* quanto è lontana la parola scritta g da quella giusta w: 0 uguale, 9 un'altra parola */
+function vicino(g, w){
+  if (g === w) return 0;
+  const n = w.length; if (n < 4 || g.length < 3 || /\d/.test(g + w)) return 9;
+  const d = errori(g, w), stesse = [...g].sort().join('') === [...w].sort().join('');
+  let c = d <= (n < 5 ? 0 : n < 8 ? 1 : n < 11 ? 2 : 3) || (stesse && d <= (n < 5 ? 1 : 2)) ? d : 9;
+  if (c === 9) { const a = suono(g), b = suono(w), k = b.length, e = errori(a, b); if (k > 3 && e <= (k < 5 ? 0 : k < 8 ? 1 : k < 12 ? 2 : 3)) c = e + 1; }
+  if (c === 9 || altroNome(g, w)) return 9;
+  /* errore non piccolo: se somiglia di più a un altro nome vero, non è questo */
+  if (d > 1 && suono(g) !== suono(w)) for (const x of noti()) if (Math.abs(x.length - g.length) < d && errori(g, x) < d && suono(x) !== suono(w)) return 9;
+  return c;
+}
+function frase(g, n){
+  const gw = g.split(' '), nw = n.split(' '), cifre = s => s.replace(/\D+/g, ' ').trim();
+  if (cifre(g) !== cifre(n)) return 9;
+  if (/(serie|girone|gruppo) [a-z]$/.test(n) && gw[gw.length-1] !== nw[nw.length-1]) return 9;   /* Serie A / Serie B */
+  if (gw.length !== nw.length) return n.length < 6 || errori(gw.join(''), nw.join('')) > 2 ? 9 : vicino(gw.join(''), nw.join(''));   /* «vanbasten» */
+  if (nw.length === 1) return vicino(g, n);
+  if (gw.some((w, i) => w !== nw[i] && w.length > 3 && altroNome(w, nw[i]))) return 9;
+  const d = errori(g, n); return d <= (n.length >= 10 ? 2 : n.length >= 5 ? 1 : 0) ? d : 9;
+}
+/* distanza tra quello che è stato scritto e una risposta: 0 giusto, fino a 8 giusto con errori, 9 sbagliato */
+function quanto(guess, item){
+  const g = norm(guess); if (!g) return 9;
   const ps = parts(item.a);
   if (ps.length > 1) {
     /* valgono le forme scritte nel file, oppure tutti i nomi in qualunque ordine: uno solo non basta */
-    if ([item.a, ...(item.alt||[])].some(x => norm(x) === g)) return true;
-    const gw = g.split(' '), near = (k, w) => k === w || (k.length >= 5 && lev(k, w) <= 1);
-    if (ps.every(p => { const k = p.split(' ').pop(); return gw.some(w => near(k, w)); })) return true;
+    if ([item.a, ...(item.alt||[])].some(x => norm(x) === g)) return 0;
+    const gw = g.split(' ');
+    if (ps.every(p => { const k = p.split(' ').pop(); return gw.some(w => vicino(w, k) < 9); })) return 1;
     /* le varianti brevi scritte nel file («del duca» per lo stadio dell'Ascoli) valgono con la solita tolleranza */
-    return (item.alt || []).some(x => parts(x).length === 1 && isMatch(guess, {a: x}));
+    return Math.min(9, ...(item.alt || []).filter(x => parts(x).length === 1).map(x => quanto(guess, {a: x})));
   }
-  for (const n of accepted(item)) {
-    if (g === n) return true;
-    if (/^\d/.test(n)) continue;
-    const tol = n.length >= 10 ? 2 : n.length >= 5 ? 1 : 0;
-    if (tol && lev(g, n) <= tol) return true;
+  /* «Eto'o» si può scrivere anche «Etoo», «K'aladze» anche «Kaladze» */
+  const nomi = [item.a, ...(item.alt||[])].flatMap(x => /['’ʹ]/.test(x) ? [x, x.replace(/['’ʹ]/g, '')] : [x]);
+  let best = 9;
+  for (const n of accepted({a:nomi[0], alt:nomi.slice(1)})) {
+    if (g === n) return 0;
+    if (!/^\d/.test(n)) best = Math.min(best, frase(g, n));
   }
   // nome e cognome in qualunque ordine, con parole di contorno ("stadio", "il"...) ignorate
   const gt = g.split(' ').filter(w => w.length > 1 && !FILLER.has(w));
-  if (!gt.length || !gt.some(w => w.length >= 4)) return false;
-  for (const x of [item.a, ...(item.alt||[])]) {
-    const ft = norm(x).split(' '), last = ft[ft.length-1], same = (f, w) => f === w || (f.length >= 5 && lev(f, w) <= 1);
-    if (gt.some(w => same(last, w)) && gt.every(w => ft.some(f => f === w || (f.length >= 5 && lev(f, w) <= 1)))) return true;
+  if (gt.some(w => w.length >= 4)) for (const x of nomi) {
+    const ft = norm(x).split(' '), last = ft[ft.length-1];
+    if (!gt.some(w => vicino(w, last) < 9)) continue;
+    const c = gt.reduce((s, w) => s + Math.min(...ft.map(f => vicino(w, f))), 0);
+    if (gt.every(w => ft.some(f => vicino(w, f) < 9))) best = Math.min(best, Math.min(8, c));
   }
-  return false;
+  return best;
+}
+const isMatch = (guess, item) => quanto(guess, item) < 9;
+/* Il filo rosso: basta che ci siano le parole chiave, anche con un errore di battitura in quelle lunghe */
+function filoOk(txt, it){
+  const n = norm(txt), ws = n.split(' ');
+  return it.k.some(g => g.every(k => { const w = norm(k); return n.includes(w) || (w.length > 5 && !/[\d ]/.test(w) && ws.some(x => [-1,0,1].some(e => errori(x.slice(0, w.length + e), w) <= 1))); }));
 }
 const FILLER = new Set(['stadio','squadra','citta','calcio','fc','ac','as','ssc','di','il','lo','la','e']);
 const spell = s => norm(s).replace(/ /g,'');
@@ -350,11 +407,11 @@ function beep(kind){
 /* ---------------- catalogo manche ---------------- */
 const M = {
   secche:    {t:'Domande secche', tag:'Pastore', mech:'buzz', n:8, pts:1, steal:true, src:()=>D.secche,
-              p:'1 punto a risposta · 8 domande (max 8)',
-              r:'Domande secche: le due squadre rispondono insieme, chi scrive per primo la risposta giusta prende il punto. Se sbagli puoi riprovare.'},
+              p:'2 punti · di rimbalzo: 1 punto · 4 domande (max 8)',
+              r:'Quattro nomi, uno non c\'entra: chi tocca per primo quello giusto prende i punti. Una sola risposta a testa: se sbagli, l\'altra squadra può scegliere tra le tre opzioni rimaste, ma di rimbalzo vale solo 1 punto.'},
   dettaglio: {t:'Indovina il dettaglio', tag:'Pastore', mech:'buzz', n:5, pts:2, steal:true, src:()=>D.dettaglio,
-              p:'2 punti · 5 scene (max 10)',
-              r:'Una scena famosa raccontata in poche parole: chi ne è il protagonista? Chi lo scrive per primo prende i punti. Se sbagli puoi riprovare.'},
+              p:'2 punti · di rimbalzo: 1 punto · 5 scene (max 10)',
+              r:'Una scena famosa raccontata in poche parole: chi ne è il protagonista? Chi lo scrive per primo prende i punti. Una sola risposta a testa: se sbagli, resta solo l\'altra squadra, per un punto in meno.'},
   identikit: {t:'Identikit', tag:'Pastore', mech:'prenota', n:2, prog:'clues', src:()=>D.identikit,
               p:'da 5 a 1 punto · 2 personaggi (max 10)',
               r:'Cinque indizi, dal più difficile al più facile. Ti prenoti quando vuoi: al primo indizio vale 5 punti, poi 4, 3, 2, 1. Chi sbaglia è fuori per quel personaggio; l\'altra squadra può rispondere subito o aspettare altri indizi, ma il valore continua a scendere.'},
@@ -389,8 +446,8 @@ const M = {
               p:'2 punti · di rimbalzo: 1 punto · 4 domande (max 8)',
               r:'Quattro nomi, uno non c\'entra: chi tocca per primo quello giusto prende i punti. Qui c\'è un solo tentativo: se sbagli, l\'altra squadra può scegliere tra le tre opzioni rimaste, ma di rimbalzo vale solo 1 punto.'},
   filo:      {t:'Il filo rosso', tag:'Novita', mech:'buzz', n:3, pts:3, steal:true, filo:true, src:()=>D.filo,
-              p:'3 punti · 3 domande (max 9)',
-              r:'Tre nomi: cosa li unisce? Il primo che scrive il collegamento, in poche parole, prende i punti. Se sbagli puoi riprovare. In caso di dubbio decide il VAR del conduttore.'},
+              p:'3 punti · di rimbalzo: 2 punti · 3 domande (max 9)',
+              r:'Tre nomi: cosa li unisce? Il primo che scrive il collegamento, in poche parole, prende i punti. Una sola risposta a testa: se sbagli, resta solo l\'altra squadra, per un punto in meno. In caso di dubbio decide il VAR del conduttore.'},
   crono:     {t:'Cronologia', tag:'Novita', mech:'turni', per:2, pts:3, input:'order', sec:45, mescola:true, src:()=>D.crono,
               p:'3 punti se l\'ordine è tutto giusto · 2 a testa · niente rubate (max 6 a squadra)',
               r:'Quattro eventi da mettere in ordine, dal più vecchio al più recente: una volta sullo stesso tema, una volta mescolati tra coppe, scudetti, trasferimenti e altro. Basta un errore e la sequenza non vale.'},
@@ -398,11 +455,11 @@ const M = {
               p:'punti = offerta (fino a tutto l\'elenco) · se fallisci, l\'altra squadra prende metà offerta',
               r:'Un elenco, un\'asta: «ne dico 5», «ne dico 7»… Comincia chi è sotto. Chi offre di più deve dirne almeno quanti ha promesso, con 3 errori in tutto al massimo. Se ce la fa prende tanti punti quanto l\'offerta; se fallisce, l\'altra squadra ne prende la metà (arrotondata per eccesso).'},
   dove:      {t:'Ma dove giocava?', tag:'Novita', mech:'buzz', n:5, pts:2, steal:true, src:()=>D.dove,
-              p:'2 punti · 5 domande (max 10)',
-              r:'Un giocatore e una stagione: in quale squadra giocava? Chi lo scrive per primo prende i punti. Se sbagli puoi riprovare. Omaggio al libro di Giuseppe Pastore.'},
+              p:'2 punti · di rimbalzo: 1 punto · 5 domande (max 10)',
+              r:'Un giocatore e una stagione: in quale squadra giocava? Chi lo scrive per primo prende i punti. Una sola risposta a testa: se sbagli, resta solo l\'altra squadra, per un punto in meno. Omaggio al libro di Giuseppe Pastore.'},
   istinto:   {t:'Istinto puro', tag:'Novita', mech:'istinto', n:5, pts:2, src:()=>(window.SQUADRE && SQUADRE.sq) || [],
               p:'2 punti · 5 turni (max 10)',
-              r:'Al «3, 2, 1» ognuno dice d\'istinto una squadra (o una nazionale), tutti e due insieme. Poi: chi ha giocato in entrambe? Il primo che scrive un nome giusto prende i punti. Se sbagli puoi riprovare. Se dite la stessa squadra è il bug del sistema: si rifà. Omaggio alle live di Cronache di Spogliatoio.'},
+              r:'Escono due squadre (o nazionali) a caso: chi ha giocato in entrambe? Il primo nome giusto prende i punti. Si può provare più volte, ma alternandosi: se sbagli o passi, aspetti che provi o passi l\'altra squadra, che ha 15 secondi. In tutto c\'è un minuto; se passate tutti e due di fila si scopre la risposta. Omaggio alle live di Cronache di Spogliatoio.'},
   spareggio: {t:'Spareggio', tag:'Pastore', mech:'buzz', n:1, pts:1, steal:true, special:true, key:'secche', src:()=>D.secche,
               p:'1 punto · si ripete finché qualcuno risponde giusto',
               r:'Parità! Una domanda secca: chi risponde giusto per primo vince la partita.'}
@@ -605,20 +662,20 @@ function finale(){
 }
 
 const MECH = {};
-/* Domande «a chi risponde prima»: niente prenotazione e niente tempo. Ogni squadra ha la sua riga:
-   chi scrive per primo la risposta giusta prende i punti, chi sbaglia può riprovare.
-   Con le opzioni (L'intruso) il tentativo è uno solo, altrimenti basterebbe toccarle tutte: dopo l'errore altrui vale 1 punto in meno, minimo 1.
-   Se tutte e due premono «Non la so» si scopre la risposta. */
+/* Domande «a chi risponde prima»: niente prenotazione. Prima si legge (righe bloccate, barra blu), poi parte il tempo
+   e ogni squadra scrive nella sua riga: chi dà per primo la risposta giusta prende i punti.
+   Una sola risposta a testa: chi sbaglia o dice «Non la so» ha finito. Dopo l'errore altrui la domanda vale 1 punto in meno, minimo 1. */
 let ultimaScoperta = 0;   /* appena scoperta la risposta «Avanti» aspetta un attimo: chi stava ancora scrivendo non la salta con Invio */
-function rimbalzo(v, side){ if (!v.locked[1-side]) v.pts = Math.max(1, v.pts - 1); }
-function nonLaSo(m, side){
-  const v = S.m.v; if (v.resa[side] || v.locked[side]) return;
-  v.resa[side] = true; msg(`${sideName(side)} non la sa`, 'info');
-  if (v.resa[1-side] || v.locked[1-side]) m.reveal(null);
+const TEMPO = {risposta:25, rimbalzo:15, istinto:60, turno:15};
+function lettura(m, sec){
+  const v = S.m.v; v.read = true;
+  setDL(sec, () => { v.read = false; m.arm(); }, true, true);
+  if (S.dl) S.dl.kind = 'read';
 }
+function rimbalzo(v, side){ if (!v.locked[1-side]) v.pts = Math.max(1, v.pts - 1); }
 function tentativo(v, side, text, ok){
   v.last = {side, text, ok};
-  if (!ok) { v.tries.push({side, text, pts:v.pts}); msg(`${sideName(side)}: «${text}» no`, 'ko'); }
+  if (!ok) v.tries.push({side, text, pts:v.pts});
 }
 const perPunti = v => ` per ${v.pts} punt${v.pts === 1 ? 'o' : 'i'}`;
 MECH.buzz = {
@@ -628,44 +685,43 @@ MECH.buzz = {
     if (H.i >= H.items.length) return endManche();
     const it = H.items[H.i];
     const v = {kind:'buzz', i:H.i+1, n:H.items.length, locked:[false,false], resa:[false,false], reveal:null, last:null, wrongOpt:[], tries:[]};
-    if (d.prog) {
-      v.prog = d.prog; v.tot = it[d.prog].length; v.clues = [it[d.prog][0]];
-      v.q = d.prog === 'clubs' ? 'Di chi è questa carriera?' : 'Chi è?';
-      v.pts = v.tot;
-    } else {
-      v.q = it.q; v.pts = d.pts;
-      if (d.opts) v.opts = it.o;
-      if (d.filo) v.q = it.q; v.filo = !!d.filo;
-    }
-    S.m.v = v; this.arm();
+    v.q = it.q; v.pts = d.pts;
+    if (d.opts) v.opts = it.o;
+    if (d.filo) v.q = it.q; v.filo = !!d.filo;
+    S.m.v = v; lettura(this, readSec(v));
   },
-  rearm(){ const v = S.m.v; if (v.kind === 'buzz' && !v.reveal) this.arm(); },
-  arm(){ clearDL(); },   /* nessun tempo */
+  rearm(){ const v = S.m.v; if (v.kind !== 'buzz' || v.reveal) return; if (v.read) lettura(this, readSec(v)); else this.arm(); },
+  /* 25 secondi in tutto; quando una squadra è fuori l'altra ne ha ancora almeno 15 */
+  arm(){
+    const v = S.m.v, resto = S.dl ? (S.dl.end - Date.now()) / 1000 / tf() : 0;
+    setDL(v.locked[0] || v.locked[1] ? Math.max(TEMPO.rimbalzo, resto) : TEMPO.risposta, () => this.reveal(null));
+  },
+  fuori(side, testo, kind){
+    const v = S.m.v; v.locked[side] = true;
+    if (kind === 'ko') rimbalzo(v, side);
+    msg(testo + (v.locked[1-side] ? '' : `: resta ${sideName(1-side)}${perPunti(v)}`), kind);
+    if (v.locked[1-side]) this.reveal(null); else this.arm();
+  },
   act(side, a){
-    const v = S.m.v; if (!v || v.kind !== 'buzz' || v.reveal || v.locked[side]) return;
-    const d = H.m.d, it = H.items[H.i];
-    if (a.t === 'pass') return nonLaSo(this, side);
+    const v = S.m.v; if (!v || v.kind !== 'buzz' || v.reveal || v.read || v.locked[side]) return;
+    const d = H.m.d, it = H.items[H.i]; let ok, txt;
+    if (a.t === 'pass') { v.resa[side] = true; return this.fuori(side, `${sideName(side)} non la sa`, 'info'); }
     if (d.opts) {
       if (a.t !== 'opt' || !(a.i in it.o) || v.wrongOpt.includes(a.i)) return;
-      const ok = a.i === it.c; v.last = {side, text:it.o[a.i], ok};
-      if (!ok) {
-        v.wrongOpt.push(a.i); v.locked[side] = true; rimbalzo(v, side);
-        const fine = v.locked[1-side] || v.resa[1-side];
-        msg(`Sbagliato: ${sideName(side)} è fuori${fine ? '' : ', resta ' + sideName(1-side) + perPunti(v)}`, 'ko');
-        return fine ? this.reveal(null) : undefined;
-      }
+      ok = a.i === it.c; txt = it.o[a.i]; if (!ok) v.wrongOpt.push(a.i);
+      v.last = {side, text:txt, ok};
     } else {
       if (a.t !== 'ans') return;
-      const txt = String(a.text||'').trim().slice(0,80); if (!txt) return;
-      const ok = d.filo ? it.k.some(g => g.every(w => norm(txt).includes(norm(w)))) : isMatch(txt, it);
-      tentativo(v, side, txt, ok); if (!ok) return;
+      txt = String(a.text||'').trim().slice(0,80); if (!txt) return;
+      ok = d.filo ? filoOk(txt, it) : isMatch(txt, it);
+      tentativo(v, side, txt, ok);
     }
+    if (!ok) return this.fuori(side, `Sbagliato: ${sideName(side)} è fuori`, 'ko');
     addScore(side, v.pts); msg(`Giusto! +${v.pts} a ${sideName(side)}`, 'ok'); this.reveal(side);
   },
   reveal(by){
     clearDL(); ultimaScoperta = Date.now(); const v = S.m.v, it = H.items[H.i];
-    v.reveal = {a: H.m.d.opts ? it.o[it.c] : it.a, n: it.n || (H.m.d.prog==='clubs' ? it.clubs.join(' → ') : ''), by, pts:v.pts, correctOpt: H.m.d.opts ? it.c : null};
-    if (H.m.d.prog) v.clues = H.items[H.i][H.m.d.prog];
+    v.reveal = {a: H.m.d.opts ? it.o[it.c] : it.a, n: it.n || '', by, pts:v.pts, correctOpt: H.m.d.opts ? it.c : null};
     if (by === null) msg('Nessuno ci è arrivato', 'info');
   },
   skip(){ const v = S.m.v; if (v && !v.reveal) this.reveal(null); },
@@ -731,7 +787,7 @@ MECH.prenota = {
     if (d.opts) { if (a.t !== 'opt' || v.wrongOpt.includes(a.i)) return; ok = a.i === it.c; if (!ok) v.wrongOpt.push(a.i); v.last = {side, text:it.o[a.i], ok}; }
     else {
       const txt = String(a.text||'').slice(0,80);
-      ok = d.filo ? it.k.some(g => g.every(w => norm(txt).includes(norm(w)))) : isMatch(txt, it);
+      ok = d.filo ? filoOk(txt, it) : isMatch(txt, it);
       v.last = {side, text:txt, ok};
     }
     if (ok) {
@@ -854,12 +910,11 @@ MECH.lista = {
     const text = String(a.text||'').slice(0,60);
     let hit = -1, dup = false;
     if (text.trim()) {
-      const exact = i => [H.slots[i].a, ...(H.slots[i].alt || [])].some(x => norm(x) === norm(text));
-      hit = v.slots.findIndex((s, i) => !s.f && exact(i));
-      /* un nome già detto per intero resta «già detto»: non vale per un altro elemento che finisce con la stessa parola (Congo / RD Congo) */
-      if (hit < 0) dup = v.slots.some((s, i) => s.f && exact(i));
-      if (hit < 0 && !dup) hit = v.slots.findIndex((s, i) => !s.f && isMatch(text, H.slots[i]));
-      if (hit < 0 && !dup) dup = v.slots.some((s, i) => s.f && isMatch(text, H.slots[i]));
+      /* prima il nome più vicino a quello scritto; un nome già detto per intero resta «già detto»: non vale per un altro
+         elemento che finisce con la stessa parola (Congo / RD Congo) */
+      const c = H.slots.map(x => [x.a, ...(x.alt || [])].some(k => norm(k) === norm(text)) ? -1 : quanto(text, x));
+      const primo = presi => c.reduce((b, q, i) => !!v.slots[i].f === presi && q < 9 && (b < 0 || q < c[b]) ? i : b, -1), libero = primo(false), preso = primo(true);
+      if (libero >= 0 && (preso < 0 || c[libero] <= c[preso])) hit = libero; else dup = preso >= 0;
     }
     if (hit >= 0) {
       v.slots[hit].f = {side, a:H.slots[hit].a}; v.count++; if (!v.asta) v.misses[side] = 0;
@@ -900,7 +955,8 @@ MECH.lista = {
 };
 MECH.turni.nextItem = MECH.turni.next;
 
-/* ----- ISTINTO PURO: due squadre dette insieme, poi chi scrive prima un nome che ha giocato in entrambe ----- */
+/* ----- ISTINTO PURO: due squadre estratte a caso, chi ha giocato in entrambe? Si può sbagliare, ma ci si alterna:
+   dopo un errore (o «Passo») si aspetta che l'altra squadra provi o passi. ----- */
 let ARCH = null;
 function archivio(){
   if (ARCH) return ARCH;
@@ -912,12 +968,41 @@ function archivio(){
   });
   return ARCH = {nomi, g};
 }
-function trovaSquadra(txt){
-  const n = norm(txt); if (!n) return -1;
-  const sq = SQUADRE.sq, es = sq.findIndex(x => x.some(k => norm(k) === n));
-  if (es >= 0 || n.length < 5) return es;
-  const vic = sq.map((x, i) => i).filter(i => sq[i].some(k => norm(k).length >= 5 && lev(norm(k), n) <= 1));
-  return vic.length === 1 ? vic[0] : -1;
+/* Coppie estraibili: devono avere in comune abbastanza giocatori famosi. [tra i primi N per fama, quanti] secondo la difficoltà scelta */
+const FAMA = {facili:[[500,4]], tutte:[[700,3]], pastore:[[700,2],[1500,4]], difficili:[[2500,4]]};
+const COPPIE = {};
+function coppie(liv){
+  const k = FAMA[liv] ? liv : 'tutte'; if (COPPIE[k]) return COPPIE[k];
+  const {g} = archivio(), conta = {};
+  FAMA[k].forEach(([lim], q) => g.slice(0, lim).forEach(x => { const s = [...x.t].sort((a, b) => a - b);
+    for (let i = 0; i < s.length; i++) for (let j = i + 1; j < s.length; j++) { const c = s[i] + '-' + s[j]; (conta[c] = conta[c] || [0,0])[q]++; } }));
+  return COPPIE[k] = Object.keys(conta).filter(c => FAMA[k].every(([, min], q) => conta[c][q] >= min)).map(c => c.split('-').map(Number));
+}
+function estraiCoppia(){
+  let usate = []; try { usate = JSON.parse(localStorage.getItem('sc_coppie') || '[]'); } catch(e){}
+  const tutte = coppie(S.cfg.liv), chiave = c => c.join('-'), gia = new Set(usate), viste = new Set(usate.slice(-4).flatMap(c => c.split('-').map(Number)));
+  let lista = tutte.filter(c => !gia.has(chiave(c)));
+  if (lista.length < 20) { usate = usate.slice(-20); lista = tutte.filter(c => !usate.includes(chiave(c))); }
+  if (!lista.length) lista = tutte;
+  const prova = f => { const l = lista.filter(f); if (l.length) lista = l; };
+  prova(c => !c.some(i => viste.has(i)));                                   /* non le stesse squadre di poco fa */
+  const estere = archivio().nomi.indexOf('Real Madrid');
+  if (Math.random() < .6) prova(c => c[0] < estere);                        /* più spesso c'è un'italiana */
+  /* prima una squadra, poi la compagna: così non escono sempre quelle con più incroci */
+  const sq = shuffle([...new Set(lista.flat())])[0]; prova(c => c.includes(sq));
+  const c = shuffle(lista)[0]; usate.push(chiave(c));
+  try { localStorage.setItem('sc_coppie', JSON.stringify(usate.slice(-600))); } catch(e){}
+  return shuffle(c);
+}
+/* giocatori che tutti chiamano in un altro modo */
+const DETTI = {'Anderson Luís de Souza':['Deco'], 'Givanildo Vieira de Souza':['Hulk'], 'José Paulo Bezerra Maciel Júnior':['Paulinho'], 'Lucimar Ferreira da Silva':['Lucio'],
+  'Luiz Antônio da Costa':['Müller'], 'Márcio Rafael Ferreira de Souza':['Rafinha'], 'Cláudio Ibrahim Vaz Leal':['Branco'], 'Gylmar dos Santos Neves':['Gilmar'], 'Márcio Passos de Albuquerque':['Emerson Sheik'],
+  'Julio Cesar Soares Espíndola':['Julio Cesar'], 'Luis Javier García Sanz':['Luis Garcia'], 'Luis Alberto Romero Alconchel':['Luis Alberto'], 'Bruno Miguel Borges Fernandes':['Bruno Fernandes'],
+  "Henrix Mxit'aryan":['Henrikh Mkhitaryan'], 'Sjarhej Alejnikaŭ':['Sergej Aleinikov'], "Vital' Kutuzaŭ":['Vitalij Kutuzov'], 'Adriano Leite Ribeiro':['Adriano']};
+function comeItem(nome){
+  const w = nome.split(' '), alt = [...(DETTI[nome] || [])];
+  if (w.length > 3 && w[0].length > 3 && !/ (van|de la|del|der) /i.test(nome)) alt.push(w[0]);   /* Marcelo, Leonardo, Oscar, Danilo… */
+  return {a:nome, alt};
 }
 const inComune = (a, b) => archivio().g.filter(x => x.t.has(a) && x.t.has(b)).map(x => x.a);
 MECH.istinto = {
@@ -925,61 +1010,44 @@ MECH.istinto = {
   next(decisiva){
     const n = S.cfg.solo ? S.cfg.turni : H.m.d.n;
     H.i++; if (H.i >= n && !decisiva) return endManche();
-    H.sq = [null, null]; H.ok = [];
-    S.m.v = {kind:'istinto', i:H.i+1, n, extra:H.i >= n, pts:H.m.d.pts, fase:'via', nota:'', conta:3, pronta:[false,false], err:[false,false], sq:null, locked:[false,false], resa:[false,false], tries:[], last:null, reveal:null};
-    clearDL();
+    const c = estraiCoppia(), {nomi} = archivio();
+    H.ok = inComune(c[0], c[1]);
+    /* fermo = squadra che deve aspettare il tentativo dell'altra; passi = «Passo» di fila */
+    S.m.v = {kind:'istinto', i:H.i+1, n, extra:H.i >= n, pts:H.m.d.pts, sq:c.map(i => nomi[i]), fermo:null, passi:0, tries:[], last:null, reveal:null};
+    lettura(this, 3);
   },
-  go(){ const v = S.m.v; if (!v || v.fase !== 'via' || v.reveal) return; v.fase = 'conta'; v.conta = 3; v.nota = ''; this.conta(); },
-  conta(){
-    const v = S.m.v;
-    clearDL();
-    timer = setTimeout(() => { timer = null; if (--v.conta > 0) this.conta(); else { v.fase = 'squadre'; this.armSq(); } sync(); }, 900);
-  },
-  armSq(){ setDL(15, () => this.tempoSq()); },
-  tempoSq(){
-    /* chi non ha detto niente se ne vede assegnare una tra le più note */
-    const v = S.m.v, note = shuffle(['Juventus','Inter','Milan','Roma','Lazio','Napoli','Fiorentina','Real Madrid','Barcellona','Chelsea','PSG']).map(x => trovaSquadra(x)).filter(i => i >= 0 && !H.sq.includes(i));
-    [0,1].forEach(s => { if (H.sq[s] === null) { H.sq[s] = note.pop(); v.pronta[s] = true; } });
-    msg('Troppo tardi: squadra assegnata a caso', 'info'); this.incrocia();
-  },
-  squadra(side, text){
-    const v = S.m.v; if (v.fase !== 'squadre' || v.pronta[side]) return;
-    const i = trovaSquadra(String(text || '').slice(0, 60));
-    v.err[side] = i < 0; if (i < 0) return msg(`${sideName(side)}: squadra non in archivio, dinne un'altra`, 'ko');
-    H.sq[side] = i; v.pronta[side] = true;
-    if (v.pronta[0] && v.pronta[1]) this.incrocia();
-  },
-  rifai(nota){ const v = S.m.v; clearDL(); H.sq = [null, null]; v.fase = 'via'; v.nota = nota; v.pronta = [false,false]; v.err = [false,false]; msg(nota, 'ko'); },
-  incrocia(){
-    const v = S.m.v, [a, b] = H.sq, nomi = archivio().nomi;
-    if (a === b) return this.rifai(`Bug del sistema! Avete detto tutti e due «${nomi[a]}»: si rifà`);
-    H.ok = inComune(a, b);
-    if (!H.ok.length) return this.rifai(`${nomi[a]} e ${nomi[b]}: in archivio non c'è nessuno in comune, si rifà`);
-    v.sq = [nomi[a], nomi[b]]; v.fase = 'gioca'; clearDL();
-  },
-  rearm(){
-    const v = S.m.v; if (v.kind !== 'istinto' || v.reveal) return;
-    if (v.fase === 'conta') this.conta(); else if (v.fase === 'squadre') this.armSq();
+  rearm(){ const v = S.m.v; if (v.kind !== 'istinto' || v.reveal) return; if (v.read) lettura(this, 3); else this.arm(); },
+  arm(){ setDL(TEMPO.istinto, () => this.reveal(null)); this.turno(); },
+  /* oltre al tempo della manche: chi deve provare ha 15 secondi, poi la mano torna all'altra squadra */
+  turno(){
+    const v = S.m.v; if (!S.dl) return;
+    const resto = S.dl.end - Date.now(), t = TEMPO.turno * 1000 * tf();
+    clearTimeout(timer); delete S.dl.turno;
+    if (v.fermo !== null && t < resto) {
+      S.dl.turno = Date.now() + t;
+      timer = setTimeout(() => { timer = null; const s = 1 - v.fermo; v.fermo = s; msg(`${sideName(s)} non risponde: tocca a ${sideName(1-s)}`, 'info'); this.turno(); sync(); }, t);
+    } else timer = setTimeout(() => { timer = null; S.dl = null; record(() => this.reveal(null)); sync(); }, Math.max(0, resto));
   },
   act(side, a){
-    const v = S.m.v; if (!v || v.reveal) return;
-    if (a.t === 'go') return this.go();
-    if (a.t === 'squadra') return this.squadra(side, a.text);
-    if (v.fase !== 'gioca') return;
-    if (a.t === 'pass') return nonLaSo(this, side);
+    const v = S.m.v; if (!v || v.kind !== 'istinto' || v.reveal || v.read || v.fermo === side) return;
+    if (a.t === 'pass') {
+      if (++v.passi > 1) return this.reveal(null);
+      v.fermo = side; msg(`${sideName(side)} passa: tocca a ${sideName(1-side)}`, 'info'); return this.turno();
+    }
     if (a.t !== 'ans') return;
-    const text = String(a.text || '').trim().slice(0, 80), n = norm(text); if (!text) return;
-    const nome = H.ok.find(x => norm(x) === n) || H.ok.find(x => isMatch(text, {a:x}));
-    tentativo(v, side, text, !!nome); if (!nome) return;
+    const text = String(a.text || '').trim().slice(0, 80); if (!text) return;
+    let nome = null, q = 9; H.ok.forEach(x => { const c = quanto(text, comeItem(x)); if (c < q) { q = c; nome = x; } });
+    tentativo(v, side, text, !!nome);
+    if (!nome) { v.passi = 0; v.fermo = side; msg(`«${text}» no: tocca a ${sideName(1-side)}`, 'ko'); return this.turno(); }
     addScore(side, v.pts); msg(`Giusto! +${v.pts} a ${sideName(side)}`, 'ok'); this.reveal(side, nome);
   },
   reveal(by, nome){
     clearDL(); ultimaScoperta = Date.now(); const v = S.m.v;
     const altri = H.ok.filter(x => x !== nome), top = altri.slice(0, 8);
     v.reveal = nome ? {by, a:nome, n:altri.length ? 'Andavano bene anche: ' + top.join(', ') + (altri.length > 8 ? ` e altri ${altri.length - 8}` : '') : 'Era l\'unico in archivio!'}
-      : {by:null, a:top.slice(0, 3).join(', ') || 'Turno saltato', n:altri.length > 3 ? 'E anche: ' + top.slice(3).join(', ') + (altri.length > 8 ? ` e altri ${altri.length - 8}` : '') : ''};
+      : {by:null, a:top.slice(0, 3).join(', '), n:altri.length > 3 ? 'E anche: ' + top.slice(3).join(', ') + (altri.length > 8 ? ` e altri ${altri.length - 8}` : '') : ''};
     v.reveal.pts = v.pts;
-    if (by === null) msg(H.ok.length ? 'Nessuno ci è arrivato' : 'Turno saltato', 'info');
+    if (by === null) msg('Nessuno ci è arrivato', 'info');
   },
   skip(){ const v = S.m.v; if (v && !v.reveal) this.reveal(null); },
   done(){ return S.m.v && S.m.v.reveal; }
@@ -1199,6 +1267,7 @@ function tick(){
   const end = S.dl.end + (ROLE === 'client' ? clockOffset : 0);
   const left = Math.max(0, end - Date.now());
   bar.style.width = (100 * left / S.dl.tot) + '%';
+  const tu = document.getElementById('tturno'); if (tu) tu.textContent = S.dl.turno ? `· ${Math.ceil(Math.max(0, S.dl.turno + (ROLE === 'client' ? clockOffset : 0) - Date.now()) / 1000)} s` : '';
   bar.style.background = S.dl.kind === 'read' ? 'linear-gradient(90deg,#3d86ff,#9cc2ff)' : left < 5000 ? '#ff6b6b' : '';
 }
 setInterval(tick, 200);
@@ -1217,7 +1286,7 @@ function vHome(){
       <button class="btn y big" onclick="SETUP.solo=null;VIEW='setup';render()">Gioca in locale</button></div>
     <div class="card col mode"><div class="mode-ic">🌍</div><h2>Online</h2><p class="mut">Crei la stanza, mandi il link di invito, ognuno gioca dal suo telefono o PC.</p>
       <button class="btn y big" onclick="startHost()">Crea partita online</button></div>
-    ${enough('istinto') ? `<div class="card col mode"><div class="mode-ic">🧠</div><h2>Istinto puro</h2><p class="mut">Un gioco a parte: dite una squadra a testa, tutti e due insieme. Chi ha giocato in entrambe? Scegliete voi quante manche fare.</p>
+    ${enough('istinto') ? `<div class="card col mode"><div class="mode-ic">🧠</div><h2>Istinto puro</h2><p class="mut">Un gioco a parte: escono due squadre a caso. Chi ha giocato in entrambe? Scegliete voi quante manche fare.</p>
       <button class="btn y big" onclick="SETUP.solo='istinto';VIEW='setup';render()">Gioca in locale</button>
       <button class="btn big" onclick="startHost('istinto')">Crea partita online</button></div>` : ''}
   </div>
@@ -1230,8 +1299,8 @@ function vHome(){
 function vRules(){
   const cards = PLAYABLE.map(k => `<div class="card"><div class="row" style="justify-content:space-between;flex-wrap:nowrap"><b class="mt"><span class="mi">${ICON[k] || '⚽'}</span>${esc(M[k].t)}</b><span class="tag ${M[k].tag}">${TAGNAME[M[k].tag]}</span></div><p class="mut" style="margin:8px 0 0">${esc(M[k].r)}</p><p class="pts small" style="margin:6px 0 0">Punti: ${esc(M[k].p)}</p></div>`).join('');
   return h`<div class="wrap"><h1 class="logo sm">Le <span>manche</span></h1>
-  <div class="card"><p style="margin:0">Prima di iniziare potete scegliere voi le manche e il loro ordine, oppure farle estrarre a caso. A caso escono più spesso quelle con più domande nuove, ma nessuna resta fuori a lungo; le domande secche aprono, il «Dinne 20» chiude. Le domande già uscite non tornano finché l'archivio non è finito. Le risposte scritte vengono corrette in automatico (gli errori di battitura piccoli si perdonano). Il conduttore ha il <b>VAR</b> per correggere i punteggi.</p>
-  <p style="margin:8px 0 0">Nelle domande secche, dettaglio, intruso, filo rosso, «Ma dove giocava?» e Istinto puro <b>rispondono tutti insieme e senza tempo</b>: ogni squadra ha la sua riga e chi scrive per primo la risposta giusta prende i punti. Se sbagliate potete riprovare (tranne nell’Intruso, dove il tentativo è uno solo e agli altri resta un punto in meno). Se nessuno lo sa, premete tutti e due «Non la so». <b>Identikit e Carriera restano a prenotazione</b>: i pulsanti si sbloccano dopo qualche secondo di lettura (barra blu), chi si prenota ha poco tempo per rispondere, chi sbaglia è fuori per quel personaggio e il valore scende con gli indizi. Negli elenchi (rigori, «Dinne 20», formazioni, titolari, asta) il tempo parte solo quando si preme <b>«Via!»</b>. Se qualcosa va storto, il conduttore preme <b>«↩ Indietro»</b> (o Ctrl+Z) e annulla l'ultima azione.</p></div>
+  <div class="card"><p style="margin:0">Prima di iniziare potete scegliere voi le manche e il loro ordine, oppure farle estrarre a caso. A caso escono più spesso quelle con più domande nuove, ma nessuna resta fuori a lungo; le domande secche aprono, il «Dinne 20» chiude. Le domande già uscite non tornano finché l'archivio non è finito. Le risposte scritte vengono corrette in automatico (lettere scambiate o nomi stranieri scritti a orecchio si perdonano, tranne in «Come si scrive»). Il conduttore ha il <b>VAR</b> per correggere i punteggi.</p>
+  <p style="margin:8px 0 0">Nelle domande secche, dettaglio, intruso, filo rosso e «Ma dove giocava?» <b>rispondono tutti insieme</b>: prima qualche secondo per leggere (barra blu), poi 25 secondi per scrivere, ognuno nella sua riga. Chi dà per primo la risposta giusta prende i punti, ma <b>la risposta è una sola a testa</b>: se una squadra sbaglia resta l’altra, per un punto in meno (sempre almeno 1). In <b>Istinto puro</b> le due squadre sono estratte a caso e si può provare più volte, ma alternandosi, con un minuto in tutto. <b>Identikit e Carriera restano a prenotazione</b>: i pulsanti si sbloccano dopo qualche secondo di lettura (barra blu), chi si prenota ha poco tempo per rispondere, chi sbaglia è fuori per quel personaggio e il valore scende con gli indizi. Negli elenchi (rigori, «Dinne 20», formazioni, titolari, asta) il tempo parte solo quando si preme <b>«Via!»</b>. Se qualcosa va storto, il conduttore preme <b>«↩ Indietro»</b> (o Ctrl+Z) e annulla l'ultima azione.</p></div>
   <div class="mlist">${cards}</div>
   <p class="center"><button class="btn y" onclick="VIEW='home';render()">← Indietro</button></p></div>`;
 }
@@ -1258,7 +1327,7 @@ function vSettings(obj){
   const agg = obj === 'SETUP' ? 'render()' : 'sync()', ref = obj === 'SETUP' ? 'SETUP' : 'S.cfg', mio = st.modo === 'scelte';
   if (st.solo) return `<div class="card grid2"><div><label>Quante manche volete giocare</label><div class="seg">${[5,10,15,20].map(n => `<button class="${st.turni===n?'on':''}" onclick="${set('turni', n)}">${n}</button>`).join('')}</div>
      <div class="row" style="margin-top:10px"><span class="mut small">oppure scrivete il numero</span><input type="number" id="nturni" min="1" max="50" value="${st.turni}" style="width:90px" onchange="${ref}.turni=Math.min(50,Math.max(1,Math.floor(+this.value)||10));this.value=${ref}.turni;${agg}"></div></div>
-    <div><label>Tempo per dire la squadra</label><div class="seg">${[['normale','15 secondi'],['lento','24 secondi'],['off','Senza tempo']].map(([k,l]) => `<button class="${st.tempo===k?'on':''}" onclick="${set('tempo', `'${k}'`)}">${l}</button>`).join('')}</div></div></div>`;
+    <div><label>Tempo per ogni manche</label><div class="seg">${[['normale','1 minuto'],['lento','1 minuto e mezzo'],['off','Senza tempo']].map(([k,l]) => `<button class="${st.tempo===k?'on':''}" onclick="${set('tempo', `'${k}'`)}">${l}</button>`).join('')}</div></div></div>`;
   return `<div class="card"><label>Quali manche si giocano</label><div class="seg">${[['caso','A caso'],['scelte','Le scelgo io']].map(([k,l]) => `<button class="${st.modo===k?'on':''}" onclick="${set('modo', `'${k}'`)}">${l}</button>`).join('')}</div>
    ${mio ? `<p class="mut small">Toccale nell'ordine in cui le volete giocare. Toccatene una già scelta per toglierla.</p>
    <div class="pickm">${PLAYABLE.filter(enough).map(k => { const pos = st.scelte.indexOf(k), nq = nuoveRimaste(k);
@@ -1267,7 +1336,7 @@ function vSettings(obj){
      <button class="btn sm" onclick="${ref}.scelte=PLAYABLE.filter(enough);${agg}">Tutte</button><button class="btn sm" onclick="${ref}.scelte=[];${agg}">Svuota</button></div>` : ''}</div>
   <div class="card grid2">
    ${mio ? '' : `<div><label>Numero di manche</label><div class="seg">${[5,7,9].map(n => `<button class="${st.n===n?'on':''}" onclick="${set('n', n)}">${n}</button>`).join('')}</div></div>`}
-   <div><label>Tempo (solo elenchi e domande a turno)</label><div class="seg">${[['normale','Normale'],['lento','Lento'],['off','Senza timer']].map(([k,l]) => `<button class="${st.tempo===k?'on':''}" onclick="${set('tempo', `'${k}'`)}">${l}</button>`).join('')}</div></div>
+   <div><label>Tempo per rispondere</label><div class="seg">${[['normale','Normale'],['lento','Lento'],['off','Senza timer']].map(([k,l]) => `<button class="${st.tempo===k?'on':''}" onclick="${set('tempo', `'${k}'`)}">${l}</button>`).join('')}</div></div>
    <div><label>Domande</label><div class="seg">${[['pastore','Di Pastore'],['difficili','Difficili'],['tutte','Miste'],['facili','Facili']].map(([k,l]) => `<button class="${st.liv===k?'on':''}" onclick="${set('liv', `'${k}'`)}">${l}</button>`).join('')}</div></div>
    ${mio ? '' : `<div><label>Manche nuove (${PLAYABLE.filter(k => M[k].tag === 'Novita').map(k => esc(M[k].t)).join(', ')})</label><div class="seg">${[[true,'Sì'],[false,'Solo Sfida Pastore']].map(([k,l]) => `<button class="${st.nuove===k?'on':''}" onclick="${set('nuove', k)}">${l}</button>`).join('')}</div></div>`}
   </div>`;
@@ -1381,7 +1450,7 @@ function varBtns(v){
   return '';
 }
 /* La casella non viene mai ricreata finché serve (vedi aggiorna): il cursore resta lì.
-   ph.id = nome della casella (ans0/ans1 quando le squadre rispondono insieme), ph.attesa = si può già scrivere ma non inviare, ph.passo = testo del secondo pulsante */
+   ph.id = nome della casella (ans0/ans1 quando le squadre rispondono insieme), ph.attesa = si può già scrivere ma non inviare, ph.leggi = si sta ancora leggendo: quello che si scrive non resta, ph.passo = testo del secondo pulsante */
 let ultimoLato = 0;
 function invia(e, side, t, id){
   e.preventDefault(); const i = document.getElementById(id), text = i.value; i.focus(); ultimoLato = side;
@@ -1391,21 +1460,27 @@ function invia(e, side, t, id){
 function ansBox(side, key, ph){
   const id = ph.id || 'ans';
   return `<form class="answer" id="f-${id}" ${ph.attesa ? 'data-attesa="1"' : ''} onsubmit="invia(event,${side},'${key}','${id}')">
-   <input type="text" id="${id}" data-key="${esc(ph.key)}" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="send" placeholder="${esc(ph.text)}" ${ph.fuoco === false ? '' : 'data-autofocus'}>
-   <button class="btn y" ${ph.attesa ? 'disabled' : ''}>Rispondi</button><button type="button" class="btn" ${ph.attesa || ph.passato ? 'disabled' : ''} onclick="doAct(${side},{t:'pass'})">${ph.passo || 'Passo'}</button></form>`;
+   <input type="text" id="${id}" data-key="${esc(ph.key)}" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="send" placeholder="${esc(ph.text)}" ${ph.leggi ? `oninput="this.value=''"` : ''} ${ph.fuoco === false ? '' : 'data-autofocus'}>
+   <button class="btn y" ${ph.attesa ? 'disabled' : ''}>Rispondi</button><button type="button" class="btn" ${ph.attesa ? 'disabled' : ''} onclick="doAct(${side},{t:'pass'})">${ph.passo || 'Passo'}</button></form>`;
 }
 /* una riga per ogni squadra che si gioca da questo schermo */
-function righe(v, chiave, testo){
+function righe(v, chiave, testo, passo){
   const mie = [0,1].filter(s => canAct(s));
   if (!mie.length) return '<p class="mut center">Guardi la partita da conduttore.</p>';
-  const fuoco = mie.includes(ultimoLato) ? ultimoLato : mie[0];
-  return `<div id="gara" class="gara ${mie.length === 1 ? 'one' : ''}">${mie.map(s => `<div class="riga s${s}"><div class="who s${s}">${esc(sideName(s))}</div>${v.opts
-    ? `${ROLE !== 'local' ? '' : `<div class="pad">${v.opts.map((o, i) => `<button ${v.locked[s] || v.wrongOpt.includes(i) ? 'disabled' : ''} onclick="doAct(${s},{t:'opt',i:${i}})" aria-label="${esc(o)}">${'ABCD'[i]}<small>tasto ${TASTI[s][i].toUpperCase()}</small></button>`).join('')}</div>`}
-       <button class="btn sm" style="margin-top:8px" ${v.locked[s] || v.resa[s] ? 'disabled' : ''} onclick="doAct(${s},{t:'pass'})">${v.locked[s] ? 'Avete sbagliato' : v.resa[s] ? 'Non la sapete' : 'Non la so'}</button>`
-    : ansBox(s, 'ans', {id:'ans' + s, key:chiave, text:testo, fuoco:s === fuoco, passo:v.resa[s] ? 'Non la sapete' : 'Non la so', passato:v.resa[s]})}</div>`).join('')}</div>`;
+  const chiusa = s => !!(v.locked && v.locked[s]), ferma = s => v.fermo === s, liberi = mie.filter(s => !chiusa(s) && !ferma(s)), fuoco = liberi.includes(ultimoLato) ? ultimoLato : liberi[0] ?? mie[0];
+  const riga = s => {
+    if (chiusa(s)) return `<p class="fatto">${v.resa[s] ? 'Non la sapete' : 'Avete già dato la vostra risposta'}</p>`;
+    if (v.opts) return `${ROLE !== 'local' ? '' : `<div class="pad">${v.opts.map((o, i) => `<button ${v.read || v.wrongOpt.includes(i) ? 'disabled' : ''} onclick="doAct(${s},{t:'opt',i:${i}})" aria-label="${esc(o)}">${'ABCD'[i]}<small>tasto ${TASTI[s][i].toUpperCase()}</small></button>`).join('')}</div>`}
+       <button class="btn sm" style="margin-top:8px" ${v.read ? 'disabled' : ''} onclick="doAct(${s},{t:'pass'})">Non la so</button>`;
+    /* in locale il cursore passa da solo alla squadra di turno; online la casella resta e si può preparare il nome */
+    if (ferma(s) && ROLE === 'local') return `<p class="fatto">Tocca a ${esc(sideName(1-s))}: aspettate che provi o passi</p>`;
+    return ansBox(s, 'ans', {id:'ans' + s, key:chiave, text:v.read ? 'Leggete, tra poco si scrive…' : ferma(s) ? 'Preparate il prossimo nome' : testo, fuoco:s === fuoco, passo:passo || 'Non la so', attesa:v.read || ferma(s), leggi:v.read});
+  };
+  return `<div id="gara" class="gara ${mie.length === 1 ? 'one' : ''}">${mie.map(s => `<div class="riga s${s}"><div class="who s${s}">${esc(sideName(s))}</div>${riga(s)}</div>`).join('')}</div>`;
 }
 const TASTI = ['asdf', 'hjkl'];
 const provate = v => v.opts ? '' : v.tries.slice(-4).map(t => `<div class="feedback ko">${esc(sideName(t.side))}: «${esc(t.text)}» ✗</div>`).join('');
+const leggete = v => v.read && !v.reveal ? '<p class="mut center">📖 Leggete con calma: tra pochi secondi si può rispondere…</p>' : '';
 function timerBar(){ return `<div class="timer hide"><i id="tbar"></i></div>`; }
 function revealBox(r, label){
   return `<div class="reveal"><div class="r1">${label || 'Risposta'}</div><div class="r2">${esc(r.a)}</div>${r.n ? `<div class="r3">${esc(r.n)}</div>` : ''}</div>`;
@@ -1424,15 +1499,13 @@ function vPlay(){
 }
 function vBuzz(v){
   let x = `<div class="meta"><span>Domanda ${v.i} di ${v.n}</span><span class="pts">vale ${v.pts} punt${v.pts===1?'o':'i'}</span></div>${timerBar()}`;
-  if (v.prog === 'clubs') x += `<div class="clubs">${v.clues.map((c,i) => (i?'<b>→</b>':'') + `<span>${esc(c)}</span>`).join('')}</div><div class="q">${esc(v.q)}</div>`;
-  else if (v.prog) x += `<div class="q">${esc(v.q)}</div><ol class="clues">${v.clues.map(c => `<li>${esc(c)}</li>`).join('')}</ol>`;
-  else x += `<div class="q">${v.filo ? 'Cosa unisce: <span style="color:var(--y)">' + esc(v.q) + '</span>?' : esc(v.q)}</div>`;
+  x += `<div class="q">${v.filo ? 'Cosa unisce: <span style="color:var(--y)">' + esc(v.q) + '</span>?' : esc(v.q)}</div>`;
   if (v.opts) {
-    const mio = ROLE !== 'local' && !v.reveal && [0,1].find(s => canAct(s) && !v.locked[s]);
+    const mio = ROLE !== 'local' && !v.reveal && !v.read && [0,1].find(s => canAct(s) && !v.locked[s]);
     x += `<div class="opts">${v.opts.map((o,i) => { const cls = v.reveal && v.reveal.correctOpt === i ? 'ok' : v.wrongOpt.includes(i) ? 'ko' : '';
       return `<button class="opt ${cls}" ${typeof mio === 'number' && !v.wrongOpt.includes(i) ? `onclick="doAct(${mio},{t:'opt',i:${i}})"` : 'disabled'}><span class="lt">${'ABCD'[i]}</span>${esc(o)}</button>`; }).join('')}</div>`;
   }
-  x += provate(v);
+  x += leggete(v) + provate(v);
   if (v.reveal) {
     x += revealBox(v.reveal, v.reveal.by !== null ? `Risposta — punti a ${esc(sideName(v.reveal.by))}` : 'Risposta');
     if (v.last && v.last.ok && !v.opts) x += `<p class="mut small">Hanno scritto: «${esc(v.last.text)}»</p>`;
@@ -1467,34 +1540,13 @@ function vPrenota(v){
   }
   return {html:x, active:v.buzz};
 }
-function mandaSquadre(lati){
-  /* prima si leggono tutte le caselle: la schermata si ridisegna a ogni invio */
-  lati.map(s => { const i = document.getElementById('sq' + s), t = i ? i.value : undefined; if (i) i.value = ''; return [s, t]; }).forEach(([s, t]) => { if (t !== undefined) doAct(s, {t:'squadra', text:t}); });
-}
 function vIstinto(v){
   let x = `<div class="meta"><span>${v.extra ? 'Parità: manche decisiva' : `${S.cfg.solo ? 'Manche' : 'Turno'} ${v.i} di ${v.n}`}</span><span class="pts">vale ${v.pts} punti</span></div>${timerBar()}`;
-  const mine = [0,1].filter(s => canAct(s));
-  if (v.sq) x += `<div class="ist">${v.sq.map((n, s) => `<div class="ist-sq s${s}"><small>${esc(sideName(s))}</small>${esc(n)}</div>`).join('<b>+</b>')}</div><div class="q center">Chi ha giocato in entrambe?</div>`;
-  x += provate(v);
-  if (v.reveal) return {html:x + revealBox(v.reveal, v.reveal.by !== null ? `Risposta — punti a ${esc(sideName(v.reveal.by))}` : v.sq ? 'Potevate dire' : 'Turno saltato') + waitNote(), active:null};
-  if (v.fase === 'via') {
-    const go = isCtl() ? "ctl({t:'go'})" : mine.length ? `doAct(${mine[0]},{t:'go'})` : '';
-    return {html:x + `<div class="ready center">${v.nota ? `<div class="q">${esc(v.nota)}</div>` : '<div class="q">Pensate a una squadra… anzi no: istinto puro!</div>'}
-      <p>${ROLE === 'local' ? 'Al «VIA» dite la squadra ad alta voce, tutti e due insieme. Poi la scrivete.' : 'Al «VIA» scrivete subito la prima squadra che vi viene in mente: si scoprono insieme.'}</p>
-      ${go ? `<button class="btn y big" style="max-width:360px" onclick="${go}" data-autofocus>▶ 3, 2, 1…</button>` : waitNote()}</div>`, active:null};
-  }
-  if (v.fase === 'conta') return {html:x + `<div class="ist-n" id="conta${v.conta}">${v.conta}</div>`, active:null};
-  if (v.fase === 'squadre') {
-    const manca = mine.filter(s => !v.pronta[s]);
-    x += `<div class="ist-n via">VIA!</div>`;
-    x += `<div class="ist-ok">${[0,1].map(s => `<span class="s${s}">${esc(sideName(s))}: ${v.pronta[s] ? 'squadra detta ✓' : v.err[s] ? 'non in archivio, un\'altra!' : '…'}</span>`).join('')}</div>`;
-    if (manca.length) x += `<form class="answer ist-f" onsubmit="event.preventDefault();mandaSquadre([${manca}])">
-      ${manca.map((s, k) => `<input type="text" id="sq${s}" data-key="sq${S.mi}-${v.i}-${s}" list="elsq" autocomplete="off" placeholder="${esc(sideName(s))}: squadra o nazionale" ${k ? '' : 'data-autofocus'}>`).join('')}
-      <button class="btn y">Ecco!</button></form><datalist id="elsq">${((window.SQUADRE || {}).sq || []).map(q => `<option value="${esc(q[0])}">`).join('')}</datalist>`;
-    else x += '<p class="mut center">Aspettiamo l\'altra squadra…</p>';
-    return {html:x, active:null};
-  }
-  return {html:x + righe(v, `i${S.mi}-${v.i}`, 'Nome del giocatore'), active:null};
+  x += `<div class="ist">${v.sq.map(n => `<div class="ist-sq">${esc(n)}</div>`).join('<b>+</b>')}</div><div class="q center">Chi ha giocato in entrambe?</div>`;
+  if (v.reveal) return {html:x + provate(v) + revealBox(v.reveal, v.reveal.by !== null ? `Risposta — punti a ${esc(sideName(v.reveal.by))}` : 'Potevate dire') + waitNote(), active:null};
+  const tocca = v.fermo === null ? null : 1 - v.fermo;
+  x += v.read ? leggete(v) : `<div class="who center ${tocca === null ? '' : 's' + tocca}">${tocca === null ? 'Via! Risponde chi arriva prima' : `Tocca a ${esc(sideName(tocca))}`} <span id="tturno"></span></div>`;
+  return {html:x + provate(v) + righe(v, `i${S.mi}-${v.i}`, 'Nome del giocatore', 'Passo'), active:v.read ? null : tocca};
 }
 function vChoose(v){
   const can = canAct(v.side);
